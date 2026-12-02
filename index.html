@@ -4,21 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#F9F7F3">
-<title>✈️</title>
+<meta name="theme-color" content="#FAF7F2">
+<title>✈️ My Travel Journal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #F9F7F3;
+  --bg: #FAF7F2;
   --paper: #FFFFFF;
-  --linen: #F1EDE5;
-  --ink: #1F1B18;
-  --ink-sub: #463E37;
-  --ink-muted: #786E65;
-  --line: #E5DFD5;
-  --sage: #58725F;
+  --linen: #F3EDE2;
+  --ink: #4A3728;
+  --ink-sub: #695343;
+  --ink-muted: #937E6E;
+  --line: #E6DDD0;
+  --accent: #8C6A50;
+  --btn-main: #9A7B63;
+  --sage: #5E7865;
   --warn: #B86B3B;
   --danger: #A84444;
 }
@@ -85,7 +87,7 @@ html, body {
   position: absolute;
   left: 0; right: 0; bottom: -1px;
   height: 1.5px;
-  background: var(--ink);
+  background: var(--btn-main);
 }
 
 /* ================= Search & Country Filter ================= */
@@ -96,22 +98,30 @@ html, body {
   display: flex;
   align-items: center;
   padding: 6px 0 10px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
   transition: border-color 0.2s;
 }
 
-.search-wrap:focus-within { border-bottom-color: var(--ink); }
+.search-wrap:focus-within { border-bottom-color: var(--btn-main); }
 .search-wrap svg { width: 16px; height: 16px; color: var(--ink-muted); flex-shrink: 0; margin-right: 10px; }
 .search-input { width: 100%; border: none; background: transparent; font-size: 13.5px; color: var(--ink); outline: none; }
-.search-input::placeholder { color: #A69D93; }
+.search-input::placeholder { color: #A69788; }
 .search-clear { background: none; border: none; color: var(--ink-muted); cursor: pointer; padding: 2px 4px; display: none; }
+
+.filter-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 32px;
+}
 
 .country-filters {
   display: flex;
-  gap: 24px;
+  gap: 22px;
   overflow-x: auto;
-  margin-bottom: 34px;
   padding-bottom: 2px;
+  flex: 1;
 }
 
 .country-btn {
@@ -130,7 +140,19 @@ html, body {
 }
 
 .country-btn.active { color: var(--ink); font-weight: 600; }
-.country-btn.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: var(--ink); }
+.country-btn.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: var(--btn-main); }
+
+.add-book-pill {
+  flex-shrink: 0;
+  background: var(--linen);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 5px 10px;
+  font-size: 11.5px;
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+}
 
 /* ================= Year Section & Bookshelf ================= */
 .year-shelf { margin-bottom: 40px; padding-bottom: 30px; border-bottom: 1px solid var(--line); }
@@ -175,7 +197,7 @@ html, body {
   background: repeating-linear-gradient(90deg, #FCF9F2 0px, #FCF9F2 1.2px, #DCD3C5 1.2px, #DCD3C5 2.4px);
   border-top: 0.5px solid #D2C7B7; border-bottom: 0.5px solid #D2C7B7; border-right: 0.5px solid #C8BCAE;
   border-radius: 0 2px 2px 0;
-  box-shadow: 2px 4px 8px rgba(31, 27, 24, 0.14);
+  box-shadow: 2px 4px 8px rgba(74, 55, 40, 0.14);
   z-index: 0;
 }
 
@@ -183,43 +205,69 @@ html, body {
   content: '';
   position: absolute;
   left: 6px; right: -3px; bottom: -6px; height: 10px;
-  background: radial-gradient(ellipse at center, rgba(31, 27, 24, 0.28) 0%, rgba(31, 27, 24, 0) 75%);
+  background: radial-gradient(ellipse at center, rgba(74, 55, 40, 0.26) 0%, rgba(74, 55, 40, 0) 75%);
   z-index: 0; pointer-events: none;
 }
 
 .book-cover {
   position: relative; z-index: 1; width: 100%; height: 100%;
-  border-radius: 2px 5px 5px 2px; overflow: hidden; background-color: #DCD4C8;
-  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.35), 0 8px 18px -6px rgba(31, 27, 24, 0.28);
+  border-radius: 2px 5px 5px 2px; overflow: hidden; background-color: #DFD5C7;
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.35), 0 8px 18px -6px rgba(74, 55, 40, 0.26);
 }
 .book-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 .book-spine-overlay {
   position: absolute; inset: 0; pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(15, 11, 8, 0.34) 0%, rgba(255, 255, 255, 0.26) 2.5%, rgba(15, 11, 8, 0.22) 5.2%, rgba(255, 255, 255, 0.22) 7%, rgba(0, 0, 0, 0.04) 10.5%, transparent 16%),
+    linear-gradient(90deg, rgba(42, 29, 19, 0.34) 0%, rgba(255, 255, 255, 0.26) 2.5%, rgba(42, 29, 19, 0.22) 5.2%, rgba(255, 255, 255, 0.22) 7%, rgba(0, 0, 0, 0.04) 10.5%, transparent 16%),
     linear-gradient(180deg, rgba(0, 0, 0, 0.16) 0%, transparent 32%, transparent 72%, rgba(0, 0, 0, 0.18) 100%);
 }
 
 .book-issue {
   position: absolute; top: 11px; left: 14px; z-index: 2; padding: 2px 7px; border-radius: 2px;
-  background: rgba(31, 27, 24, 0.36); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  background: rgba(42, 29, 19, 0.38); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
   font-family: 'Cormorant Garamond', Georgia, serif; font-size: 11px; letter-spacing: 0.14em; color: #FDFBF7;
 }
 
-.book-copy-btn {
-  position: absolute; right: 10px; bottom: 10px; z-index: 2; width: 34px; height: 34px; border-radius: 50%; border: none;
-  background: rgba(255, 253, 249, 0.92); color: var(--ink); display: flex; align-items: center; justify-content: center;
-  cursor: pointer; box-shadow: 0 3px 10px rgba(31, 27, 24, 0.22); transition: transform 0.15s;
+.book-share-group {
+  position: absolute;
+  right: 8px;
+  bottom: 9px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 5px;
 }
-.book-copy-btn:active { transform: scale(0.92); }
-.book-copy-btn svg { width: 15px; height: 15px; }
+
+.book-family-btn {
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 14px;
+  border: none;
+  background: rgba(250, 247, 242, 0.92);
+  color: var(--ink);
+  font-size: 10.5px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(42, 29, 19, 0.22);
+}
+
+.book-family-btn:active, .book-copy-btn:active { transform: scale(0.92); }
+
+.book-copy-btn {
+  width: 28px; height: 28px; border-radius: 50%; border: none;
+  background: rgba(250, 247, 242, 0.92); color: var(--ink); display: flex; align-items: center; justify-content: center;
+  cursor: pointer; box-shadow: 0 3px 10px rgba(42, 29, 19, 0.22);
+}
+.book-copy-btn svg { width: 13px; height: 13px; }
 
 .book-meta { padding: 0 2px; cursor: pointer; }
-.book-country { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-sub); margin-bottom: 3px; }
+.book-country-row { display: flex; justify-content: space-between; align-items: center; gap: 4px; margin-bottom: 3px; }
+.book-country { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-sub); }
+.book-edit-tiny { background: none; border: none; color: var(--ink-muted); font-size: 11px; cursor: pointer; padding: 0 2px; }
 .book-city { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; font-weight: 500; color: var(--ink); line-height: 1.15; margin-bottom: 4px; }
 .book-title-zh { font-size: 12.5px; font-weight: 400; color: var(--ink-sub); line-height: 1.35; margin-bottom: 6px; }
-.book-date { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; color: #3A322C; }
+.book-date { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; color: var(--accent); }
 
 .empty-box {
   text-align: center;
@@ -264,7 +312,7 @@ html, body {
   border-radius: 3px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer;
 }
 .btn svg { width: 13px; height: 13px; }
-.btn-dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+.btn-dark { background: var(--btn-main); color: #FDFBF7; border-color: var(--btn-main); }
 .btn-soft { background: var(--linen); color: var(--ink); border-color: var(--line); }
 .btn-danger { color: var(--danger); border-color: #E7CACA; background: #FDF7F7; }
 
@@ -302,12 +350,11 @@ html, body {
 .pack-left { display: flex; align-items: flex-start; gap: 9px; flex: 1; min-width: 0; }
 
 .pack-check {
-  width: 16px; height: 16px; margin-top: 2px; border: 1.2px solid #B6AAA0; border-radius: 3px;
+  width: 16px; height: 16px; margin-top: 2px; border: 1.2px solid #B8A596; border-radius: 3px;
   display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: #fff; color: #fff; font-size: 10px;
 }
 .pack-row.packed .pack-check { background: var(--sage); border-color: var(--sage); }
 
-/* 完整換行顯示物品名，不再截斷 */
 .pack-name { font-size: 13px; color: var(--ink); line-height: 1.4; word-break: break-word; }
 .pack-controls { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
 
@@ -326,7 +373,7 @@ html, body {
 
 /* ================= Modals & Toast ================= */
 .modal-backdrop {
-  position: fixed; inset: 0; background: rgba(31, 27, 24, 0.42); backdrop-filter: blur(3px);
+  position: fixed; inset: 0; background: rgba(42, 29, 19, 0.42); backdrop-filter: blur(3px);
   display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000;
 }
 .modal-backdrop.open { display: flex; }
@@ -334,7 +381,7 @@ html, body {
 .modal-box {
   background: var(--paper); border: 1px solid var(--line); border-radius: 4px;
   width: 100%; max-width: 460px; max-height: 86dvh; display: flex; flex-direction: column; overflow: hidden;
-  box-shadow: 0 18px 48px rgba(31, 27, 24, 0.22);
+  box-shadow: 0 18px 48px rgba(42, 29, 19, 0.22);
 }
 
 .modal-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--line); }
@@ -344,11 +391,12 @@ html, body {
 
 .field { margin-bottom: 12px; }
 .field label { display: block; font-size: 11px; letter-spacing: 0.06em; color: var(--ink-muted); margin-bottom: 5px; }
-.field input, .field select { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 3px; background: #fff; color: var(--ink); font-size: 13px; outline: none; }
+.field input, .field select { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 3px; background: var(--bg); color: var(--ink); font-size: 13px; outline: none; }
+.field input:focus, .field select:focus { border-color: var(--btn-main); background: #fff; }
 
 .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
 .pill-toggle { padding: 5px 10px; font-size: 11.5px; border: 1px solid var(--line); border-radius: 3px; background: #fff; color: var(--ink-sub); cursor: pointer; }
-.pill-toggle.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+.pill-toggle.active { background: var(--btn-main); border-color: var(--btn-main); color: #fff; }
 
 .master-item-row {
   display: flex; justify-content: space-between; align-items: center; gap: 8px;
@@ -363,7 +411,7 @@ html, body {
 
 .toast {
   position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px);
-  background: var(--ink); color: #fff; padding: 9px 18px; border-radius: 3px; font-size: 12px;
+  background: var(--btn-main); color: #FDFBF7; padding: 9px 18px; border-radius: 3px; font-size: 12px;
   letter-spacing: 0.06em; opacity: 0; pointer-events: none; transition: all 0.25s; z-index: 2000; white-space: nowrap;
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -391,7 +439,10 @@ html, body {
       <input id="archiveSearch" class="search-input" type="text" placeholder="搜尋目的地、年份、餐廳或景點..." oninput="renderBookshelf()">
       <button id="archiveClear" class="search-clear" onclick="document.getElementById('archiveSearch').value=''; renderBookshelf();">✕</button>
     </div>
-    <div id="countryFilters" class="country-filters"></div>
+    <div class="filter-bar">
+      <div id="countryFilters" class="country-filters"></div>
+      <button class="add-book-pill" onclick="openBookModal('')">＋ 新增旅程</button>
+    </div>
     <div id="bookshelfRoot"></div>
   </section>
 
@@ -451,8 +502,8 @@ html, body {
 <div id="toast" class="toast"></div>
 
 <script>
-// ================= 1. 行程書櫃設定 =================
-const TRIPS = [
+// ================= 1. 行程書櫃設定（支援新增 / 編輯 & 一鍵複製同行/家人連結） =================
+const DEFAULT_TRIPS = [
   {
     id: 'bangkok-2027',
     year: 2027,
@@ -499,13 +550,10 @@ const TRIPS = [
   }
 ];
 
-const yearCounter = {};
-TRIPS.forEach(t => {
-  yearCounter[t.year] = (yearCounter[t.year] || 0) + 1;
-  t.issueNo = String(yearCounter[t.year]).padStart(2, '0');
-});
-
+let trips = JSON.parse(localStorage.getItem('TJ_ARCHIVE_TRIPS') || 'null') || JSON.parse(JSON.stringify(DEFAULT_TRIPS));
 let selectedCountry = 'ALL';
+
+function saveTrips() { localStorage.setItem('TJ_ARCHIVE_TRIPS', JSON.stringify(trips)); }
 
 function escapeHTML(str) {
   return String(str || '').replace(/[&<>'"]/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;' }[m]));
@@ -528,25 +576,79 @@ function switchTab(tab) {
 }
 
 function renderCountryFilters() {
-  const countries = ['ALL', ...new Set(TRIPS.map(t => t.country))];
+  const countries = ['ALL', ...new Set(trips.map(t => t.country))];
+  if (!countries.includes(selectedCountry)) selectedCountry = 'ALL';
   document.getElementById('countryFilters').innerHTML = countries.map(c =>
     `<button class="country-btn ${selectedCountry === c ? 'active' : ''}" onclick="selectedCountry='${escapeHTML(c)}'; renderCountryFilters(); renderBookshelf();">${escapeHTML(c)}</button>`
   ).join('');
 }
 
-function copyTripLink(file, title, e) {
+function copyTripLink(file, title, isGuest, e) {
   e.stopPropagation();
   const base = window.location.href.replace(/index\.html.*$/, '').replace(/\?.*$/, '').replace(/#.*$/, '');
-  const fullUrl = (base.endsWith('/') ? base : base + '/') + file;
-  if (navigator.clipboard) navigator.clipboard.writeText(fullUrl).then(() => showToast(`已複製「${title}」獨立連結`));
+  const fullUrl = (base.endsWith('/') ? base : base + '/') + file + (isGuest ? '?guest=1' : '');
+  const label = isGuest ? `已複製「${title}」家人純瀏覽連結` : `已複製「${title}」完整連結`;
+  if (navigator.clipboard) navigator.clipboard.writeText(fullUrl).then(() => showToast(label));
   else showToast(fullUrl);
 }
 
+function openBookModal(id) {
+  const b = id ? trips.find(x => x.id === id) : { id: '', year: 2027, country: 'JAPAN', cityEn: '', titleZh: '', date: '', file: '', cover: 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=700&q=80', keywords: '' };
+  if (!b) return;
+  openModal(id ? '編輯旅程書本' : '新增旅程書本', `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <div class="field"><label>年份</label><input id="bkYear" type="number" value="${b.year}"></div>
+      <div class="field"><label>國家（英文大寫）</label><input id="bkCountry" type="text" value="${escapeHTML(b.country)}" placeholder="JAPAN"></div>
+    </div>
+    <div class="field"><label>城市 / 地區英文標題</label><input id="bkCityEn" type="text" value="${escapeHTML(b.cityEn)}" placeholder="例如：Kyoto"></div>
+    <div class="field"><label>中文副標題</label><input id="bkTitleZh" type="text" value="${escapeHTML(b.titleZh)}" placeholder="例如：京都春日散步手帳"></div>
+    <div class="field"><label>日期</label><input id="bkDate" type="text" value="${escapeHTML(b.date)}" placeholder="2027.04.01 — 04.05"></div>
+    <div class="field"><label>對應 HTML 檔名</label><input id="bkFile" type="text" value="${escapeHTML(b.file)}" placeholder="kyoto-2027.html"></div>
+    <div class="field"><label>封面圖片網址</label><input id="bkCover" type="text" value="${escapeHTML(b.cover)}"></div>
+    <div class="field"><label>搜尋關鍵字（選填）</label><input id="bkKw" type="text" value="${escapeHTML(b.keywords || '')}"></div>
+  `, `
+    ${id ? `<button class="btn btn-danger" onclick="deleteBook('${escapeHTML(id)}')">刪除</button>` : ''}
+    <button class="btn" onclick="closeModal()">取消</button>
+    <button class="btn btn-dark" onclick="saveBookModal('${escapeHTML(id || '')}')">儲存</button>
+  `);
+}
+
+function saveBookModal(id) {
+  const cityEn = document.getElementById('bkCityEn').value.trim();
+  const titleZh = document.getElementById('bkTitleZh').value.trim();
+  if (!cityEn || !titleZh) { showToast('請填寫英文及中文標題'); return; }
+  const year = parseInt(document.getElementById('bkYear').value) || 2027;
+  const country = document.getElementById('bkCountry').value.trim().toUpperCase() || 'TRIP';
+  const file = document.getElementById('bkFile').value.trim() || (cityEn.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + year + '.html');
+  const payload = {
+    id: id || file.replace(/\.html$/i, ''),
+    year, country, cityEn, titleZh,
+    date: document.getElementById('bkDate').value.trim(),
+    file,
+    cover: document.getElementById('bkCover').value.trim() || 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=700&q=80',
+    keywords: document.getElementById('bkKw').value.trim()
+  };
+  if (id) trips = trips.map(x => x.id === id ? payload : x);
+  else trips.unshift(payload);
+  saveTrips(); closeModal(); renderCountryFilters(); renderBookshelf(); showToast('已更新書櫃');
+}
+
+function deleteBook(id) {
+  trips = trips.filter(x => x.id !== id);
+  saveTrips(); closeModal(); renderCountryFilters(); renderBookshelf(); showToast('已刪除書本');
+}
+
 function renderBookshelf() {
+  const yearCounter = {};
+  trips.forEach(t => {
+    yearCounter[t.year] = (yearCounter[t.year] || 0) + 1;
+    t.issueNo = String(yearCounter[t.year]).padStart(2, '0');
+  });
+
   const q = document.getElementById('archiveSearch').value.trim().toLowerCase();
   document.getElementById('archiveClear').style.display = q ? 'block' : 'none';
 
-  const filtered = TRIPS.filter(t => {
+  const filtered = trips.filter(t => {
     const matchCountry = selectedCountry === 'ALL' || t.country === selectedCountry;
     const hay = `${t.year} ${t.country} ${t.cityEn} ${t.titleZh} ${t.date} ${t.keywords}`.toLowerCase();
     return matchCountry && (!q || hay.includes(q));
@@ -569,13 +671,19 @@ function renderBookshelf() {
             <img src="${escapeHTML(t.cover)}" alt="${escapeHTML(t.cityEn)}" loading="lazy">
             <div class="book-spine-overlay"></div>
             <div class="book-issue">NO. ${t.issueNo}</div>
-            <button class="book-copy-btn" title="複製獨立分享連結" onclick="copyTripLink('${escapeHTML(t.file)}','${escapeHTML(t.titleZh)}',event)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
-            </button>
+            <div class="book-share-group">
+              <button class="book-family-btn" title="複製屋企人純瀏覽連結 (?guest=1)" onclick="copyTripLink('${escapeHTML(t.file)}','${escapeHTML(t.titleZh)}',true,event)">家人</button>
+              <button class="book-copy-btn" title="複製同行完整連結" onclick="copyTripLink('${escapeHTML(t.file)}','${escapeHTML(t.titleZh)}',false,event)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+              </button>
+            </div>
           </div>
         </div>
         <div class="book-meta" onclick="window.location.href='${escapeHTML(t.file)}'">
-          <div class="book-country">${escapeHTML(t.country)}</div>
+          <div class="book-country-row">
+            <span class="book-country">${escapeHTML(t.country)}</span>
+            <button class="book-edit-tiny" title="編輯書本資料" onclick="event.stopPropagation(); openBookModal('${escapeHTML(t.id)}')">✎</button>
+          </div>
           <div class="book-city">${escapeHTML(t.cityEn)}</div>
           <div class="book-title-zh">${escapeHTML(t.titleZh)}</div>
           <div class="book-date">${escapeHTML(t.date)}</div>
@@ -587,7 +695,7 @@ function renderBookshelf() {
   }).join('');
 }
 
-// ================= 2. 萬用 Packing List（含完整母表條件編輯 & 真清空重設） =================
+// ================= 2. 萬用 Packing List =================
 const DEFAULT_PACKING_MASTER = [
   {id:'p1',name:'Passport',cat:'🪪 證件及財物',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
   {id:'p2',name:'回鄉證',cat:'🪪 證件及財物',days:[],weather:[],people:'',loc:['大陸'],qtyRule:'=1'},
@@ -905,12 +1013,12 @@ function renderPacking() {
   zoneBEl.innerHTML = bHtml;
 }
 
-// ================= 3. 套用到指定行程（同步寫入完整 State） =================
+// ================= 3. 套用到指定行程 =================
 function openApplyToTripModal() {
   const activeCount = Object.values(packState.items || {}).filter(v => v.zone !== 'skipped').length;
   if (!activeCount) { showToast('請先建立或載入清單再套用'); return; }
-  const cards = TRIPS.map(t => {
-    const existing = localStorage.getItem(`TRAVEL_PACKING_STATE_${t.id}`) || localStorage.getItem(`TRAVEL_PACKING_${t.id}`);
+  const cards = trips.map(t => {
+    const existing = localStorage.getItem(`TRAVEL_PACKING_STATE_${t.id}`);
     const tag = existing ? '<span style="font-size:11px;color:var(--warn);">已有清單</span>' : '<span style="font-size:11px;color:var(--ink-muted);">空白</span>';
     return `<div class="trip-pick-card" onclick="confirmApplyToTrip('${t.id}','${escapeHTML(t.titleZh)}')"><div><div style="font-size:13.5px;font-weight:600;">${escapeHTML(t.titleZh)}</div><div style="font-size:11px;color:var(--ink-sub);margin-top:2px;">${escapeHTML(t.date)} · ${escapeHTML(t.country)}</div></div>${tag}</div>`;
   }).join('');
@@ -1000,7 +1108,6 @@ function deleteTemplate(id) {
   renderPacking();
 }
 
-// 完整母表列表 + 新增/編輯任何物品條件
 function openMasterModal() {
   const listHtml = packMaster.filter(m => !m.isAdhoc).map(m => {
     const conds = [
