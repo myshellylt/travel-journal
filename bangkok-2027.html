@@ -168,7 +168,6 @@ html, body {
 
 .collapse-body.open { display: block; padding-top: 11px; }
 
-/* Minimal Flight Card */
 .flight-leg {
   background: var(--bg);
   border: 1px solid var(--line);
@@ -241,7 +240,7 @@ html, body {
 .info-box-lbl { font-size: 10px; letter-spacing: 0.1em; color: var(--ink-muted); margin-bottom: 3px; }
 .info-box-val { font-size: 12.5px; color: var(--ink); font-weight: 500; line-height: 1.5; }
 
-/* ================= Scrollable Day Pills (Date Top / DAY Bottom) ================= */
+/* ================= Scrollable Day Pills ================= */
 .day-tabs {
   display: flex;
   gap: 8px;
@@ -422,7 +421,7 @@ html, body {
   align-items: center;
   justify-content: center;
   gap: 5px;
-  padding: 8px 12px;
+  padding: 7px 11px;
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.04em;
@@ -437,56 +436,14 @@ html, body {
 .btn-soft { background: var(--linen); color: var(--ink); border-color: var(--line); }
 .btn-danger { color: var(--danger); border-color: #E7CACA; background: #FDF7F7; }
 
-/* ================= Compact Calculator + Expense (Button-based) ================= */
-.seg-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-  margin-bottom: 8px;
-}
+/* ================= Compact Calculator + Expense ================= */
+.seg-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
+.seg-btn { padding: 6px 4px; font-size: 12px; border: 1px solid var(--line); border-radius: 3px; background: var(--bg); color: var(--ink-sub); cursor: pointer; }
+.seg-btn.active { background: var(--btn-main); color: #FDFBF7; border-color: var(--btn-main); font-weight: 500; }
 
-.seg-btn {
-  padding: 6px 4px;
-  font-size: 12px;
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  background: var(--bg);
-  color: var(--ink-sub);
-  cursor: pointer;
-}
-
-.seg-btn.active {
-  background: var(--btn-main);
-  color: #FDFBF7;
-  border-color: var(--btn-main);
-  font-weight: 500;
-}
-
-.pill-scroll {
-  display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  white-space: nowrap;
-  margin-bottom: 8px;
-}
-
-.cat-pill {
-  flex: 0 0 auto;
-  padding: 5px 11px;
-  font-size: 11.5px;
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  background: var(--bg);
-  color: var(--ink-sub);
-  cursor: pointer;
-}
-
-.cat-pill.active {
-  background: var(--btn-main);
-  color: #FDFBF7;
-  border-color: var(--btn-main);
-}
+.pill-scroll { display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; white-space: nowrap; margin-bottom: 8px; }
+.cat-pill { flex: 0 0 auto; padding: 5px 11px; font-size: 11.5px; border: 1px solid var(--line); border-radius: 3px; background: var(--bg); color: var(--ink-sub); cursor: pointer; }
+.cat-pill.active { background: var(--btn-main); color: #FDFBF7; border-color: var(--btn-main); }
 
 .conv-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin-bottom: 6px; }
 .conv-box { background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 7px 10px; }
@@ -502,14 +459,8 @@ html, body {
 .calc-key.eq { background: var(--btn-main); color: #FDFBF7; border-color: var(--btn-main); }
 
 .pool-banner {
-  background: #F7F2EA;
-  border: 1px solid #DFD2C1;
-  border-radius: 4px;
-  padding: 10px 12px;
-  margin-bottom: 10px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  background: #F7F2EA; border: 1px solid #DFD2C1; border-radius: 4px; padding: 10px 12px; margin-bottom: 10px;
+  display: flex; justify-content: space-between; align-items: center;
 }
 .pool-bal { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; font-weight: 600; color: var(--ink); }
 
@@ -518,45 +469,14 @@ html, body {
 .exp-stat-label { font-size: 10px; letter-spacing: 0.1em; color: var(--ink-muted); margin-bottom: 2px; }
 .exp-stat-val { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; font-weight: 600; color: var(--ink); }
 
-.settlement-box {
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 9px 11px;
-  font-size: 12px;
-  line-height: 1.55;
-  color: var(--ink-sub);
-}
-.settle-line {
-  padding: 5px 8px;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  margin-top: 5px;
-  color: var(--ink);
-  font-weight: 500;
-}
+.settlement-box { background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 9px 11px; font-size: 12px; line-height: 1.55; color: var(--ink-sub); }
+.settle-line { padding: 5px 8px; background: var(--paper); border: 1px solid var(--line); border-radius: 3px; margin-top: 5px; color: var(--ink); font-weight: 500; }
 
 .member-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-.m-chip {
-  padding: 4px 10px;
-  font-size: 11.5px;
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  background: var(--bg);
-  color: var(--ink-sub);
-  cursor: pointer;
-}
+.m-chip { padding: 4px 10px; font-size: 11.5px; border: 1px solid var(--line); border-radius: 3px; background: var(--bg); color: var(--ink-sub); cursor: pointer; }
 .m-chip.active { background: var(--btn-main); color: #FDFBF7; border-color: var(--btn-main); }
 
-.exp-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 0;
-  border-bottom: 1px dashed var(--line);
-}
+.exp-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
 .exp-row:last-child { border-bottom: none; }
 .exp-title { font-size: 13px; font-weight: 500; color: var(--ink); }
 .exp-meta { font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
@@ -564,7 +484,7 @@ html, body {
 .exp-amt-main { font-size: 13px; font-weight: 600; color: var(--ink); }
 .exp-amt-sub { font-size: 10.5px; color: var(--ink-muted); }
 
-/* ================= Weather Grid (Inline on Expenses & Modal) ================= */
+/* ================= Weather Grid ================= */
 .weather-now { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
 .weather-temp { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 38px; font-weight: 500; line-height: 1; color: var(--ink); }
 .weather-meta { text-align: right; font-size: 12px; color: var(--ink-sub); line-height: 1.5; }
@@ -574,69 +494,76 @@ html, body {
 .w-day-ico { font-size: 17px; margin-bottom: 3px; }
 .w-day-hl { font-size: 11px; font-weight: 500; color: var(--ink); }
 
-/* ================= Scrollable List Sub-tabs ================= */
+/* ================= Lists & Full Packing Engine ================= */
 .sub-tabs {
-  display: flex;
-  gap: 18px;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  white-space: nowrap;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 14px;
+  display: flex; gap: 18px; overflow-x: auto; -webkit-overflow-scrolling: touch; white-space: nowrap;
+  border-bottom: 1px solid var(--line); margin-bottom: 14px;
 }
-.sub-tab {
-  flex: 0 0 auto;
-  background: none;
-  border: none;
-  padding: 8px 2px 10px;
-  font-size: 12.5px;
-  letter-spacing: 0.08em;
-  color: var(--ink-muted);
-  cursor: pointer;
-  position: relative;
-}
+.sub-tab { flex: 0 0 auto; background: none; border: none; padding: 8px 2px 10px; font-size: 12.5px; letter-spacing: 0.08em; color: var(--ink-muted); cursor: pointer; position: relative; }
 .sub-tab.active { color: var(--ink); font-weight: 600; }
 .sub-tab.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1.5px; background: var(--btn-main); }
 
-.check-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 10px 12px;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  margin-bottom: 7px;
-  cursor: pointer;
+.pack-notes {
+  width: 100%; min-height: 48px; padding: 9px 11px; border: 1px dashed var(--line); border-radius: 4px;
+  background: var(--paper); color: var(--ink); font-size: 12.5px; font-family: inherit; resize: vertical; outline: none; margin-bottom: 14px;
 }
-.check-row.done { background: #F2F5F2; border-color: #D7E2D8; opacity: 0.72; }
+
+.zone-last-minute {
+  background: #FBF6F0; border: 1px solid #E5C8B0; border-radius: 4px; padding: 12px; margin-bottom: 16px;
+}
+.zone-lm-title { font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--warn); margin-bottom: 8px; }
+
+.pack-cat-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 9px 2px 5px; margin-top: 10px; margin-bottom: 7px; border-bottom: 1px solid var(--line);
+  font-size: 12px; font-weight: 600; color: var(--ink); cursor: pointer; user-select: none;
+}
+
+.check-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 9px 11px; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; margin-bottom: 6px; cursor: pointer;
+}
+.check-row.done { background: #F2F5F2; border-color: #D7E2D8; opacity: 0.68; }
 .check-row.done .check-text { text-decoration: line-through; color: var(--ink-muted); }
+.check-row.skipped { border-style: dashed; opacity: 0.55; background: transparent; }
 .check-row.full-row { background: #FDF7F7; border-color: #E7CACA; }
 
-.check-left { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+.check-left { display: flex; align-items: flex-start; gap: 9px; flex: 1; min-width: 0; }
 .check-box {
-  width: 16px; height: 16px; border: 1.2px solid #B8A596; border-radius: 3px;
+  width: 16px; height: 16px; margin-top: 2px; border: 1.2px solid #B8A596; border-radius: 3px;
   display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: #fff; color: #fff; font-size: 10px;
 }
 .check-row.done .check-box { background: var(--sage); border-color: var(--sage); }
-.check-text { font-size: 13px; color: var(--ink); }
-.cat-label { font-size: 12px; font-weight: 600; color: var(--ink-sub); margin: 14px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+.check-text { font-size: 13px; color: var(--ink); line-height: 1.4; word-break: break-word; }
+
+.qty-box { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 3px; background: var(--bg); font-size: 11px; }
+.qty-box button { background: none; border: none; padding: 2px 6px; cursor: pointer; color: var(--ink-sub); }
+.qty-box span { min-width: 15px; text-align: center; font-weight: 500; }
+
+.icon-mini { background: none; border: 1px solid transparent; border-radius: 3px; padding: 3px 5px; cursor: pointer; color: var(--ink-muted); font-size: 11px; }
+.icon-mini.active-checkin { border-color: #D7B4A0; background: #FBF1EB; color: #9C5A37; }
+.icon-mini.active-cabin { border-color: #B4C8D7; background: #EEF5FA; color: #3D6785; }
+.icon-mini.active-lm { border-color: #E0B598; background: #FDF3EC; color: var(--warn); }
+
 .badge { font-size: 10.5px; padding: 2px 7px; border-radius: 2px; border: 1px solid var(--line); color: var(--ink-sub); background: var(--bg); white-space: nowrap; }
 .badge.ok { border-color: #C7DACB; background: #F0F6F1; color: var(--sage); }
 .badge.warn { border-color: #E5C8B0; background: #FBF6F0; color: var(--warn); }
 .badge.full { border-color: #E7CACA; background: #FDF2F2; color: var(--danger); }
 .icon-btn { background: none; border: none; color: var(--ink-muted); cursor: pointer; padding: 4px 6px; font-size: 12px; }
 
+.pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill-toggle { padding: 5px 10px; font-size: 11.5px; border: 1px solid var(--line); border-radius: 3px; background: #fff; color: var(--ink-sub); cursor: pointer; }
+.pill-toggle.active { background: var(--btn-main); border-color: var(--btn-main); color: #fff; }
+
 /* ================= Modal ================= */
 .modal-backdrop {
   position: fixed; inset: 0; background: rgba(42, 29, 19, 0.42); backdrop-filter: blur(2px);
-  display: none; align-items: center; justify-content: center; padding: 18px; z-index: 1000;
+  display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000;
 }
 .modal-backdrop.open { display: flex; }
 .modal-box {
   background: var(--paper); border: 1px solid var(--line); border-radius: 4px;
-  width: 100%; max-width: 440px; max-height: 85dvh; display: flex; flex-direction: column; overflow: hidden;
+  width: 100%; max-width: 440px; max-height: 86dvh; display: flex; flex-direction: column; overflow: hidden;
 }
 .modal-head { display: flex; justify-content: space-between; align-items: center; padding: 13px 16px; border-bottom: 1px solid var(--line); }
 .modal-title { font-family: 'Noto Serif TC', serif; font-size: 15px; font-weight: 600; }
@@ -732,7 +659,6 @@ html, body {
 
     <!-- ================= 02 記錢（4日天氣 + 計算機記帳二合一 + 公數結算） ================= -->
     <section id="panelExpenses" class="view-panel">
-      <!-- 曼谷 4 日天氣預報（直接攤開） -->
       <div class="card">
         <div class="card-kicker">
           <span>BANGKOK 4-DAY WEATHER</span>
@@ -741,7 +667,6 @@ html, body {
         <div id="expWeatherBox" style="font-size:12px;color:var(--ink-muted);">讀取中...</div>
       </div>
 
-      <!-- 計算機 + 記帳二合一（全按鈕，無 Dropdown） -->
       <div class="card">
         <div class="card-kicker">
           <span>CALCULATOR &amp; NEW RECORD</span>
@@ -791,16 +716,13 @@ html, body {
         </div>
 
         <div style="border-top:1px dashed var(--line);padding-top:10px;">
-          <!-- 類型按鈕（無 Dropdown） -->
           <div class="seg-row" id="expTypeBtns">
             <button type="button" class="seg-btn active" onclick="setExpType('spend')">消費 / 墊支</button>
             <button type="button" class="seg-btn" onclick="setExpType('topup')">夾公數</button>
             <button type="button" class="seg-btn" onclick="setExpType('repay')">還款</button>
           </div>
 
-          <!-- 分類 Pill 掣（無 Dropdown） -->
           <div id="catPillsRow" class="pill-scroll"></div>
-
           <input id="expTitle" class="input" type="text" placeholder="項目（如：榮泰河粉 / Grab）" style="margin-bottom:8px;">
 
           <div style="font-size:11px;color:var(--ink-muted);margin-bottom:4px;" id="payerLabel">付款人（誰先俾錢／出公數）</div>
@@ -818,7 +740,6 @@ html, body {
         </div>
       </div>
 
-      <!-- 公數與結算總覽 -->
       <div class="card">
         <div class="card-kicker">
           <span>POOL &amp; SETTLEMENT</span>
@@ -847,7 +768,6 @@ html, body {
         <div id="settlementBox" class="settlement-box">未有消費紀錄</div>
       </div>
 
-      <!-- 紀錄列表（支援編輯 ✎） -->
       <div class="card">
         <div class="card-kicker"><span>RECORDS</span></div>
         <div id="expList"></div>
@@ -896,14 +816,14 @@ html, body {
 <div id="toast" class="toast"></div>
 
 <script>
-const TRIP_ID = 'bangkok-2027-v4';
+const BKK_ID = 'bangkok-2027';
 const ITIN_KEY = `TRAVEL_ITIN_bangkok-2027-v3`;
-const META_KEY = `TRAVEL_META_${TRIP_ID}`;
+const META_KEY = `TRAVEL_META_bangkok-2027-v4`;
 const BACKUP_KEY = `TRAVEL_BACKUP_bangkok-2027-v3`;
 const EXP_KEY = `TRAVEL_EXP_bangkok-2027-v3`;
 const MEM_KEY = `TRAVEL_MEMBERS_bangkok-2027-v3`;
 const RATE_KEY = `TRAVEL_RATE_bangkok-2027-v3`;
-const PACK_KEY = `TRAVEL_PACKING_bangkok-2027`;
+const BKK_PACK_STATE_KEY = `TRAVEL_PACKING_STATE_${BKK_ID}`;
 const BOOK_KEY = `TRAVEL_BOOKINGS_bangkok-2027-v3`;
 const SHOP_KEY = `TRAVEL_SHOP_bangkok-2027-v3`;
 
@@ -929,9 +849,7 @@ function copyText(txt, msg) {
   if (!txt) return;
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(txt).then(() => showToast(msg || '已複製')).catch(() => showToast('複製失敗'));
-  } else {
-    showToast(txt);
-  }
+  } else showToast(txt);
 }
 
 function toggleCollapse(bodyId, arrowId) {
@@ -958,7 +876,7 @@ function switchPanel(name) {
   if (name === 'Lists') renderListSub();
 }
 
-// ================= 1. 天氣（頂部掣 + 記錢頁 4 日預報） =================
+// ================= 1. 天氣 =================
 function wmoInfo(code) {
   if (code === 0) return { icon: '☀️', text: '晴朗' };
   if (code <= 3) return { icon: '⛅', text: '多雲時晴' };
@@ -995,24 +913,20 @@ async function loadWeather(showMsg) {
 function openWeatherModal() {
   if (!weatherDataCache) {
     openModal('曼谷即時天氣', '<div style="font-size:13px;color:var(--ink-muted);">正在讀取曼谷天氣...</div>', '<button class="btn" onclick="closeModal()">關閉</button>');
-    loadWeather();
-    return;
+    loadWeather(); return;
   }
   const cur = weatherDataCache.current;
   const info = wmoInfo(cur.weather_code);
   openModal('曼谷即時天氣 · 4 日預報', `
     <div class="weather-now">
       <div class="weather-temp tabular">${Math.round(cur.temperature_2m)}°C</div>
-      <div class="weather-meta">
-        <div style="font-size:14px;font-weight:500;color:var(--ink);">${info.icon} ${info.text}</div>
-        <div>體感 ${Math.round(cur.apparent_temperature)}°C · 濕度 ${cur.relative_humidity_2m}%</div>
-      </div>
+      <div class="weather-meta"><div style="font-size:14px;font-weight:500;color:var(--ink);">${info.icon} ${info.text}</div><div>體感 ${Math.round(cur.apparent_temperature)}°C · 濕度 ${cur.relative_humidity_2m}%</div></div>
     </div>
     <div class="weather-grid">${renderWeatherGridHtml(weatherDataCache)}</div>
   `, `<button class="btn" onclick="loadWeather(true); closeModal();">刷新</button><button class="btn btn-dark" onclick="closeModal()">關閉</button>`);
 }
 
-// ================= 2. 航班與酒店資料（極簡：班次 + 地點 + 時間 + 機時長） =================
+// ================= 2. 航班與酒店資料 =================
 const DEFAULT_META = {
   outCode: 'UO704', outDate: '01.01 (五)', outFrom: '香港 HKG', outDep: '07:50', outTo: '曼谷 BKK', outArr: '09:55', outDur: '3h 05m',
   inCode: 'UO735', inDate: '01.04 (一)', inFrom: '曼谷 BKK', inDep: '00:35', inTo: '香港 HKG', inArr: '04:30', inDur: '2h 55m',
@@ -1025,10 +939,7 @@ let tripMeta = JSON.parse(localStorage.getItem(META_KEY) || 'null') || { ...DEFA
 function renderTripMeta() {
   document.getElementById('flightLegsBox').innerHTML = `
     <div class="flight-leg">
-      <div class="flight-leg-top">
-        <span>去程 · ${escapeHTML(tripMeta.outDate)}</span>
-        <span class="flight-code-badge">${escapeHTML(tripMeta.outCode)}</span>
-      </div>
+      <div class="flight-leg-top"><span>去程 · ${escapeHTML(tripMeta.outDate)}</span><span class="flight-code-badge">${escapeHTML(tripMeta.outCode)}</span></div>
       <div class="flight-route">
         <div><div class="f-place">${escapeHTML(tripMeta.outFrom)}</div><div class="f-time tabular">${escapeHTML(tripMeta.outDep)}</div></div>
         <div class="f-arrow"><span class="tabular">${escapeHTML(tripMeta.outDur)}</span><div class="f-arrow-line"></div></div>
@@ -1036,10 +947,7 @@ function renderTripMeta() {
       </div>
     </div>
     <div class="flight-leg">
-      <div class="flight-leg-top">
-        <span>回程 · ${escapeHTML(tripMeta.inDate)}</span>
-        <span class="flight-code-badge">${escapeHTML(tripMeta.inCode)}</span>
-      </div>
+      <div class="flight-leg-top"><span>回程 · ${escapeHTML(tripMeta.inDate)}</span><span class="flight-code-badge">${escapeHTML(tripMeta.inCode)}</span></div>
       <div class="flight-route">
         <div><div class="f-place">${escapeHTML(tripMeta.inFrom)}</div><div class="f-time tabular">${escapeHTML(tripMeta.inDep)}</div></div>
         <div class="f-arrow"><span class="tabular">${escapeHTML(tripMeta.inDur)}</span><div class="f-arrow-line"></div></div>
@@ -1076,34 +984,21 @@ function openTripMetaModal() {
 function saveTripMeta() {
   tripMeta = {
     ...tripMeta,
-    outCode: document.getElementById('mOutCode').value.trim(),
-    outDate: document.getElementById('mOutDate').value.trim(),
-    outFrom: document.getElementById('mOutFrom').value.trim(),
-    outTo: document.getElementById('mOutTo').value.trim(),
-    outDep: document.getElementById('mOutDep').value.trim(),
-    outArr: document.getElementById('mOutArr').value.trim(),
-    outDur: document.getElementById('mOutDur').value.trim(),
-    inCode: document.getElementById('mInCode').value.trim(),
-    inDate: document.getElementById('mInDate').value.trim(),
-    inDep: document.getElementById('mInDep').value.trim(),
-    inArr: document.getElementById('mInArr').value.trim(),
-    inDur: document.getElementById('mInDur').value.trim(),
-    hotel: document.getElementById('mHotel').value.trim(),
-    hotelTh: document.getElementById('mHotelTh').value.trim()
+    outCode: document.getElementById('mOutCode').value.trim(), outDate: document.getElementById('mOutDate').value.trim(),
+    outFrom: document.getElementById('mOutFrom').value.trim(), outTo: document.getElementById('mOutTo').value.trim(),
+    outDep: document.getElementById('mOutDep').value.trim(), outArr: document.getElementById('mOutArr').value.trim(), outDur: document.getElementById('mOutDur').value.trim(),
+    inCode: document.getElementById('mInCode').value.trim(), inDate: document.getElementById('mInDate').value.trim(),
+    inDep: document.getElementById('mInDep').value.trim(), inArr: document.getElementById('mInArr').value.trim(), inDur: document.getElementById('mInDur').value.trim(),
+    hotel: document.getElementById('mHotel').value.trim(), hotelTh: document.getElementById('mHotelTh').value.trim()
   };
   localStorage.setItem(META_KEY, JSON.stringify(tripMeta));
-  renderTripMeta();
-  closeModal();
-  showToast('已更新航班與酒店資料');
+  renderTripMeta(); closeModal(); showToast('已更新航班與酒店資料');
 }
 
 // ================= 3. 曼谷 3 日 Timeline 行程 =================
 const DEFAULT_ITINERARY = [
   {
-    day: 'DAY 01',
-    date: '01.01 Fri',
-    en: 'OLD TOWN & KHAO SAN',
-    zh: '抵達曼谷・老城漫步與考山路夜遊',
+    day: 'DAY 01', date: '01.01 Fri', en: 'OLD TOWN & KHAO SAN', zh: '抵達曼谷・老城漫步與考山路夜遊',
     stops: [
       { id: 'st1', time: '09:55', tag: '抵達 / 放行李', title: 'Staybridge Suites Bangkok Sukhumvit', desc: 'UO704 落機去酒店放低行李，順便喺 7-11 買飛碟熱壓多士頂肚。', img: '', map: 'https://www.google.com/maps/search/?api=1&query=Staybridge+Suites+Bangkok+Sukhumvit', book: '', note: '' },
       { id: 'st2', time: '12:30', tag: '咖啡 / 早午餐', title: 'Sarnies Bangkok', desc: '百年老船廠改建嘅人氣咖啡店，必試冷萃咖啡同全日早餐。', img: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80', map: 'https://www.google.com/maps/search/?api=1&query=Sarnies+Bangkok', book: '', note: '' },
@@ -1113,10 +1008,7 @@ const DEFAULT_ITINERARY = [
     ]
   },
   {
-    day: 'DAY 02',
-    date: '01.02 Sat',
-    en: 'LOCAL NOODLES & MICHELIN',
-    zh: '酒店早餐・榮泰河粉、泰式甜品與米芝蓮晚餐',
+    day: 'DAY 02', date: '01.02 Sat', en: 'LOCAL NOODLES & MICHELIN', zh: '酒店早餐・榮泰河粉、泰式甜品與米芝蓮晚餐',
     stops: [
       { id: 'st6', time: '09:00', tag: '酒店早餐', title: 'Staybridge Suites 早餐', desc: '歎完酒店早餐慢慢出門。', img: '', map: 'https://www.google.com/maps/search/?api=1&query=Staybridge+Suites+Bangkok+Sukhumvit', book: '', note: '' },
       { id: 'st7', time: '12:00', tag: '米芝蓮必比登', title: '榮泰河粉 Rung Rueang', desc: '酒店隔離 Sukhumvit 26，行 5–8 分鐘就到，必試招牌冬蔭功豬肉碎粉。', img: 'https://images.unsplash.com/photo-1569562211093-4ed0d0758f12?auto=format&fit=crop&w=900&q=80', map: 'https://www.google.com/maps/search/?api=1&query=Rung+Rueang+Pork+Noodle+Sukhumvit+26', book: '', note: '' },
@@ -1126,10 +1018,7 @@ const DEFAULT_ITINERARY = [
     ]
   },
   {
-    day: 'DAY 03',
-    date: '01.03 Sun',
-    en: 'ROAST PORK, BIG C & FLIGHT',
-    zh: '脆皮燒肉粿汁・Big C 掃手信與返香港',
+    day: 'DAY 03', date: '01.03 Sun', en: 'ROAST PORK, BIG C & FLIGHT', zh: '脆皮燒肉粿汁・Big C 掃手信與返香港',
     stops: [
       { id: 'st11', time: '09:00', tag: '早餐 / 退房', title: '酒店早餐 & Check-out 寄存行李', desc: '食完早餐執好喼寄存喺酒店前台。', img: '', map: 'https://www.google.com/maps/search/?api=1&query=Staybridge+Suites+Bangkok+Sukhumvit', book: '', note: '' },
       { id: 'st12', time: '10:30', tag: '米芝蓮推介', title: 'Kuay Jab Mr. Joe 脆皮燒肉粿汁', desc: '早少少去避開排隊人潮，必點香脆燒肉配胡椒粿汁。', img: 'https://images.unsplash.com/photo-1569562211093-4ed0d0758f12?auto=format&fit=crop&w=900&q=80', map: 'https://www.google.com/maps/search/?api=1&query=Kuay+Jab+Mr+Joe+Bangkok', book: '', note: '' },
@@ -1173,8 +1062,7 @@ function openNoteModal(stopId) {
 function saveStopNoteModal(stopId) {
   const val = document.getElementById('snText').value.trim();
   for (const d of itinerary) { const st = d.stops.find(x => x.id === stopId); if (st) { st.note = val; break; } }
-  saveItinerary(); closeModal(); renderItinerary();
-  showToast(val ? '已儲存筆記' : '已清除筆記');
+  saveItinerary(); closeModal(); renderItinerary(); showToast(val ? '已儲存筆記' : '已清除筆記');
 }
 
 function openEditStopModal(stopId) {
@@ -1226,10 +1114,8 @@ function execAddStop() {
   const title = document.getElementById('nsTitle').value.trim();
   if (!title) return;
   itinerary[activeDayIdx].stops.push({
-    id: 'st_' + Date.now(),
-    time: document.getElementById('nsTime').value.trim() || '12:00',
-    tag: document.getElementById('nsTag').value.trim() || '行程',
-    title, desc: document.getElementById('nsDesc').value.trim(),
+    id: 'st_' + Date.now(), time: document.getElementById('nsTime').value.trim() || '12:00',
+    tag: document.getElementById('nsTag').value.trim() || '行程', title, desc: document.getElementById('nsDesc').value.trim(),
     img: '', map: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(title + ' Bangkok')}`, book: '', note: ''
   });
   itinerary[activeDayIdx].stops.sort((a, b) => a.time.localeCompare(b.time));
@@ -1239,10 +1125,7 @@ function execAddStop() {
 function renderBackupFoods() {
   document.getElementById('backupList').innerHTML = backupFoods.map(f => `
     <div class="backup-item">
-      <div style="min-width:0;">
-        <div style="font-size:13px;font-weight:500;color:var(--ink);">${escapeHTML(f.name)}</div>
-        ${f.note ? `<div style="font-size:11px;color:var(--ink-muted);margin-top:2px;">${escapeHTML(f.note)}</div>` : ''}
-      </div>
+      <div style="min-width:0;"><div style="font-size:13px;font-weight:500;color:var(--ink);">${escapeHTML(f.name)}</div>${f.note ? `<div style="font-size:11px;color:var(--ink-muted);margin-top:2px;">${escapeHTML(f.note)}</div>` : ''}</div>
       <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
         <a class="link-btn" style="padding:4px 8px;" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f.name + ' Bangkok')}" target="_blank" rel="noopener">Maps</a>
         <button class="icon-btn" onclick="copyText('${escapeHTML(f.name)}','已複製店名')">複製</button>
@@ -1316,7 +1199,7 @@ function renderItinerary() {
   `;
 }
 
-// ================= 4. 計算機 + 記錢（全按鈕 + 可編輯紀錄） =================
+// ================= 4. 計算機 + 記錢 =================
 const EXP_CATS = ['飲食', '交通', '購物', '按摩', '住宿', '其他'];
 let calcStr = '';
 let thbFirst = true;
@@ -1334,8 +1217,7 @@ async function loadExchangeRate() {
     const data = await res.json();
     if (data && data.rates && data.rates.HKD) {
       thbToHkd = data.rates.HKD;
-      updateRateUI();
-      updateCalcUI();
+      updateRateUI(); updateCalcUI();
     }
   } catch (e) { updateRateUI(); }
 }
@@ -1343,9 +1225,8 @@ async function loadExchangeRate() {
 function updateRateUI() { document.getElementById('rateInfo').textContent = `1 THB ≈ ${thbToHkd.toFixed(4)} HKD ✎`; }
 
 function openRateModal() {
-  openModal('手動設定匯率', `
-    <div class="field"><label>1 THB 等於幾多 HKD？（例如 SuperRich 唱錢價：0.2235）</label><input id="rateInp" class="input tabular" type="number" step="0.0001" value="${thbToHkd.toFixed(4)}"></div>
-  `, `<button class="btn" onclick="resetAutoRate()">恢復自動</button><button class="btn btn-dark" onclick="saveManualRate()">儲存</button>`);
+  openModal('手動設定匯率', `<div class="field"><label>1 THB 等於幾多 HKD？</label><input id="rateInp" class="input tabular" type="number" step="0.0001" value="${thbToHkd.toFixed(4)}"></div>`,
+    `<button class="btn" onclick="resetAutoRate()">恢復自動</button><button class="btn btn-dark" onclick="saveManualRate()">儲存</button>`);
 }
 
 function saveManualRate() {
@@ -1386,32 +1267,26 @@ function setExpType(t) {
   expType = t;
   const btns = document.querySelectorAll('#expTypeBtns .seg-btn');
   ['spend', 'topup', 'repay'].forEach((k, i) => btns[i].classList.toggle('active', k === t));
-
   const catRow = document.getElementById('catPillsRow');
   const splitSec = document.getElementById('splitSection');
   const titleInp = document.getElementById('expTitle');
-
   if (t === 'topup') {
-    catRow.style.display = 'none';
-    splitSec.style.display = 'none';
+    catRow.style.display = 'none'; splitSec.style.display = 'none';
     document.getElementById('payerLabel').textContent = '誰夾錢入公數？';
     titleInp.placeholder = '例如：首輪夾公數';
   } else if (t === 'repay') {
-    catRow.style.display = 'none';
-    splitSec.style.display = 'block';
+    catRow.style.display = 'none'; splitSec.style.display = 'block';
     document.getElementById('payerLabel').textContent = '還款人（邊個過錢俾人？）';
     document.getElementById('splitLabel').textContent = '收款人（剔邊個？）';
     selectedSplit = selectedSplit.length ? [selectedSplit[0]] : [members[0]];
     titleInp.placeholder = '例如：轉帳找數 / 還款';
   } else {
-    catRow.style.display = 'flex';
-    splitSec.style.display = 'block';
+    catRow.style.display = 'flex'; splitSec.style.display = 'block';
     document.getElementById('payerLabel').textContent = '付款人（誰先俾錢／出公數）';
     document.getElementById('splitLabel').textContent = '分攤對象（只剔某人 = 代付欠款）';
     titleInp.placeholder = '項目（如：榮泰河粉 / Grab）';
   }
-  renderCatPills();
-  renderMemberChips();
+  renderCatPills(); renderMemberChips();
 }
 
 function renderCatPills() {
@@ -1420,15 +1295,11 @@ function renderCatPills() {
   ).join('');
 }
 
-function saveExpenses() {
-  localStorage.setItem(EXP_KEY, JSON.stringify(expenses));
-  localStorage.setItem(MEM_KEY, JSON.stringify(members));
-}
+function saveExpenses() { localStorage.setItem(EXP_KEY, JSON.stringify(expenses)); localStorage.setItem(MEM_KEY, JSON.stringify(members)); }
 
 function openMembersModal() {
-  openModal('同行成員設定', `
-    <div class="field"><label>成員名單（用逗號分隔）</label><input id="memInp" class="input" value="${escapeHTML(members.join(', '))}"></div>
-  `, `<button class="btn" onclick="closeModal()">取消</button><button class="btn btn-dark" onclick="saveMembers()">儲存</button>`);
+  openModal('同行成員設定', `<div class="field"><label>成員名單（用逗號分隔）</label><input id="memInp" class="input" value="${escapeHTML(members.join(', '))}"></div>`,
+    `<button class="btn" onclick="closeModal()">取消</button><button class="btn btn-dark" onclick="saveMembers()">儲存</button>`);
 }
 
 function saveMembers() {
@@ -1442,11 +1313,9 @@ function saveMembers() {
 function renderMemberChips() {
   const payerOpts = expType === 'topup' ? [...members] : ['公數', ...members];
   if (!payerOpts.includes(selectedPayer)) selectedPayer = payerOpts[0];
-
   document.getElementById('payerChips').innerHTML = payerOpts.map(p =>
     `<button type="button" class="m-chip ${selectedPayer === p ? 'active' : ''}" onclick="selectedPayer='${escapeHTML(p)}'; renderMemberChips();">${p === '公數' ? '公數錢包' : escapeHTML(p)}</button>`
   ).join('');
-
   document.getElementById('splitChips').innerHTML = members.map(m => {
     const active = selectedSplit.includes(m);
     return `<button type="button" class="m-chip ${active ? 'active' : ''}" onclick="toggleSplitMember('${escapeHTML(m)}')">${escapeHTML(m)}</button>`;
@@ -1466,26 +1335,14 @@ function addExpense() {
   const currency = thbFirst ? 'THB' : 'HKD';
   const title = document.getElementById('expTitle').value.trim() || (expType === 'topup' ? '夾公數' : (expType === 'repay' ? '還款找數' : ''));
   const category = expType === 'spend' ? expCat : (expType === 'topup' ? '公數入金' : '還款');
-
   if (!amount || amount <= 0) { showToast('請先喺上方計算機輸入金額'); return; }
   if (expType === 'spend' && !title) { showToast('請輸入項目名稱'); return; }
-
   const now = new Date();
   expenses.push({
-    id: 'e_' + Date.now(),
-    date: `${now.getMonth()+1}/${now.getDate()}`,
-    type: expType, title, category,
-    amount: Math.round(amount * 100) / 100,
-    currency,
-    payer: selectedPayer,
-    split: expType === 'topup' ? [] : [...selectedSplit]
+    id: 'e_' + Date.now(), date: `${now.getMonth()+1}/${now.getDate()}`, type: expType, title, category,
+    amount: Math.round(amount * 100) / 100, currency, payer: selectedPayer, split: expType === 'topup' ? [] : [...selectedSplit]
   });
-
-  saveExpenses();
-  document.getElementById('expTitle').value = '';
-  calcClear();
-  renderExpenses();
-  showToast('已記低');
+  saveExpenses(); document.getElementById('expTitle').value = ''; calcClear(); renderExpenses(); showToast('已記低');
 }
 
 function openEditExpenseModal(id) {
@@ -1497,7 +1354,6 @@ function openEditExpenseModal(id) {
     const chk = (it.split || members).includes(m) ? 'checked' : '';
     return `<label style="display:inline-flex;align-items:center;gap:4px;margin-right:10px;font-size:12.5px;color:var(--ink);"><input type="checkbox" class="ed-sp" value="${escapeHTML(m)}" ${chk}>${escapeHTML(m)}</label>`;
   }).join('');
-
   openModal('編輯記帳紀錄', `
     <div class="field"><label>項目名稱</label><input id="eeTitle" class="input" value="${escapeHTML(it.title)}"></div>
     <div class="form-grid">
@@ -1507,11 +1363,7 @@ function openEditExpenseModal(id) {
       <div class="field"><label>分類</label><select id="eeCat" class="select">${catOpts}</select></div>
     </div>
     ${it.type !== 'topup' ? `<div class="field"><label>分攤對象</label><div>${splitChecks}</div></div>` : ''}
-  `, `
-    <button class="btn btn-danger" onclick="deleteExpense('${escapeHTML(id)}'); closeModal();">刪除</button>
-    <button class="btn" onclick="closeModal()">取消</button>
-    <button class="btn btn-dark" onclick="saveEditExpense('${escapeHTML(id)}')">儲存</button>
-  `);
+  `, `<button class="btn btn-danger" onclick="deleteExpense('${escapeHTML(id)}'); closeModal();">刪除</button><button class="btn" onclick="closeModal()">取消</button><button class="btn btn-dark" onclick="saveEditExpense('${escapeHTML(id)}')">儲存</button>`);
 }
 
 function saveEditExpense(id) {
@@ -1531,10 +1383,7 @@ function saveEditExpense(id) {
   saveExpenses(); closeModal(); renderExpenses(); showToast('已更新紀錄');
 }
 
-function deleteExpense(id) {
-  expenses = expenses.filter(e => e.id !== id);
-  saveExpenses(); renderExpenses(); showToast('已刪除');
-}
+function deleteExpense(id) { expenses = expenses.filter(e => e.id !== id); saveExpenses(); renderExpenses(); showToast('已刪除'); }
 
 function renderExpenses() {
   let poolThb = 0, totalSpendThb = 0, totalSpendHkd = 0;
@@ -1544,7 +1393,6 @@ function renderExpenses() {
   expenses.forEach(it => {
     const amtThb = it.currency === 'THB' ? Number(it.amount) : Number(it.amount) / thbToHkd;
     const amtHkd = it.currency === 'HKD' ? Number(it.amount) : Number(it.amount) * thbToHkd;
-
     if (it.type === 'topup') {
       poolThb += amtThb;
       if (netHkd[it.payer] !== undefined) netHkd[it.payer] += amtHkd;
@@ -1553,8 +1401,7 @@ function renderExpenses() {
       if (netHkd[it.payer] !== undefined) netHkd[it.payer] += amtHkd;
       targets.forEach(t => { if (netHkd[t] !== undefined) netHkd[t] -= amtHkd / targets.length; });
     } else {
-      totalSpendThb += amtThb;
-      totalSpendHkd += amtHkd;
+      totalSpendThb += amtThb; totalSpendHkd += amtHkd;
       const targets = (it.split && it.split.length) ? it.split : [...members];
       const share = amtHkd / targets.length;
       if (it.payer === '公數') poolThb -= amtThb;
@@ -1586,23 +1433,15 @@ function renderExpenses() {
   }
 
   const settleEl = document.getElementById('settlementBox');
-  if (!expenses.length) {
-    settleEl.textContent = '未有消費紀錄';
-  } else {
-    const tHtml = transfers.length
-      ? transfers.map(t => `<div class="settle-line tabular">${escapeHTML(t)}</div>`).join('')
-      : `<div class="settle-line">目前各人帳目已拉平</div>`;
-    const poolShareNote = poolThb > 0.5 && members.length > 0
-      ? `<div style="margin-top:7px;font-size:11.5px;color:var(--sage);">公數錢包尚餘 ฿${Math.round(poolThb)}（每人可分回 ≈ ฿${Math.round(poolThb / members.length)}）</div>`
-      : '';
+  if (!expenses.length) settleEl.textContent = '未有消費紀錄';
+  else {
+    const tHtml = transfers.length ? transfers.map(t => `<div class="settle-line tabular">${escapeHTML(t)}</div>`).join('') : `<div class="settle-line">目前各人帳目已拉平</div>`;
+    const poolShareNote = poolThb > 0.5 && members.length > 0 ? `<div style="margin-top:7px;font-size:11.5px;color:var(--sage);">公數錢包尚餘 ฿${Math.round(poolThb)}（每人可分回 ≈ ฿${Math.round(poolThb / members.length)}）</div>` : '';
     settleEl.innerHTML = `<div>最終結算：</div>${tHtml}${poolShareNote}`;
   }
 
   const listEl = document.getElementById('expList');
-  if (!expenses.length) {
-    listEl.innerHTML = `<div style="text-align:center;padding:20px 0;font-size:12.5px;color:var(--ink-muted);">暫未有紀錄</div>`;
-    return;
-  }
+  if (!expenses.length) { listEl.innerHTML = `<div style="text-align:center;padding:20px 0;font-size:12.5px;color:var(--ink-muted);">暫未有紀錄</div>`; return; }
 
   listEl.innerHTML = [...expenses].reverse().map(it => {
     const sym = it.currency === 'HKD' ? 'HK$' : '฿';
@@ -1610,23 +1449,126 @@ function renderExpenses() {
     const splitText = it.type === 'topup' ? '存入公數' : `分攤：${(it.split || members).join('、')}`;
     return `
       <div class="exp-row">
-        <div style="min-width:0;">
-          <div class="exp-title">${escapeHTML(it.title)}</div>
-          <div class="exp-meta">${escapeHTML(it.date)} · ${escapeHTML(payerName)} · ${escapeHTML(splitText)}</div>
-        </div>
+        <div style="min-width:0;"><div class="exp-title">${escapeHTML(it.title)}</div><div class="exp-meta">${escapeHTML(it.date)} · ${escapeHTML(payerName)} · ${escapeHTML(splitText)}</div></div>
         <div style="display:flex;align-items:center;gap:4px;">
-          <div class="exp-amt tabular">
-            <div class="exp-amt-main">${sym}${Number(it.amount).toLocaleString('en-US')}</div>
-            <div class="exp-amt-sub">${escapeHTML(it.category)}</div>
-          </div>
+          <div class="exp-amt tabular"><div class="exp-amt-main">${sym}${Number(it.amount).toLocaleString('en-US')}</div><div class="exp-amt-sub">${escapeHTML(it.category)}</div></div>
           <button class="icon-btn" onclick="openEditExpenseModal('${escapeHTML(it.id)}')">✎</button>
         </div>
       </div>`;
   }).join('');
 }
 
-// ================= 5. 清單（行李含清空掣 / 預約 / 手信 —— 全部支援 Edit） =================
+// ================= 5. 完整 Packing Engine + 預約 + 手信 =================
+const DEFAULT_PACKING_MASTER = [
+  {id:'p1',name:'Passport',cat:'🪪 證件及財物',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p2',name:'回鄉證',cat:'🪪 證件及財物',days:[],weather:[],people:'',loc:['大陸'],qtyRule:'=1'},
+  {id:'p3',name:'身分證',cat:'🪪 證件及財物',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p4',name:'現金',cat:'🪪 證件及財物',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p5',name:'credit / debit card',cat:'🪪 證件及財物',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p6',name:'提款卡',cat:'🪪 證件及財物',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p7',name:'電話卡 (連針)',cat:'🪪 證件及財物',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p8',name:'列印文件',cat:'🪪 證件及財物',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p9',name:'電話叉電線',cat:'🔌 電子產品',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p10',name:'電腦叉電線',cat:'🔌 電子產品',days:['>5日'],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p11',name:'Apple Watch 叉電線',cat:'🔌 電子產品',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p12',name:'拖板',cat:'🔌 電子產品',days:['>5日'],weather:[],people:'>2人',loc:[],qtyRule:'=1'},
+  {id:'p13',name:'Type C 線',cat:'🔌 電子產品',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p14',name:'USB to C 線',cat:'🔌 電子產品',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p15',name:'尿袋',cat:'🔌 電子產品',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p16',name:'轉插',cat:'🔌 電子產品',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p17',name:'Mouse',cat:'🔌 電子產品',days:['>5日'],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p18',name:'電腦',cat:'🔌 電子產品',days:['>5日'],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p19',name:'機頂盒 + Remote',cat:'🔌 電子產品',days:[],weather:[],people:'',loc:['大陸'],qtyRule:'=1'},
+  {id:'p20',name:'iPad',cat:'🔌 電子產品',days:['3-5日','>5日'],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p21',name:'直髮夾',cat:'🔌 電子產品',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p22',name:'風筒',cat:'🔌 電子產品',days:['>5日'],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p23',name:'洗頭水',cat:'🧴 化妝梳洗',days:[],weather:[],people:'',loc:[],qtyRule:'=人數'},
+  {id:'p24',name:'護髮素',cat:'🧴 化妝梳洗',days:[],weather:[],people:'',loc:[],qtyRule:'=人數'},
+  {id:'p25',name:'沐浴露',cat:'🧴 化妝梳洗',days:[],weather:[],people:'',loc:[],qtyRule:'=人數'},
+  {id:'p26',name:'洗面乳',cat:'🧴 化妝梳洗',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p27',name:'卸妝油',cat:'🧴 化妝梳洗',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p28',name:'分裝樽',cat:'🧴 化妝梳洗',days:[],weather:[],people:'',loc:[],qtyRule:'手動'},
+  {id:'p29',name:'Toner',cat:'🧴 化妝梳洗',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p30',name:'面霜',cat:'🧴 化妝梳洗',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p31',name:'精華',cat:'🧴 化妝梳洗',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p32',name:'防曬',cat:'🧴 化妝梳洗',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p33',name:'妝前打底',cat:'🧴 化妝梳洗',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p34',name:'粉底',cat:'🧴 化妝梳洗',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p35',name:'碎粉',cat:'🧴 化妝梳洗',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p36',name:'遮瑕膏',cat:'🧴 化妝梳洗',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p37',name:'眉筆',cat:'🧴 化妝梳洗',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p38',name:'眼線筆',cat:'🧴 化妝梳洗',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p39',name:'臥蠶筆',cat:'🧴 化妝梳洗',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p40',name:'眼影',cat:'🧴 化妝梳洗',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p41',name:'Highlight',cat:'🧴 化妝梳洗',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p42',name:'陰影',cat:'🧴 化妝梳洗',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p43',name:'胭脂',cat:'🧴 化妝梳洗',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p44',name:'唇膏',cat:'🧴 化妝梳洗',days:[],weather:[],people:'',loc:[],qtyRule:'手動'},
+  {id:'p45',name:'潤唇膏',cat:'🧴 化妝梳洗',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p46',name:'雙眼皮貼',cat:'🧴 化妝梳洗',days:[],weather:[],people:'',loc:[],qtyRule:'手動'},
+  {id:'p47',name:'化妝棉',cat:'🧴 化妝梳洗',days:[],weather:[],people:'',loc:[],qtyRule:'=日數'},
+  {id:'p48',name:'化妝掃',cat:'🧴 化妝梳洗',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p49',name:'面膜',cat:'🧴 化妝梳洗',days:[],weather:[],people:'',loc:[],qtyRule:'=日數'},
+  {id:'p50',name:'暗瘡膏',cat:'🧴 化妝梳洗',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p51',name:'暗瘡針',cat:'🧴 化妝梳洗',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p52',name:'梳',cat:'🧴 化妝梳洗',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p53',name:'橡筋',cat:'🧴 化妝梳洗',days:[],weather:[],people:'',loc:[],qtyRule:'手動'},
+  {id:'p54',name:'魚尾夾',cat:'🧴 化妝梳洗',days:[],weather:[],people:'',loc:[],qtyRule:'手動'},
+  {id:'p55',name:'捲捲髮捲',cat:'🧴 化妝梳洗',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p56',name:'牙刷',cat:'🧴 化妝梳洗',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p57',name:'牙膏',cat:'🧴 化妝梳洗',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p58',name:'漱口杯',cat:'🧴 化妝梳洗',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p59',name:'漱口水',cat:'🧴 化妝梳洗',days:[],weather:[],people:'',loc:[],qtyRule:'手動'},
+  {id:'p60',name:'毛巾',cat:'🧴 化妝梳洗',days:[],weather:[],people:'',loc:[],qtyRule:'手動'},
+  {id:'p61',name:'睡衣',cat:'👕 衣物及配件',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p62',name:'內褲',cat:'👕 衣物及配件',days:[],weather:[],people:'',loc:[],qtyRule:'=日數'},
+  {id:'p63',name:'胸圍',cat:'👕 衣物及配件',days:[],weather:[],people:'',loc:[],qtyRule:'=日數'},
+  {id:'p64',name:'打底褲',cat:'👕 衣物及配件',days:[],weather:[],people:'',loc:[],qtyRule:'=日數'},
+  {id:'p65',name:'襪子',cat:'👕 衣物及配件',days:[],weather:[],people:'',loc:[],qtyRule:'=日數'},
+  {id:'p66',name:'拖鞋',cat:'👕 衣物及配件',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p67',name:'泳衣',cat:'👕 衣物及配件',days:[],weather:['夏'],people:'',loc:[],qtyRule:'=1'},
+  {id:'p68',name:'冷帽',cat:'👕 衣物及配件',days:[],weather:['冬'],people:'',loc:[],qtyRule:'=1'},
+  {id:'p69',name:'手套',cat:'👕 衣物及配件',days:[],weather:['冬'],people:'',loc:[],qtyRule:'=1'},
+  {id:'p70',name:'眼鏡',cat:'👕 衣物及配件',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p71',name:'隱形眼鏡',cat:'👕 衣物及配件',days:[],weather:[],people:'',loc:[],qtyRule:'=日數'},
+  {id:'p72',name:'太陽眼鏡',cat:'👕 衣物及配件',days:[],weather:['夏'],people:'',loc:[],qtyRule:'=1'},
+  {id:'p73',name:'電話掛繩',cat:'👕 衣物及配件',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p74',name:'常備常規藥',cat:'💊 藥物及雜物',days:[],weather:[],people:'',loc:[],qtyRule:'手動'},
+  {id:'p75',name:'清熱酷',cat:'💊 藥物及雜物',days:[],weather:[],people:'',loc:[],qtyRule:'手動'},
+  {id:'p76',name:'衛生巾',cat:'💊 藥物及雜物',days:[],weather:[],people:'',loc:[],qtyRule:'手動'},
+  {id:'p77',name:'護墊',cat:'💊 藥物及雜物',days:[],weather:[],people:'',loc:[],qtyRule:'=日數'},
+  {id:'p78',name:'紙巾',cat:'💊 藥物及雜物',days:[],weather:[],people:'',loc:[],qtyRule:'手動'},
+  {id:'p79',name:'濕紙巾',cat:'💊 藥物及雜物',days:[],weather:[],people:'',loc:[],qtyRule:'手動'},
+  {id:'p80',name:'雨傘',cat:'💊 藥物及雜物',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p81',name:'環保袋',cat:'💊 藥物及雜物',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p82',name:'耳塞',cat:'💊 藥物及雜物',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p83',name:'頸枕',cat:'💊 藥物及雜物',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p84',name:'原子筆',cat:'💊 藥物及雜物',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p85',name:'繩子',cat:'💊 藥物及雜物',days:[],weather:[],people:'',loc:['日本'],qtyRule:'手動'},
+  {id:'p86',name:'膠紙',cat:'💊 藥物及雜物',days:[],weather:[],people:'',loc:['日本'],qtyRule:'=1'},
+  {id:'p87',name:'手提風扇',cat:'📦 行李及家品',days:[],weather:['夏'],people:'',loc:[],qtyRule:'=1'},
+  {id:'p88',name:'暖包',cat:'📦 行李及家品',days:[],weather:['冬'],people:'',loc:[],qtyRule:'=日數'},
+  {id:'p89',name:'水泡',cat:'📦 行李及家品',days:[],weather:['夏'],people:'',loc:[],qtyRule:'=1'},
+  {id:'p90',name:'抽真空袋',cat:'📦 行李及家品',days:[],weather:[],people:'',loc:[],qtyRule:'手動'},
+  {id:'p91',name:'抽真空機',cat:'📦 行李及家品',days:['>5日'],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p92',name:'衣架',cat:'📦 行李及家品',days:[],weather:[],people:'',loc:[],qtyRule:'手動'},
+  {id:'p93',name:'衣架掛架',cat:'📦 行李及家品',days:[],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p94',name:'行李鎖',cat:'📦 行李及家品',days:['>5日'],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p95',name:'行李帶',cat:'📦 行李及家品',days:['>5日'],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p96',name:'RFID 防盜卡套',cat:'📦 行李及家品',days:['>5日'],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p97',name:'折疊飯盒',cat:'📦 行李及家品',days:['>5日'],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p98',name:'即棄餐具',cat:'📦 行李及家品',days:['>5日'],weather:[],people:'',loc:[],qtyRule:'手動'},
+  {id:'p99',name:'洗潔精紙',cat:'📦 行李及家品',days:['>5日'],weather:[],people:'',loc:[],qtyRule:'手動'},
+  {id:'p100',name:'旅行水煲',cat:'📦 行李及家品',days:['>5日'],weather:[],people:'',loc:[],qtyRule:'=1'},
+  {id:'p101',name:'密實膠袋',cat:'📦 行李及家品',days:['>5日'],weather:[],people:'',loc:[],qtyRule:'手動'},
+  {id:'p102',name:'透明膠袋',cat:'📦 行李及家品',days:['>5日'],weather:[],people:'',loc:[],qtyRule:'手動'},
+  {id:'p103',name:'垃圾袋',cat:'📦 行李及家品',days:['>5日'],weather:[],people:'',loc:[],qtyRule:'手動'},
+  {id:'p104',name:'防蚊液 / 蚊怕水',cat:'💊 藥物及雜物',days:[],weather:['夏'],people:'',loc:['泰國'],qtyRule:'=1'}
+];
+
 let activeListSub = 'packing';
+let bkkPackSearch = '';
+let bkkCatCollapsed = {};
 
 const DEFAULT_BOOKINGS = [
   { id: 'b1', title: 'HK Express 機票 UO704 / UO735', note: '01.01 去 / 01.04 00:35 返', url: '', status: 'confirmed' },
@@ -1643,22 +1585,24 @@ const DEFAULT_SHOPPING = [
   { id: 's4', name: '小老闆紫菜 / 芒果乾 / 7-11 零食', note: '', done: false }
 ];
 
-const DEFAULT_BKK_PACKING = [
-  { id: 'bp1', name: 'Passport', cat: '🪪 證件及財物', qty: 1, bag: 'cabin', zone: 'normal', packed: false },
-  { id: 'bp2', name: '身分證', cat: '🪪 證件及財物', qty: 1, bag: 'cabin', zone: 'normal', packed: false },
-  { id: 'bp3', name: '泰銖現金 & 信用卡', cat: '🪪 證件及財物', qty: 1, bag: 'cabin', zone: 'normal', packed: false },
-  { id: 'bp4', name: '電話叉電線 & 尿袋', cat: '🔌 電子產品', qty: 1, bag: 'cabin', zone: 'last_minute', packed: false },
-  { id: 'bp5', name: '防曬 & 護膚化妝品', cat: '🧴 化妝梳洗', qty: 1, bag: 'checkin', zone: 'normal', packed: false },
-  { id: 'bp6', name: '內衣褲 & 襪子', cat: '👕 衣物及配件', qty: 3, bag: 'checkin', zone: 'normal', packed: false },
-  { id: 'bp7', name: '太陽眼鏡 & 手提風扇', cat: '👕 衣物及配件', qty: 1, bag: 'cabin', zone: 'normal', packed: false },
-  { id: 'bp8', name: '常備藥 & 防蚊液', cat: '💊 藥物及雜物', qty: 1, bag: 'checkin', zone: 'normal', packed: false }
-];
-
 let bookings = JSON.parse(localStorage.getItem(BOOK_KEY) || 'null') || DEFAULT_BOOKINGS;
 let shopping = JSON.parse(localStorage.getItem(SHOP_KEY) || 'null') || DEFAULT_SHOPPING;
 
 function saveBookings() { localStorage.setItem(BOOK_KEY, JSON.stringify(bookings)); }
 function saveShopping() { localStorage.setItem(SHOP_KEY, JSON.stringify(shopping)); }
+
+function getMasterList() {
+  const m = JSON.parse(localStorage.getItem('TJ_PACKING_MASTER') || 'null');
+  return (m && m.length) ? m : JSON.parse(JSON.stringify(DEFAULT_PACKING_MASTER));
+}
+
+function getBkkPackState() {
+  return JSON.parse(localStorage.getItem(BKK_PACK_STATE_KEY) || 'null') || {
+    isSetup: false, trip: { days: 3, weather: '夏', people: 2, loc: ['泰國'] }, notes: '', items: {}, activeTemplateId: null
+  };
+}
+
+function saveBkkPackState(st) { localStorage.setItem(BKK_PACK_STATE_KEY, JSON.stringify(st)); }
 
 function switchListSub(sub) {
   activeListSub = sub;
@@ -1668,66 +1612,164 @@ function switchListSub(sub) {
   renderListSub();
 }
 
-function loadDefaultBkkPacking() {
-  localStorage.setItem(PACK_KEY, JSON.stringify({ items: JSON.parse(JSON.stringify(DEFAULT_BKK_PACKING)), notes: '' }));
-  renderListSub(); showToast('已載入曼谷預設清單');
+function buildFilteredItems(days, weather, people, loc, oldItems) {
+  const master = getMasterList();
+  const newItems = {};
+  Object.keys(oldItems || {}).forEach(k => { if (k.startsWith('p_adhoc_')) newItems[k] = oldItems[k]; });
+  const dayCat = days < 2 ? '<2日' : (days <= 5 ? '3-5日' : '>5日');
+  master.forEach(m => {
+    if (m.days && m.days.length && !m.days.includes(dayCat)) return;
+    if (m.weather && m.weather.length && !m.weather.includes(weather)) return;
+    if (m.people === '>2人' && people <= 2) return;
+    let zone = 'normal';
+    if (m.loc && m.loc.length && !m.loc.some(l => loc.includes(l))) zone = 'skipped';
+    let qty = 1;
+    if (m.qtyRule === '=日數') qty = days;
+    else if (m.qtyRule === '=日數+1') qty = days + 1;
+    else if (m.qtyRule === '=人數') qty = people;
+    newItems[m.id] = (oldItems && oldItems[m.id])
+      ? { packed: oldItems[m.id].packed, zone: oldItems[m.id].zone === 'last_minute' ? 'last_minute' : zone, qty, bag: oldItems[m.id].bag || '' }
+      : { packed: false, zone, qty, bag: '' };
+  });
+  return newItems;
 }
 
-function confirmClearPacking() {
-  openModal('清空行李清單', '<p style="font-size:13px;color:var(--ink-sub);line-height:1.6;">確定要清空目前曼谷專屬行李清單？清空後可重新載入預設清單或由主頁套用。</p>', `
+function quickGenBkkPacking() {
+  const st = getBkkPackState();
+  st.trip = { days: 3, weather: '夏', people: 2, loc: ['泰國'] };
+  st.isSetup = true;
+  st.activeTemplateId = null;
+  st.items = buildFilteredItems(3, '夏', 2, ['泰國'], st.items);
+  saveBkkPackState(st);
+  renderListSub();
+  showToast('已產生曼谷 3 日完整清單');
+}
+
+function importFromHomePacking() {
+  const home = JSON.parse(localStorage.getItem('TJ_PACKING_STATE') || 'null');
+  if (!home || !home.isSetup || !Object.keys(home.items || {}).length) {
+    showToast('主頁 02 PACKING 暫未建立清單'); return;
+  }
+  const cloned = JSON.parse(JSON.stringify(home.items));
+  Object.keys(cloned).forEach(k => { cloned[k].packed = false; });
+  saveBkkPackState({ isSetup: true, trip: home.trip || { days: 3, weather: '夏', people: 2, loc: ['泰國'] }, notes: home.notes || '', items: cloned, activeTemplateId: home.activeTemplateId || null });
+  renderListSub();
+  showToast('已由主頁匯入完整清單');
+}
+
+function openBkkTripSetupModal() {
+  const st = getBkkPackState();
+  const t = st.trip || { days: 3, weather: '夏', people: 2, loc: ['泰國'] };
+  const allLocs = ['日本', '大陸', '台灣', '韓國', '泰國', '歐洲'];
+  const locHtml = allLocs.map(l => `<button type="button" class="pill-toggle bkk-loc ${(t.loc||[]).includes(l)?'active':''}" onclick="this.classList.toggle('active')">${l}</button>`).join('');
+  openModal('調整曼谷旅程條件', `
+    <div class="field"><label>旅程日數</label><input type="number" id="bsDays" class="input" min="1" value="${t.days || 3}"></div>
+    <div class="field"><label>天氣季節</label>
+      <select id="bsWeather" class="select">
+        <option value="" ${t.weather===''?'selected':''}>普通 / 四季</option>
+        <option value="夏" ${t.weather==='夏'?'selected':''}>夏天（熱）</option>
+        <option value="冬" ${t.weather==='冬'?'selected':''}>冬天（凍）</option>
+      </select>
+    </div>
+    <div class="field"><label>同行人數</label><input type="number" id="bsPeople" class="input" min="1" value="${t.people || 2}"></div>
+    <div class="field"><label>特殊地點</label><div class="pill-group">${locHtml}</div></div>
+  `, `<button class="btn" onclick="closeModal()">取消</button><button class="btn btn-dark" onclick="execBkkSetup()">更新清單</button>`);
+}
+
+function execBkkSetup() {
+  const st = getBkkPackState();
+  const days = Math.max(1, parseInt(document.getElementById('bsDays').value) || 3);
+  const weather = document.getElementById('bsWeather').value;
+  const people = Math.max(1, parseInt(document.getElementById('bsPeople').value) || 2);
+  const loc = [...document.querySelectorAll('.bkk-loc.active')].map(b => b.textContent.trim());
+  st.trip = { days, weather, people, loc };
+  st.isSetup = true;
+  st.activeTemplateId = null;
+  st.items = buildFilteredItems(days, weather, people, loc, st.items);
+  saveBkkPackState(st);
+  closeModal(); renderListSub(); showToast('已更新曼谷清單');
+}
+
+function bkkTogglePacked(id) {
+  const st = getBkkPackState();
+  if (!st.items[id]) return;
+  st.items[id].packed = !st.items[id].packed;
+  saveBkkPackState(st); renderListSub();
+}
+
+function bkkSetZone(id, zone, e) {
+  if (e) e.stopPropagation();
+  const st = getBkkPackState();
+  if (!st.items[id]) st.items[id] = { packed: false, zone: 'normal', qty: 1, bag: '' };
+  st.items[id].zone = zone;
+  if (zone === 'skipped') st.items[id].packed = false;
+  saveBkkPackState(st); renderListSub();
+}
+
+function bkkStepQty(id, delta, e) {
+  e.stopPropagation();
+  const st = getBkkPackState();
+  if (!st.items[id]) return;
+  st.items[id].qty = Math.max(1, (st.items[id].qty || 1) + delta);
+  saveBkkPackState(st); renderListSub();
+}
+
+function bkkCycleBag(id, e) {
+  e.stopPropagation();
+  const st = getBkkPackState();
+  if (!st.items[id]) return;
+  const cur = st.items[id].bag || '';
+  st.items[id].bag = cur === '' ? 'checkin' : (cur === 'checkin' ? 'cabin' : '');
+  saveBkkPackState(st); renderListSub();
+}
+
+function bkkAddAdhoc(name) {
+  const val = (name || '').trim();
+  if (!val) return;
+  const master = getMasterList();
+  const id = 'p_adhoc_' + Date.now();
+  master.unshift({ id, name: val, cat: '🎟️ 曼谷單次專屬', days: [], weather: [], people: '', loc: [], qtyRule: '=1', isAdhoc: true });
+  localStorage.setItem('TJ_PACKING_MASTER', JSON.stringify(master));
+  const st = getBkkPackState();
+  st.items[id] = { packed: false, zone: 'normal', qty: 1, bag: '' };
+  st.isSetup = true;
+  bkkPackSearch = '';
+  saveBkkPackState(st); renderListSub(); showToast(`已新增「${val}」`);
+}
+
+function bkkSaveNotes(val) { const st = getBkkPackState(); st.notes = val; saveBkkPackState(st); }
+
+function bkkOpenLoadTemplateModal() {
+  const tpls = JSON.parse(localStorage.getItem('TJ_PACKING_TEMPLATES') || '[]');
+  if (!tpls.length) { showToast('暫時未有已儲存嘅範本'); return; }
+  const html = tpls.map(t => `<div style="padding:11px;border:1px solid var(--line);border-radius:4px;margin-bottom:8px;cursor:pointer;font-weight:600;font-size:13px;" onclick="bkkExecLoadTemplate('${t.id}')">${escapeHTML(t.name)}</div>`).join('');
+  openModal('載入已存範本', html, `<button class="btn" onclick="closeModal()">關閉</button>`);
+}
+
+function bkkExecLoadTemplate(id) {
+  const tpls = JSON.parse(localStorage.getItem('TJ_PACKING_TEMPLATES') || '[]');
+  const tpl = tpls.find(t => t.id === id);
+  if (!tpl) return;
+  const items = JSON.parse(JSON.stringify(tpl.items));
+  Object.keys(items).forEach(k => { items[k].packed = false; });
+  saveBkkPackState({ isSetup: true, trip: { days: 3, weather: '夏', people: 2, loc: ['泰國'] }, notes: tpl.notes || '', items, activeTemplateId: id });
+  closeModal(); renderListSub(); showToast(`已載入範本「${tpl.name}」`);
+}
+
+function bkkUncheckAll() {
+  const st = getBkkPackState();
+  Object.keys(st.items).forEach(k => { st.items[k].packed = false; });
+  saveBkkPackState(st); renderListSub(); showToast('已取消所有打剔');
+}
+
+function bkkConfirmClear() {
+  openModal('清空曼谷行李清單', '<p style="font-size:13px;color:var(--ink-sub);line-height:1.6;">確定完全清空曼谷專屬行李清單，還原為空白狀態（唔 Load 任何物品）？</p>', `
     <button class="btn" onclick="closeModal()">取消</button>
-    <button class="btn btn-danger" onclick="localStorage.removeItem(PACK_KEY); closeModal(); renderListSub(); showToast('已清空行李清單');">確定清空</button>
+    <button class="btn btn-danger" onclick="localStorage.removeItem(BKK_PACK_STATE_KEY); closeModal(); renderListSub(); showToast('已清空行李清單');">確定清空</button>
   `);
 }
 
-function toggleTripPack(id) {
-  const data = JSON.parse(localStorage.getItem(PACK_KEY) || '{"items":[],"notes":""}');
-  const it = data.items.find(x => x.id === id);
-  if (it) it.packed = !it.packed;
-  localStorage.setItem(PACK_KEY, JSON.stringify(data));
-  renderListSub();
-}
-
-function openPackItemModal(id) {
-  const data = JSON.parse(localStorage.getItem(PACK_KEY) || '{"items":[],"notes":""}');
-  const it = id ? data.items.find(x => x.id === id) : { id: '', name: '', cat: '🎟️ 曼谷專屬', qty: 1, bag: '', zone: 'normal', packed: false };
-  if (!it) return;
-  openModal(id ? '編輯行李物品' : '新增行李物品', `
-    <div class="field"><label>物品名稱</label><input id="pkName" class="input" value="${escapeHTML(it.name)}"></div>
-    <div class="form-grid">
-      <div class="field"><label>分類</label><input id="pkCat" class="input" value="${escapeHTML(it.cat || '🎟️ 曼谷專屬')}"></div>
-      <div class="field"><label>數量</label><input id="pkQty" class="input tabular" type="number" min="1" value="${it.qty || 1}"></div>
-      <div class="field"><label>行李位置</label><select id="pkBag" class="select"><option value="" ${!it.bag?'selected':''}>不限</option><option value="cabin" ${it.bag==='cabin'?'selected':''}>手提</option><option value="checkin" ${it.bag==='checkin'?'selected':''}>寄艙</option></select></div>
-      <div class="field"><label>急切度</label><select id="pkZone" class="select"><option value="normal" ${it.zone!=='last_minute'?'selected':''}>一般</option><option value="last_minute" ${it.zone==='last_minute'?'selected':''}>出門前最後衝刺</option></select></div>
-    </div>
-  `, `${id ? `<button class="btn btn-danger" onclick="delTripPackItem('${escapeHTML(id)}')">刪除</button>` : ''}<button class="btn" onclick="closeModal()">取消</button><button class="btn btn-dark" onclick="savePackItemModal('${escapeHTML(id || '')}')">儲存</button>`);
-}
-
-function savePackItemModal(id) {
-  const name = document.getElementById('pkName').value.trim();
-  if (!name) return;
-  const data = JSON.parse(localStorage.getItem(PACK_KEY) || '{"items":[],"notes":""}');
-  const payload = {
-    id: id || ('tp_' + Date.now()), name,
-    cat: document.getElementById('pkCat').value.trim() || '🎟️ 曼谷專屬',
-    qty: Math.max(1, parseInt(document.getElementById('pkQty').value) || 1),
-    bag: document.getElementById('pkBag').value,
-    zone: document.getElementById('pkZone').value,
-    packed: id ? (data.items.find(x => x.id === id)?.packed || false) : false
-  };
-  if (id) data.items = data.items.map(x => x.id === id ? payload : x);
-  else data.items.unshift(payload);
-  localStorage.setItem(PACK_KEY, JSON.stringify(data));
-  closeModal(); renderListSub(); showToast('已儲存');
-}
-
-function delTripPackItem(id) {
-  const data = JSON.parse(localStorage.getItem(PACK_KEY) || '{"items":[],"notes":""}');
-  data.items = data.items.filter(x => x.id !== id);
-  localStorage.setItem(PACK_KEY, JSON.stringify(data));
-  closeModal(); renderListSub(); showToast('已刪除');
-}
-
+// --- Bookings & Shopping ---
 function cycleBookingStatus(id) {
   const b = bookings.find(x => x.id === id);
   if (!b) return;
@@ -1754,16 +1796,9 @@ function saveBookingModal(id) {
   saveBookings(); closeModal(); renderListSub(); showToast('已儲存預約');
 }
 
-function deleteBooking(id) {
-  bookings = bookings.filter(x => x.id !== id);
-  saveBookings(); closeModal(); renderListSub(); showToast('已刪除');
-}
+function deleteBooking(id) { bookings = bookings.filter(x => x.id !== id); saveBookings(); closeModal(); renderListSub(); showToast('已刪除'); }
 
-function toggleShop(id) {
-  const s = shopping.find(x => x.id === id);
-  if (s) s.done = !s.done;
-  saveShopping(); renderListSub();
-}
+function toggleShop(id) { const s = shopping.find(x => x.id === id); if (s) s.done = !s.done; saveShopping(); renderListSub(); }
 
 function openShopModal(id) {
   const s = id ? shopping.find(x => x.id === id) : { id: '', name: '', note: '', done: false };
@@ -1782,45 +1817,108 @@ function saveShopModal(id) {
   saveShopping(); closeModal(); renderListSub(); showToast('已儲存');
 }
 
-function delShopItem(id) {
-  shopping = shopping.filter(x => x.id !== id);
-  saveShopping(); closeModal(); renderListSub(); showToast('已刪除');
-}
+function delShopItem(id) { shopping = shopping.filter(x => x.id !== id); saveShopping(); closeModal(); renderListSub(); showToast('已刪除'); }
 
 function renderListSub() {
   const root = document.getElementById('listSubContent');
   if (activeListSub === 'packing') {
-    const data = JSON.parse(localStorage.getItem(PACK_KEY) || 'null');
-    if (!data || !data.items || !data.items.length) {
-      root.innerHTML = `<div class="card" style="text-align:center;padding:30px 16px;"><p style="font-size:13px;color:var(--ink-sub);line-height:1.7;margin-bottom:14px;">尚未套用曼谷專屬行李清單。<br>可由主頁套用，或先載入預設清單：</p><button class="btn btn-dark" onclick="loadDefaultBkkPacking()">載入曼谷 3 日預設清單</button></div>`;
+    const st = getBkkPackState();
+    const q = bkkPackSearch.trim().toLowerCase();
+
+    if (!st.isSetup && !st.activeTemplateId && !q) {
+      root.innerHTML = `
+        <div class="card" style="text-align:center;padding:28px 16px;">
+          <p style="font-size:13px;color:var(--ink-sub);line-height:1.75;margin-bottom:16px;">目前曼谷專屬行李清單為空白。<br>你可以直接喺度一鍵產生完整清單，或者由主頁匯入：</p>
+          <div style="display:flex;flex-direction:column;gap:8px;max-width:260px;margin:0 auto;">
+            <button class="btn btn-dark" onclick="quickGenBkkPacking()">一鍵產生曼谷 3 日完整清單</button>
+            <button class="btn btn-soft" onclick="importFromHomePacking()">由主頁 02 PACKING 匯入</button>
+            <button class="btn" onclick="bkkOpenLoadTemplateModal()">載入已存範本</button>
+          </div>
+        </div>`;
       return;
     }
-    const doneCount = data.items.filter(i => i.packed).length;
+
+    const master = getMasterList();
+    let totalActive = 0, totalPacked = 0, lmHtml = '';
     const groups = {};
-    data.items.forEach(it => {
-      const cat = it.zone === 'last_minute' && !it.packed ? '🔥 出門前最後衝刺' : (it.cat || '📦 行李及家品');
+
+    master.forEach(item => {
+      const itemSt = st.items[item.id];
+      const inTrip = !!itemSt;
+      if (inTrip && itemSt.zone !== 'skipped') {
+        totalActive++;
+        if (itemSt.packed) totalPacked++;
+      }
+      if (!inTrip && !q) return;
+      if (q && !item.name.toLowerCase().includes(q) && !(item.cat || '').toLowerCase().includes(q)) return;
+
+      const cat = item.cat || '📦 行李及家品';
       if (!groups[cat]) groups[cat] = [];
-      groups[cat].push(it);
+
+      if (!inTrip) {
+        groups[cat].push(`<div class="check-row skipped" onclick="bkkSetZone('${item.id}','normal',event)"><div class="check-left"><span class="check-text">+ ${escapeHTML(item.name)}</span></div><span style="font-size:11px;color:var(--sage);flex-shrink:0;">加入</span></div>`);
+        return;
+      }
+
+      const showQty = item.qtyRule && item.qtyRule !== '=1' && item.cat !== '🪪 證件及財物';
+      const qtyHtml = showQty ? `<div class="qty-box" onclick="event.stopPropagation()"><button onclick="bkkStepQty('${item.id}',-1,event)">−</button><span>${itemSt.qty || 1}</span><button onclick="bkkStepQty('${item.id}',1,event)">+</button></div>` : '';
+      const bagClass = itemSt.bag === 'checkin' ? 'active-checkin' : (itemSt.bag === 'cabin' ? 'active-cabin' : '');
+      const bagText = itemSt.bag === 'checkin' ? '寄艙' : (itemSt.bag === 'cabin' ? '手提' : '行李');
+      const bagHtml = `<button class="icon-mini ${bagClass}" onclick="bkkCycleBag('${item.id}',event)">${bagText}</button>`;
+
+      if (itemSt.zone === 'last_minute' && !itemSt.packed) {
+        lmHtml += `<div class="check-row" onclick="bkkTogglePacked('${item.id}')"><div class="check-left"><div class="check-box"></div><span class="check-text">${escapeHTML(item.name)}</span></div><div style="display:flex;align-items:center;gap:4px;flex-shrink:0;">${qtyHtml}${bagHtml}<button class="icon-mini" onclick="bkkSetZone('${item.id}','normal',event)">↩</button></div></div>`;
+        return;
+      }
+
+      if (itemSt.zone === 'skipped') {
+        if (!q) return;
+        groups[cat].push(`<div class="check-row skipped" onclick="bkkSetZone('${item.id}','normal',event)"><div class="check-left"><span class="check-text" style="text-decoration:line-through;">${escapeHTML(item.name)}</span></div><span style="font-size:11px;color:var(--ink-sub);flex-shrink:0;">帶返</span></div>`);
+        return;
+      }
+
+      groups[cat].push(`<div class="check-row ${itemSt.packed ? 'done' : ''}" onclick="bkkTogglePacked('${item.id}')"><div class="check-left"><div class="check-box">${itemSt.packed ? '✓' : ''}</div><span class="check-text">${escapeHTML(item.name)}</span></div><div style="display:flex;align-items:center;gap:4px;flex-shrink:0;">${qtyHtml}${bagHtml}<button class="icon-mini ${itemSt.zone==='last_minute'?'active-lm':''}" onclick="bkkSetZone('${item.id}','${itemSt.zone==='last_minute'?'normal':'last_minute'}',event)">!</button><button class="icon-mini" onclick="bkkSetZone('${item.id}','skipped',event)">✕</button></div></div>`);
     });
-    const catsOrder = Object.keys(groups).sort((a, b) => a.startsWith('🔥') ? -1 : (b.startsWith('🔥') ? 1 : 0));
-    const listHtml = catsOrder.map(cat => `
-      <div class="cat-label">${escapeHTML(cat)}</div>
-      ${groups[cat].map(it => {
-        const qtyTag = it.qty > 1 ? `<span class="badge">×${it.qty}</span>` : '';
-        const bagTag = it.bag === 'checkin' ? `<span class="badge">寄艙</span>` : (it.bag === 'cabin' ? `<span class="badge">手提</span>` : '');
-        return `<div class="check-row ${it.packed ? 'done' : ''}" onclick="toggleTripPack('${escapeHTML(it.id)}')"><div class="check-left"><div class="check-box">${it.packed ? '✓' : ''}</div><span class="check-text">${escapeHTML(it.name)}</span></div><div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">${qtyTag}${bagTag}<button class="icon-btn" onclick="event.stopPropagation(); openPackItemModal('${escapeHTML(it.id)}')">✎</button></div></div>`;
-      }).join('')}
-    `).join('');
+
+    let bHtml = '';
+    Object.keys(groups).forEach(cat => {
+      if (!groups[cat].length) return;
+      const collapsed = q ? false : !!bkkCatCollapsed[cat];
+      bHtml += `<div class="pack-cat-header" onclick="bkkCatCollapsed['${escapeHTML(cat)}']=!bkkCatCollapsed['${escapeHTML(cat)}']; renderListSub();"><span>${escapeHTML(cat)}</span><span style="font-size:11px;color:var(--ink-muted);font-weight:400;">${groups[cat].length} · ${collapsed ? '展開' : '收起'}</span></div><div style="display:${collapsed ? 'none' : 'block'};">${groups[cat].join('')}</div>`;
+    });
+
+    if (!bHtml && q) {
+      bHtml = `<div class="card" style="text-align:center;padding:24px;"><p style="font-size:13px;color:var(--ink-muted);margin-bottom:12px;">找不到「${escapeHTML(q)}」</p><button class="btn btn-dark" onclick="bkkAddAdhoc('${escapeHTML(q)}')">新增為曼谷單次物品</button></div>`;
+    }
+
+    const t = st.trip || { days: 3, weather: '夏', people: 2, loc: ['泰國'] };
+    const wLabel = t.weather === '夏' ? '夏天' : (t.weather === '冬' ? '冬天' : '四季');
+    const condStr = `${t.days} 日 · ${wLabel} · ${t.people} 人${(t.loc&&t.loc.length)?' · '+t.loc.join('/'):''}`;
+
     root.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <span style="font-size:12px;color:var(--ink-sub);">已執：<strong class="tabular">${doneCount} / ${data.items.length}</strong></span>
+      <div class="card" style="padding:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <div>
+            <div style="font-size:12px;font-weight:600;color:var(--ink);">${escapeHTML(condStr)}</div>
+            <div style="font-size:11.5px;color:var(--sage);margin-top:2px;">已執進度：<strong class="tabular">${totalPacked} / ${totalActive}</strong> 件</div>
+          </div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;">
+            <button class="btn btn-soft" style="padding:5px 9px;" onclick="openBkkTripSetupModal()">改條件</button>
+            <button class="btn" style="padding:5px 9px;" onclick="bkkUncheckAll()">取消打剔</button>
+            <button class="btn btn-danger" style="padding:5px 9px;" onclick="bkkConfirmClear()">清空</button>
+          </div>
+        </div>
         <div style="display:flex;gap:6px;">
-          <button class="btn btn-danger" style="padding:5px 10px;" onclick="confirmClearPacking()">清空</button>
-          <button class="btn btn-dark" style="padding:5px 10px;" onclick="openPackItemModal('')">＋ 新增</button>
+          <input id="bkkPackSearchInp" class="input" type="text" value="${escapeHTML(bkkPackSearch)}" placeholder="搜尋或新增曼谷單次物品..." oninput="bkkPackSearch=this.value; renderListSub();">
+          ${bkkPackSearch ? `<button class="btn" onclick="bkkPackSearch=''; renderListSub();">✕</button>` : ''}
         </div>
       </div>
-      ${listHtml}
+      <textarea class="pack-notes" placeholder="曼谷行李備忘 / To-Do..." oninput="bkkSaveNotes(this.value)">${escapeHTML(st.notes || '')}</textarea>
+      ${lmHtml ? `<div class="zone-last-minute"><div class="zone-lm-title">LAST MINUTE · 出門前最後衝刺</div>${lmHtml}</div>` : ''}
+      ${bHtml}
     `;
+    const inp = document.getElementById('bkkPackSearchInp');
+    if (inp && bkkPackSearch) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
     return;
   }
 
