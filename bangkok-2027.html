@@ -141,7 +141,7 @@ html, body {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* ================= Collapsible Cards ================= */
+/* ================= Collapsible Info Card (Flight vs Hotel Visual Separation) ================= */
 .collapse-card {
   background: var(--paper);
   border: 1px solid var(--line);
@@ -169,12 +169,28 @@ html, body {
 
 .collapse-body.open { display: block; padding-top: 11px; }
 
+.sec-mini-label {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin: 2px 0 7px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Flight Card: Crisp White Boarding-Pass Style */
 .flight-leg {
-  background: var(--bg);
-  border: 1px solid var(--line);
+  background: #FFFFFF;
+  border: 1px solid #DFD5C7;
+  border-left: 3px solid var(--btn-main);
   border-radius: 4px;
   padding: 9px 12px;
   margin-bottom: 8px;
+  box-shadow: 0 1px 4px rgba(74, 55, 40, 0.04);
 }
 
 .flight-leg-top {
@@ -230,16 +246,56 @@ html, body {
   color: var(--accent);
 }
 
-.info-box {
-  background: var(--bg);
-  border: 1px solid var(--line);
+.section-divider {
+  border-top: 1px dashed var(--line);
+  margin: 12px 0 10px;
+}
+
+/* Hotel Card: Warm Linen Oatmeal Style */
+.hotel-box {
+  background: var(--linen);
+  border: 1px solid #DDD0BE;
+  border-left: 3px solid var(--sage);
   border-radius: 4px;
-  padding: 8px 11px;
+  padding: 9px 11px;
   margin-bottom: 8px;
 }
 
-.info-box-lbl { font-size: 10px; letter-spacing: 0.1em; color: var(--ink-muted); margin-bottom: 3px; }
-.info-box-val { font-size: 12.5px; color: var(--ink); font-weight: 500; line-height: 1.5; }
+.hotel-box-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.info-box-lbl { font-size: 10px; letter-spacing: 0.08em; color: var(--ink-muted); margin-bottom: 3px; }
+.info-box-val { font-size: 12.5px; color: var(--ink); font-weight: 600; line-height: 1.45; }
+.info-box-sub { font-size: 11.5px; color: var(--ink-sub); margin-top: 3px; line-height: 1.45; }
+
+.thai-addr-box {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px dashed #CFC0AC;
+  border-radius: 3px;
+  padding: 6px 9px;
+  margin-top: 7px;
+}
+
+.emoji-map-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 7px;
+  font-size: 13px;
+  color: var(--ink);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--paper);
+  cursor: pointer;
+  flex-shrink: 0;
+}
 
 /* ================= Scrollable Day Pills ================= */
 .day-tabs {
@@ -279,9 +335,49 @@ html, body {
 .day-pill.active .d-date { color: #FDFBF7; }
 .day-pill.active .d-num { color: #F2E8DE; }
 
-.day-heading { margin-bottom: 16px; padding-bottom: 9px; border-bottom: 1px solid var(--line); }
+/* Swipe Content Wrapper */
+.swipe-stage {
+  touch-action: pan-y;
+  min-height: 280px;
+}
+.swipe-anim-left { animation: slideInLeft 0.22s ease; }
+.swipe-anim-right { animation: slideInRight 0.22s ease; }
+@keyframes slideInLeft {
+  from { opacity: 0.35; transform: translateX(18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInRight {
+  from { opacity: 0.35; transform: translateX(-18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.day-heading {
+  margin-bottom: 16px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10px;
+}
 .day-heading-en { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 13px; letter-spacing: 0.14em; color: var(--ink-muted); }
 .day-heading-zh { font-family: 'Noto Serif TC', serif; font-size: 17.5px; font-weight: 600; color: var(--ink); margin-top: 2px; }
+
+.day-route-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-sub);
+  background: var(--linen);
+  border: 1px solid #DFD3C3;
+  border-radius: 3px;
+  text-decoration: none;
+  white-space: nowrap;
+}
 
 /* ================= Brown Vertical Timeline & Smart Transit Pill ================= */
 .v-timeline { position: relative; padding-left: 22px; margin-bottom: 16px; }
@@ -372,7 +468,18 @@ html, body {
 .stop-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 5px; }
 .stop-time { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 14.5px; font-weight: 600; letter-spacing: 0.08em; color: var(--accent); }
 .stop-tag { font-size: 10.5px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 2px; color: var(--ink-sub); background: var(--bg); }
-.stop-title { font-family: 'Noto Serif TC', serif; font-size: 15.5px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.stop-title { font-family: 'Noto Serif TC', serif; font-size: 15.5px; font-weight: 600; color: var(--ink); margin-bottom: 5px; }
+
+.stop-meta-line {
+  font-size: 11.5px;
+  color: var(--ink-sub);
+  background: #FAF6F0;
+  border-left: 2px solid #D5C4B2;
+  padding: 4px 8px;
+  margin-bottom: 7px;
+  line-height: 1.48;
+}
+
 .stop-desc { font-size: 12.5px; line-height: 1.58; color: var(--ink-sub); margin-bottom: 10px; }
 
 .stop-note-card {
@@ -415,6 +522,49 @@ html, body {
   font-size: 11px;
   color: var(--ink-muted);
   cursor: pointer;
+}
+
+/* End-of-day simple stay footer + Day Pager */
+.day-stay-bar {
+  background: var(--linen);
+  border: 1px solid #DFD3C3;
+  border-radius: 4px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.day-stay-title { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+.day-stay-sub { font-size: 11px; color: var(--ink-sub); margin-top: 2px; }
+
+.day-pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.pager-btn {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 6px 12px;
+  font-size: 11.5px;
+  color: var(--ink-sub);
+  cursor: pointer;
+}
+.pager-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.swipe-hint {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  letter-spacing: 0.06em;
 }
 
 .backup-item {
@@ -677,30 +827,25 @@ body.guest-mode .bottom-nav { grid-template-columns: repeat(2, 1fr); }
     <section id="panelItinerary" class="view-panel active">
       <div class="collapse-card">
         <div class="collapse-head" onclick="toggleCollapse('tripInfoBody','tripInfoArrow')">
-          <span>✈ UO704 / UO735 · Staybridge Suites</span>
+          <span>✈ UO704 / UO735 · 🏨 Staybridge Suites</span>
           <span id="tripInfoArrow">▾ 展開</span>
         </div>
         <div id="tripInfoBody" class="collapse-body">
+          <div class="sec-mini-label">✈️ FLIGHT ITINERARY · 航班資訊</div>
           <div id="flightLegsBox"></div>
-          <div class="info-box">
-            <div class="info-box-lbl">酒店名稱 &amp; 入住資訊</div>
-            <div id="infoHotel" class="info-box-val"></div>
-          </div>
-          <div class="info-box">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
-              <span class="info-box-lbl" style="margin:0;">酒店泰文地址（搭的士俾司機睇）</span>
-              <button class="icon-btn" style="padding:0;" onclick="copyText(tripMeta.hotelTh, '已複製酒店泰文地址')">複製</button>
-            </div>
-            <div id="infoHotelTh" class="info-box-val" style="font-size:13px;"></div>
-          </div>
-          <button class="btn btn-soft owner-only" style="width:100%;" onclick="openTripMetaModal()">✎ 編輯航班與酒店資料</button>
+          <div class="section-divider"></div>
+          <div class="sec-mini-label">🏨 ACCOMMODATION · 住宿安排</div>
+          <div id="hotelSectionBox"></div>
+          <button class="btn btn-soft owner-only" style="width:100%;" onclick="openTripMetaModal()">✎ 編輯航班、酒店與全覽地圖</button>
         </div>
       </div>
 
       <div id="dayTabs" class="day-tabs"></div>
-      <div id="dayContent"></div>
+      <div id="swipeStage" class="swipe-stage">
+        <div id="dayContent"></div>
+      </div>
 
-      <div class="collapse-card" style="margin-top:12px;">
+      <div class="collapse-card" style="margin-top:8px;">
         <div class="collapse-head" onclick="toggleCollapse('backupBody','backupArrow')">
           <span>🍽 備選美食口袋名單（Plan B）</span>
           <span id="backupArrow">▾ 展開</span>
@@ -827,7 +972,10 @@ body.guest-mode .bottom-nav { grid-template-columns: repeat(2, 1fr); }
       </div>
 
       <div class="card">
-        <div class="card-kicker"><span>RECORDS</span></div>
+        <div class="card-kicker">
+          <span>RECORDS</span>
+          <div id="expDayFilters" style="display:flex;gap:4px;"></div>
+        </div>
         <div id="expList"></div>
       </div>
     </section>
@@ -878,14 +1026,14 @@ const IS_GUEST = new URLSearchParams(window.location.search).get('guest') === '1
 if (IS_GUEST) document.body.classList.add('guest-mode');
 
 const BKK_ID = 'bangkok-2027';
-const ITIN_KEY = `TRAVEL_ITIN_bangkok-2027-v5`;
-const META_KEY = `TRAVEL_META_bangkok-2027-v4`;
-const BACKUP_KEY = `TRAVEL_BACKUP_bangkok-2027-v3`;
+const ITIN_KEY = `TRAVEL_ITIN_bangkok-2027-v6`;
+const META_KEY = `TRAVEL_META_bangkok-2027-v5`;
+const BACKUP_KEY = `TRAVEL_BACKUP_bangkok-2027-v4`;
 const EXP_KEY = `TRAVEL_EXP_bangkok-2027-v3`;
 const MEM_KEY = `TRAVEL_MEMBERS_bangkok-2027-v3`;
 const RATE_KEY = `TRAVEL_RATE_bangkok-2027-v3`;
 const BKK_PACK_STATE_KEY = `TRAVEL_PACKING_STATE_${BKK_ID}`;
-const BOOK_KEY = `TRAVEL_BOOKINGS_bangkok-2027-v3`;
+const BOOK_KEY = `TRAVEL_BOOKINGS_bangkok-2027-v4`;
 const SHOP_KEY = `TRAVEL_SHOP_bangkok-2027-v3`;
 
 let thbToHkd = parseFloat(localStorage.getItem(RATE_KEY) || '0.225');
@@ -893,6 +1041,17 @@ let manualRate = !!localStorage.getItem(RATE_KEY);
 let editMode = false;
 let activeDayIdx = 0;
 let weatherDataCache = null;
+
+// Smart Date Auto-Focus (if current date falls on 2027-01-01 to 2027-01-03)
+(function detectInitialDay() {
+  const now = new Date();
+  const y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
+  if (y === 2027 && m === 1) {
+    if (d === 1) activeDayIdx = 0;
+    else if (d === 2) activeDayIdx = 1;
+    else if (d === 3) activeDayIdx = 2;
+  }
+})();
 
 function escapeHTML(str) {
   return String(str || '').replace(/[&<>'"]/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;' }[m]));
@@ -991,12 +1150,15 @@ function openWeatherModal() {
   `, `<button class="btn" onclick="loadWeather(true); closeModal();">刷新</button><button class="btn btn-dark" onclick="closeModal()">關閉</button>`);
 }
 
-// ================= 2. 航班與酒店資料 =================
+// ================= 2. 航班與酒店資料（視覺區分＋📍地圖按鈕＋My Maps全覽位） =================
 const DEFAULT_META = {
   outCode: 'UO704', outDate: '01.01 (五)', outFrom: '香港 HKG', outDep: '07:50', outTo: '曼谷 BKK', outArr: '09:55', outDur: '3h 05m',
   inCode: 'UO735', inDate: '01.04 (一)', inFrom: '曼谷 BKK', inDep: '00:35', inTo: '香港 HKG', inArr: '04:30', inDur: '2h 55m',
-  hotel: 'Staybridge Suites Bangkok Sukhumvit\n01.01 Check-in — 01.03 Check-out（連早餐）',
-  hotelTh: '89/8, 89/9 ซอยสุขุมวิท 24 แขวงคลองตัน เขตคลองเตย กรุงเทพมหานคร 10110'
+  hotelName: 'Staybridge Suites Bangkok Sukhumvit',
+  hotelDetail: '01.01 Check-in — 01.03 Check-out（連早餐）｜🚇 BTS Phrom Phong 站 4 號出口步行約 8 分鐘',
+  hotelMap: 'https://www.google.com/maps/search/?api=1&query=Staybridge+Suites+Bangkok+Sukhumvit',
+  hotelTh: '89/8, 89/9 ซอยสุขุมวิท 24 แขวงคลองตัน เขตคลองเตย กรุงเทพมหานคร 10110',
+  myMapsUrl: ''
 };
 
 let tripMeta = JSON.parse(localStorage.getItem(META_KEY) || 'null') || { ...DEFAULT_META };
@@ -1020,29 +1182,45 @@ function renderTripMeta() {
       </div>
     </div>
   `;
-  document.getElementById('infoHotel').innerHTML = escapeHTML(tripMeta.hotel).replace(/\n/g, '<br>');
-  document.getElementById('infoHotelTh').innerHTML = escapeHTML(tripMeta.hotelTh).replace(/\n/g, '<br>');
+
+  document.getElementById('hotelSectionBox').innerHTML = `
+    <div class="hotel-box">
+      <div class="hotel-box-row">
+        <div style="min-width:0;flex:1;">
+          <div class="info-box-lbl">連住 2 晚（Sukhumvit 24）</div>
+          <div class="info-box-val">${escapeHTML(tripMeta.hotelName)}</div>
+          <div class="info-box-sub">${escapeHTML(tripMeta.hotelDetail)}</div>
+        </div>
+        <a class="emoji-map-btn" href="${tripMeta.hotelMap}" target="_blank" rel="noopener" title="開啟酒店 Google Maps">📍</a>
+      </div>
+      <div class="thai-addr-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px;">
+          <span class="info-box-lbl" style="margin:0;">泰文地址（搭 Grab / 的士用）</span>
+          <button class="icon-btn" style="padding:0;" onclick="copyText(tripMeta.hotelTh, '已複製酒店泰文地址')">複製</button>
+        </div>
+        <div style="font-size:12px;color:var(--ink);line-height:1.45;">${escapeHTML(tripMeta.hotelTh)}</div>
+      </div>
+    </div>
+    ${tripMeta.myMapsUrl ? `<a class="btn btn-soft" style="width:100%;margin-bottom:8px;text-decoration:none;" href="${escapeHTML(tripMeta.myMapsUrl)}" target="_blank" rel="noopener">🗺️ 開啟全程 Google My Maps 總覽地圖</a>` : ''}
+  `;
 }
 
 function openTripMetaModal() {
-  openModal('編輯航班與酒店資料', `
+  openModal('編輯航班、酒店與全覽地圖', `
     <div class="form-grid">
       <div class="field"><label>去程班次</label><input id="mOutCode" class="input" value="${escapeHTML(tripMeta.outCode)}"></div>
       <div class="field"><label>去程日期</label><input id="mOutDate" class="input" value="${escapeHTML(tripMeta.outDate)}"></div>
-      <div class="field"><label>出發地</label><input id="mOutFrom" class="input" value="${escapeHTML(tripMeta.outFrom)}"></div>
-      <div class="field"><label>目的地</label><input id="mOutTo" class="input" value="${escapeHTML(tripMeta.outTo)}"></div>
       <div class="field"><label>去程時間</label><input id="mOutDep" class="input" value="${escapeHTML(tripMeta.outDep)}"></div>
       <div class="field"><label>抵達時間</label><input id="mOutArr" class="input" value="${escapeHTML(tripMeta.outArr)}"></div>
-      <div class="field"><label>去程機時長</label><input id="mOutDur" class="input" value="${escapeHTML(tripMeta.outDur)}"></div>
-      <div></div>
       <div class="field"><label>回程班次</label><input id="mInCode" class="input" value="${escapeHTML(tripMeta.inCode)}"></div>
       <div class="field"><label>回程日期</label><input id="mInDate" class="input" value="${escapeHTML(tripMeta.inDate)}"></div>
       <div class="field"><label>回程出發</label><input id="mInDep" class="input" value="${escapeHTML(tripMeta.inDep)}"></div>
       <div class="field"><label>回程抵達</label><input id="mInArr" class="input" value="${escapeHTML(tripMeta.inArr)}"></div>
-      <div class="field"><label>回程機時長</label><input id="mInDur" class="input" value="${escapeHTML(tripMeta.inDur)}"></div>
     </div>
-    <div class="field"><label>酒店名稱 &amp; 入住資訊</label><textarea id="mHotel" class="input" rows="2">${escapeHTML(tripMeta.hotel)}</textarea></div>
+    <div class="field"><label>酒店名稱</label><input id="mHotelName" class="input" value="${escapeHTML(tripMeta.hotelName)}"></div>
+    <div class="field"><label>入住與 BTS 交通資訊</label><textarea id="mHotelDetail" class="input" rows="2">${escapeHTML(tripMeta.hotelDetail)}</textarea></div>
     <div class="field"><label>酒店泰文地址</label><textarea id="mHotelTh" class="input" rows="2">${escapeHTML(tripMeta.hotelTh)}</textarea></div>
+    <div class="field"><label>全程 Google My Maps 總覽連結（選填，有貼即顯示按鈕）</label><input id="mMyMaps" class="input" value="${escapeHTML(tripMeta.myMapsUrl || '')}" placeholder="https://www.google.com/maps/d/..."></div>
   `, `<button class="btn" onclick="closeModal()">取消</button><button class="btn btn-dark" onclick="saveTripMeta()">儲存</button>`);
 }
 
@@ -1050,46 +1228,52 @@ function saveTripMeta() {
   tripMeta = {
     ...tripMeta,
     outCode: document.getElementById('mOutCode').value.trim(), outDate: document.getElementById('mOutDate').value.trim(),
-    outFrom: document.getElementById('mOutFrom').value.trim(), outTo: document.getElementById('mOutTo').value.trim(),
-    outDep: document.getElementById('mOutDep').value.trim(), outArr: document.getElementById('mOutArr').value.trim(), outDur: document.getElementById('mOutDur').value.trim(),
+    outDep: document.getElementById('mOutDep').value.trim(), outArr: document.getElementById('mOutArr').value.trim(),
     inCode: document.getElementById('mInCode').value.trim(), inDate: document.getElementById('mInDate').value.trim(),
-    inDep: document.getElementById('mInDep').value.trim(), inArr: document.getElementById('mInArr').value.trim(), inDur: document.getElementById('mInDur').value.trim(),
-    hotel: document.getElementById('mHotel').value.trim(), hotelTh: document.getElementById('mHotelTh').value.trim()
+    inDep: document.getElementById('mInDep').value.trim(), inArr: document.getElementById('mInArr').value.trim(),
+    hotelName: document.getElementById('mHotelName').value.trim(),
+    hotelDetail: document.getElementById('mHotelDetail').value.trim(),
+    hotelTh: document.getElementById('mHotelTh').value.trim(),
+    myMapsUrl: document.getElementById('mMyMaps').value.trim()
   };
   localStorage.setItem(META_KEY, JSON.stringify(tripMeta));
   renderTripMeta(); closeModal(); showToast('已更新航班與酒店資料');
 }
 
-// ================= 3. 曼谷 3 日 Timeline 行程（含智慧交通小膠囊） =================
+// ================= 3. 曼谷 3 日最新定案行程（含 BTS 站距離、營業時間、Samatha、Phed Mark、Thyme House） =================
 const DEFAULT_ITINERARY = [
   {
-    day: 'DAY 01', date: '01.01 Fri', en: 'OLD TOWN & KHAO SAN', zh: '抵達曼谷・老城漫步與考山路夜遊',
+    day: 'DAY 01', date: '01.01 Fri', en: 'OLD TOWN, MASSAGE & KHAO SAN', zh: '抵達曼谷・老城漫步・泰式按摩與考山路',
+    stayEnd: { name: 'Staybridge Suites Bangkok Sukhumvit（第 1 晚）', sub: '🚇 BTS Phrom Phong 站 4 號出口步行約 8 分鐘（Sukhumvit 24）', map: 'https://www.google.com/maps/search/?api=1&query=Staybridge+Suites+Bangkok+Sukhumvit' },
     stops: [
-      { id: 'st1', time: '09:55', tag: '抵達 / 放行李', title: 'Staybridge Suites Bangkok Sukhumvit', desc: 'UO704 落機去酒店放低行李，順便喺 7-11 買飛碟熱壓多士頂肚。', img: '', map: 'https://www.google.com/maps/search/?api=1&query=Staybridge+Suites+Bangkok+Sukhumvit', book: '', note: '', transit: '🚕 Grab 約 25 分鐘', transitDetail: '' },
-      { id: 'st2', time: '12:30', tag: '咖啡 / 早午餐', title: 'Sarnies Bangkok', desc: '百年老船廠改建嘅人氣咖啡店，必試冷萃咖啡同全日早餐。', img: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80', map: 'https://www.google.com/maps/search/?api=1&query=Sarnies+Bangkok', book: '', note: '', transit: '🚕 Grab / 步行約 15 分鐘', transitDetail: '' },
-      { id: 'st3', time: '14:30', tag: '老城漫步', title: '嵩越路 Song Wat Road', desc: '慢行老街選物店、咖啡小館同古建築打卡牆。', img: 'https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80', map: 'https://www.google.com/maps/search/?api=1&query=Song+Wat+Road+Bangkok', book: '', note: '', transit: '🚕 Grab 約 15 分鐘', transitDetail: '' },
-      { id: 'st4', time: '18:30', tag: '大排檔晚餐', title: 'Jiew Joke Bang Lamphu', desc: '考山路隔離 Bang Lamphu 區人氣中泰式大排檔小炒。', img: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80', map: 'https://www.google.com/maps/search/?api=1&query=Jiew+Joke+Bang+Lamphu+Bangkok', book: '', note: '', transit: '🚶 步行約 5 分鐘', transitDetail: '' },
-      { id: 'st5', time: '20:30', tag: '夜遊', title: '考山路 Khao San Road', desc: '食完飯行過去感受夜市氣氛、掃街或飲杯嘢。', img: 'https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80', map: 'https://www.google.com/maps/search/?api=1&query=Khao+San+Road+Bangkok', book: '', note: '', transit: '', transitDetail: '' }
+      { id: 'st1', time: '09:55', tag: '抵達 / 放行李', title: 'Staybridge Suites Bangkok Sukhumvit', station: '🚇 BTS Phrom Phong 站 4 號出口步行約 8 分鐘｜🕒 24 小時前台', desc: 'UO704 落機搭 Grab 到酒店放低行李，樓下 7-11 買飛碟熱壓多士頂肚。', img: '', map: 'https://www.google.com/maps/search/?api=1&query=Staybridge+Suites+Bangkok+Sukhumvit', book: '', note: '', transit: '🚕 Grab 約 20–25 分鐘', transitDetail: '' },
+      { id: 'st2', time: '12:30', tag: '咖啡 / 早午餐', title: 'Sarnies Bangkok', station: '🚇 BTS Saphan Taksin 站 3 號出口步行約 6 分鐘｜🕒 08:00–22:00', desc: '百年老船廠改建嘅人氣咖啡店，必試冷萃咖啡同全日早餐。', img: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80', map: 'https://www.google.com/maps/search/?api=1&query=Sarnies+Bangkok', book: '', note: '', transit: '🚶 步行約 15 分鐘（或 Grab 約 6 分鐘）', transitDetail: '' },
+      { id: 'st3', time: '14:30', tag: '老城漫步', title: '嵩越路 Song Wat Road', station: '🚇 MRT Wat Mangkon 站 1 號出口步行約 10 分鐘｜🕒 街區小店約 10:00–19:00', desc: '慢行老街選物店、咖啡小館同古建築打卡牆。', img: 'https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80', map: 'https://www.google.com/maps/search/?api=1&query=Song+Wat+Road+Bangkok', book: '', note: '', transit: '🚕 Grab 約 5–8 分鐘', transitDetail: '' },
+      { id: 'st3b', time: '16:00', tag: '泰式按摩', title: 'Samatha (สมถะ) - Thai Massage', station: '🚇 MRT Hua Lamphong 站（華藍浦火車站旁巷仔）步行約 3 分鐘｜🕒 10:00–21:00', desc: '落機第一日按 60–90 分鐘正宗泰式按摩，舒緩肩頸同雙腳疲勞（建議提前預約）。', img: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80', map: 'https://www.google.com/maps/search/?api=1&query=Samatha+Thai+Massage+Hua+Lamphong+Bangkok', book: '', note: '', transit: '🚕 Grab 約 15 分鐘', transitDetail: '' },
+      { id: 'st4', time: '18:30', tag: '大排檔晚餐', title: 'Jiew Joke Bang Lamphu', station: '🚕 靠近考山路區（無直達地鐵，建議叫車）｜🕒 16:30–23:30', desc: 'Bang Lamphu 區人氣中泰式大排檔小炒（取代已 Full 嘅 Mahasan）。', img: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80', map: 'https://www.google.com/maps/search/?api=1&query=Jiew+Joke+Bang+Lamphu+Bangkok', book: '', note: '', transit: '🚶 步行約 5 分鐘', transitDetail: '' },
+      { id: 'st5', time: '20:30', tag: '夜遊', title: '考山路 Khao San Road', station: '🚕 步行即達（回程建議直接叫 Grab 返 Phrom Phong 酒店）｜🕒 夜市約 18:00–02:00', desc: '食完飯行過去感受夜市氣氛、掃街或飲杯嘢，之後搭 Grab 返酒店休息。', img: 'https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80', map: 'https://www.google.com/maps/search/?api=1&query=Khao+San+Road+Bangkok', book: '', note: '', transit: '', transitDetail: '' }
     ]
   },
   {
-    day: 'DAY 02', date: '01.02 Sat', en: 'LOCAL NOODLES & MICHELIN', zh: '酒店早餐・榮泰河粉、泰式甜品與米芝蓮晚餐',
+    day: 'DAY 02', date: '01.02 Sat', en: 'PHROM PHONG, PHED MARK & NAWA', zh: '榮泰河粉・商場逛街・Phed Mark 與米芝蓮生日晚餐',
+    stayEnd: { name: 'Staybridge Suites Bangkok Sukhumvit（第 2 晚）', sub: '🚇 BTS Phrom Phong 站 4 號出口步行約 8 分鐘', map: 'https://www.google.com/maps/search/?api=1&query=Staybridge+Suites+Bangkok+Sukhumvit' },
     stops: [
-      { id: 'st6', time: '09:00', tag: '酒店早餐', title: 'Staybridge Suites 早餐', desc: '歎完酒店早餐慢慢出門。', img: '', map: 'https://www.google.com/maps/search/?api=1&query=Staybridge+Suites+Bangkok+Sukhumvit', book: '', note: '', transit: '🚶 步行約 6 分鐘', transitDetail: '' },
-      { id: 'st7', time: '12:00', tag: '米芝蓮必比登', title: '榮泰河粉 Rung Rueang', desc: '酒店隔離 Sukhumvit 26，行 5–8 分鐘就到，必試招牌冬蔭功豬肉碎粉。', img: 'https://images.unsplash.com/photo-1569562211093-4ed0d0758f12?auto=format&fit=crop&w=900&q=80', map: 'https://www.google.com/maps/search/?api=1&query=Rung+Rueang+Pork+Noodle+Sukhumvit+26', book: '', note: '', transit: '🚇 BTS Phrom Phong → Ari（約 25 分鐘）', transitDetail: '' },
-      { id: 'st8', time: '14:30', tag: '泰式甜品', title: 'Maliwan Thai Dessert Shop', desc: 'Ari 區傳統泰式甜品店（星期日休息），順手買埋芒果糯米飯。', img: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=80', map: 'https://www.google.com/maps/search/?api=1&query=Maliwan+Thai+Dessert+Shop+Bangkok', book: '', note: '', transit: '🚇 BTS 返 Phrom Phong（約 25 分鐘）', transitDetail: '' },
-      { id: 'st9', time: '16:30', tag: '放鬆時光', title: '泰式精油按摩 / Spa', desc: '做 90 分鐘香薰按摩叉電。', img: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80', map: 'https://www.google.com/maps/search/?api=1&query=Spa+Sukhumvit+Bangkok', book: '', note: '', transit: '🚕 Grab / BTS 往 Ekkamai（約 15 分鐘）', transitDetail: '' },
-      { id: 'st10', time: '19:30', tag: '米芝蓮一星', title: 'Nawa Thai Cuisine', desc: 'Ekkamai 區米芝蓮一星現代泰菜 Tasting Menu。', img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80', map: 'https://www.google.com/maps/search/?api=1&query=Nawa+Thai+Cuisine+Bangkok', book: 'https://www.tablecheck.com/en/nawa-thai-cuisine/reserve/message', note: '', transit: '', transitDetail: '' }
+      { id: 'st6', time: '09:00', tag: '酒店早餐', title: 'Staybridge Suites 早餐', station: '🏨 酒店餐廳｜🕒 早餐供應約 06:30–10:30', desc: '歎完酒店早餐慢慢出門。', img: '', map: 'https://www.google.com/maps/search/?api=1&query=Staybridge+Suites+Bangkok+Sukhumvit', book: '', note: '', transit: '🚶 沿 Sukhumvit 24 轉入 26 步行約 6 分鐘', transitDetail: '' },
+      { id: 'st7', time: '12:00', tag: '米芝蓮必比登', title: '榮泰河粉 Rung Rueang', station: '🚇 BTS Phrom Phong 站步行約 6 分鐘（Sukhumvit 26）｜🕒 08:00–17:00', desc: '酒店隔離步行 6 分鐘即達，必試招牌冬蔭功豬肉碎粉＋炸魚皮。', img: 'https://images.unsplash.com/photo-1569562211093-4ed0d0758f12?auto=format&fit=crop&w=900&q=80', map: 'https://www.google.com/maps/search/?api=1&query=Rung+Rueang+Pork+Noodle+Sukhumvit+26', book: '', note: '', transit: '🚶 步行約 6 分鐘回 BTS 站旁商場', transitDetail: '' },
+      { id: 'st8', time: '13:30', tag: '逛街嘆冷氣', title: 'EMSPHERE / EmQuartier 逛街 & 甜品', station: '🚇 BTS Phrom Phong 站天橋直達｜🕒 10:00–22:00', desc: '留喺 Phrom Phong 生活圈行香薰設計選物店、歎甜品消磨下午（已取消特登去 Ari 區 Maliwan）。', img: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=80', map: 'https://www.google.com/maps/search/?api=1&query=Emsphere+Bangkok', book: '', note: '', transit: '🚇 BTS Phrom Phong ➔ Ekkamai（2 個站 · 約 4 分鐘）', transitDetail: '' },
+      { id: 'st8b', time: '16:00', tag: '打拋豬下午茶', title: 'Phed Mark（泰式打拋豬肉飯）', station: '🚇 BTS Ekkamai 站 2 號出口落天橋步行約 1 分鐘｜🕒 10:00–19:00', desc: 'Mark Wiens 打拋豬肉飯專門店，建議兩個人 Share 一碟當下午茶試味（留肚食晚飯），辣度可揀 Level 2 或 3。', img: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=80', map: 'https://www.google.com/maps/search/?api=1&query=Phed+Mark+Bangkok', book: '', note: '', transit: '🚇 BTS Ekkamai 返 Phrom Phong（2 個站 · 17:30 返酒店梳洗）', transitDetail: '' },
+      { id: 'st10', time: '20:30', tag: '米芝蓮一星 · 已預訂', title: 'Nawa Thai Cuisine（Alex 生日晚餐）', station: '🚇 BTS Ekkamai 站 1 號出口步行約 8 分鐘（盛裝建議由酒店搭 Grab 約 10 分鐘）｜🕒 18:00–23:00（週一、二休）', desc: '已預訂 20:30 米芝蓮一星現代泰菜 Tasting Menu，甜品碟慶祝「Happy Birthday Alex」。', img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80', map: 'https://www.google.com/maps/search/?api=1&query=Nawa+Thai+Cuisine+Bangkok', book: 'https://www.tablecheck.com/en/nawa-thai-cuisine/reserve/message', note: '🎂 已預訂 20:30｜甜品碟寫 Happy Birthday Alex', transit: '', transitDetail: '' }
     ]
   },
   {
-    day: 'DAY 03', date: '01.03 Sun', en: 'ROAST PORK, BIG C & FLIGHT', zh: '脆皮燒肉粿汁・Big C 掃手信與返香港',
+    day: 'DAY 03', date: '01.03 Sun', en: 'ROAST PORK, MASSAGE, BIG C & FLIGHT', zh: '脆皮燒肉粿汁・Thyme House 按摩・Big C 掃手信與返港',
+    stayEnd: { name: '✈️ 深夜返港（01.04 凌晨 00:35 UO735 ➔ 04:30 抵港）', sub: '🚕 20:30 準時由 Staybridge Suites 搭 Grab 往素萬那普機場（BKK）', map: 'https://www.google.com/maps/search/?api=1&query=Suvarnabhumi+Airport' },
     stops: [
-      { id: 'st11', time: '09:00', tag: '早餐 / 退房', title: '酒店早餐 & Check-out 寄存行李', desc: '食完早餐執好喼寄存喺酒店前台。', img: '', map: 'https://www.google.com/maps/search/?api=1&query=Staybridge+Suites+Bangkok+Sukhumvit', book: '', note: '', transit: '🚕 Grab 約 20 分鐘', transitDetail: '' },
-      { id: 'st12', time: '10:30', tag: '米芝蓮推介', title: 'Kuay Jab Mr. Joe 脆皮燒肉粿汁', desc: '早少少去避開排隊人潮，必點香脆燒肉配胡椒粿汁。', img: 'https://images.unsplash.com/photo-1569562211093-4ed0d0758f12?auto=format&fit=crop&w=900&q=80', map: 'https://www.google.com/maps/search/?api=1&query=Kuay+Jab+Mr+Joe+Bangkok', book: '', note: '', transit: '🚕 Grab 約 20 分鐘', transitDetail: '' },
-      { id: 'st13', time: '14:00', tag: '掃手信', title: 'Big C Supercenter & Central World', desc: '買齊手標泰茶、紫菜、青草膏同零食，順便食 Muek Mun Kai。', img: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=80', map: 'https://www.google.com/maps/search/?api=1&query=Big+C+Supercenter+Ratchadamri+Bangkok', book: '', note: '', transit: '🚇 BTS 返 Phrom Phong（約 15 分鐘）', transitDetail: '' },
-      { id: 'st14', time: '18:30', tag: '晚餐 / 按腳', title: '市中心最後一餐 & 按腳放鬆', desc: '食完晚飯按返 1 個鐘腳，返酒店將戰利品塞入喼。', img: '', map: 'https://www.google.com/maps/search/?api=1&query=Emsphere+Bangkok', book: '', note: '', transit: '🚕 Grab 往機場約 35 分鐘', transitDetail: '' },
-      { id: 'st15', time: '21:30', tag: '出發機場', title: '返酒店拎行李 → 素萬那普機場 (UO735)', desc: '搭 01.04 凌晨 00:35 UO735 返香港。', img: '', map: 'https://www.google.com/maps/search/?api=1&query=Suvarnabhumi+Airport', book: '', note: '', transit: '', transitDetail: '' }
+      { id: 'st11', time: '09:00', tag: '早餐 / 退房', title: '酒店早餐 & Check-out 寄存行李', station: '🏨 酒店前台｜🕒 12:00 前退房', desc: '食完早餐執好喼寄存喺 Staybridge Suites 前台，兩手空空出發。', img: '', map: 'https://www.google.com/maps/search/?api=1&query=Staybridge+Suites+Bangkok+Sukhumvit', book: '', note: '', transit: '🚕 Grab 約 20–25 分鐘', transitDetail: '' },
+      { id: 'st12', time: '10:30', tag: '米芝蓮推介', title: 'Kuay Jab Mr. Joe 脆皮燒肉粿汁', station: '🚇 BTS Saphan Taksin 站轉車約 10 分鐘（建議直接叫 Grab）｜🕒 07:30–16:30', desc: '早少少去避開排隊人潮，必點香脆燒肉配胡椒粿汁。', img: 'https://images.unsplash.com/photo-1569562211093-4ed0d0758f12?auto=format&fit=crop&w=900&q=80', map: 'https://www.google.com/maps/search/?api=1&query=Kuay+Jab+Mr+Joe+Bangkok', book: '', note: '', transit: '🚕 Grab 約 20 分鐘往 Phaya Thai', transitDetail: '' },
+      { id: 'st12b', time: '12:30', tag: '泰式按摩', title: 'THYME House Massage Phayathai', station: '🚇 BTS Phaya Thai 站步行約 3 分鐘｜🕒 10:00–22:00', desc: '按完摩先去行 Big C 掃手信，唔使挽住戰利品去按摩（建議提前預約 90–120 分鐘）。', img: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80', map: 'https://www.google.com/maps/search/?api=1&query=THYME+House+Massage+Phayathai+Bangkok', book: '', note: '', transit: '🚇 BTS 綠色線 Phaya Thai ➔ Chit Lom（3 個站 · 約 6 分鐘）', transitDetail: '' },
+      { id: 'st13', time: '15:00', tag: '掃手信 / 晚餐', title: 'Big C Supercenter & Central World', station: '🚇 BTS Chit Lom 站 6 號出口天橋步行約 5 分鐘｜🕒 Big C 09:00–23:00 · Central World 10:00–22:00', desc: '買齊手標泰茶、紫菜、青草膏同零食，順便食 Muek Mun Kai 或喺商場食埋晚飯。', img: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=80', map: 'https://www.google.com/maps/search/?api=1&query=Big+C+Supercenter+Ratchadamri+Bangkok', book: '', note: '', transit: '🚇 BTS Chit Lom 返 Phrom Phong（4 個站 · 約 8 分鐘 · 19:30 返酒店執喼）', transitDetail: '' },
+      { id: 'st15', time: '20:30', tag: '出發機場', title: 'Staybridge Suites 出發 ➔ 素萬那普機場 (UO735)', station: '✈️ 素萬那普機場（BKK）國際線出發大堂｜🕒 車程約 30–40 分鐘（預計 21:10 抵達）', desc: '19:30 返酒店拎行李將手信塞入喼、去個洗手間，20:30 準時上 Grab 去機場辦理退稅及登機，乘搭 01.04 凌晨 00:35 UO735 返香港。', img: '', map: 'https://www.google.com/maps/search/?api=1&query=Suvarnabhumi+Airport', book: '', note: '', transit: '', transitDetail: '' }
     ]
   }
 ];
@@ -1116,6 +1300,44 @@ function toggleEditMode() {
   renderItinerary();
 }
 
+function goToDay(idx, swipeDir) {
+  if (idx < 0 || idx >= itinerary.length || idx === activeDayIdx) return;
+  activeDayIdx = idx;
+  renderItinerary(swipeDir);
+  const pill = document.querySelectorAll('#dayTabs .day-pill')[idx];
+  if (pill) pill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+}
+
+// Swipe Gesture on Itinerary Stage
+(function bindSwipeGesture() {
+  const stage = document.getElementById('swipeStage');
+  let startX = 0, startY = 0;
+  stage.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1) return;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+  }, { passive: true });
+
+  stage.addEventListener('touchend', e => {
+    if (!startX || e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
+    startX = 0; startY = 0;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+      if (dx < 0 && activeDayIdx < itinerary.length - 1) goToDay(activeDayIdx + 1, 'left');
+      else if (dx > 0 && activeDayIdx > 0) goToDay(activeDayIdx - 1, 'right');
+    }
+  }, { passive: true });
+})();
+
+function buildDayRouteUrl(stops) {
+  if (!stops || stops.length < 2) return '';
+  const origin = encodeURIComponent(stops[0].title + ' Bangkok');
+  const dest = encodeURIComponent(stops[stops.length - 1].title + ' Bangkok');
+  const mids = stops.slice(1, -1).slice(0, 8).map(s => encodeURIComponent(s.title + ' Bangkok')).join('|');
+  return `https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${dest}${mids ? `&waypoints=${mids}` : ''}`;
+}
+
 function openTransitModal(stopId) {
   let target = null, nextStop = null;
   for (const d of itinerary) {
@@ -1126,8 +1348,8 @@ function openTransitModal(stopId) {
   const routeTitle = nextStop ? `${target.title} ➔ ${nextStop.title}` : target.title;
   openModal('編輯交通方式與轉車貼士', `
     <div style="font-size:12px;color:var(--ink-sub);margin-bottom:10px;font-weight:500;">${escapeHTML(routeTitle)}</div>
-    <div class="field"><label>短標籤（顯示喺時間軸幼線上，例如：🚕 Grab 約 15 分鐘 / 🚄 JR 仙山線）</label><input id="trShort" class="input" value="${escapeHTML(target.transit || '')}" placeholder="輸入交通方式及車程..."></div>
-    <div class="field"><label>詳細轉車 / 上車貼士（選填，有寫先顯示）</label><textarea id="trDetail" class="input" rows="3" placeholder="例如：西口 8 號巴士站上車、唔使預約、只收現金...">${escapeHTML(target.transitDetail || '')}</textarea></div>
+    <div class="field"><label>短標籤（顯示喺時間軸幼線上）</label><input id="trShort" class="input" value="${escapeHTML(target.transit || '')}" placeholder="輸入交通方式及車程..."></div>
+    <div class="field"><label>詳細轉車 / 上車貼士（選填）</label><textarea id="trDetail" class="input" rows="3" placeholder="例如：BTS 出口方向、唔使預約...">${escapeHTML(target.transitDetail || '')}</textarea></div>
   `, `<button class="btn" onclick="closeModal()">取消</button><button class="btn btn-dark" onclick="saveTransitModal('${escapeHTML(target.id)}')">儲存</button>`);
 }
 
@@ -1167,8 +1389,9 @@ function openEditStopModal(stopId) {
     <div class="field"><label>時間</label><input id="esTime" class="input" value="${escapeHTML(target.time)}"></div>
     <div class="field"><label>標籤</label><input id="esTag" class="input" value="${escapeHTML(target.tag)}"></div>
     <div class="field"><label>地點 / 餐廳名稱</label><input id="esTitle" class="input" value="${escapeHTML(target.title)}"></div>
+    <div class="field"><label>地鐵站距離 &amp; 營業時間</label><input id="esStation" class="input" value="${escapeHTML(target.station || '')}"></div>
     <div class="field"><label>簡介</label><textarea id="esDesc" class="input" rows="2">${escapeHTML(target.desc)}</textarea></div>
-    <div class="field"><label>前往下一站交通（例如：🚕 Grab 約 15 分鐘）</label><input id="esTransit" class="input" value="${escapeHTML(target.transit || '')}"></div>
+    <div class="field"><label>前往下一站交通</label><input id="esTransit" class="input" value="${escapeHTML(target.transit || '')}"></div>
     <div class="field"><label>Google Maps 連結</label><input id="esMap" class="input" value="${escapeHTML(target.map || '')}"></div>
     <div class="field"><label>預約連結</label><input id="esBook" class="input" value="${escapeHTML(target.book || '')}"></div>
   `, `<button class="btn btn-danger" onclick="deleteStop('${escapeHTML(target.id)}')">刪除</button><button class="btn" onclick="closeModal()">取消</button><button class="btn btn-dark" onclick="execEditStop('${escapeHTML(target.id)}')">儲存</button>`);
@@ -1181,6 +1404,7 @@ function execEditStop(stopId) {
       st.time = document.getElementById('esTime').value.trim() || st.time;
       st.tag = document.getElementById('esTag').value.trim() || st.tag;
       st.title = document.getElementById('esTitle').value.trim() || st.title;
+      st.station = document.getElementById('esStation').value.trim();
       st.desc = document.getElementById('esDesc').value.trim();
       st.transit = document.getElementById('esTransit').value.trim();
       st.map = document.getElementById('esMap').value.trim();
@@ -1202,8 +1426,9 @@ function openAddStopModal() {
     <div class="field"><label>時間（例如：16:30）</label><input id="nsTime" class="input" placeholder="16:30"></div>
     <div class="field"><label>標籤</label><input id="nsTag" class="input" placeholder="例如：咖啡 / 甜品"></div>
     <div class="field"><label>地點 / 餐廳名稱</label><input id="nsTitle" class="input" placeholder="輸入名稱"></div>
+    <div class="field"><label>地鐵站距離 &amp; 營業時間</label><input id="nsStation" class="input" placeholder="🚇 BTS 站步行 X 分鐘 ｜ 🕒 10:00–22:00"></div>
     <div class="field"><label>簡介</label><textarea id="nsDesc" class="input" rows="2"></textarea></div>
-    <div class="field"><label>前往下一站交通（選填，預設自動估算）</label><input id="nsTransit" class="input" placeholder="🚕 Grab 約 15 分鐘"></div>
+    <div class="field"><label>前往下一站交通（選填）</label><input id="nsTransit" class="input" placeholder="🚕 Grab 約 15 分鐘"></div>
   `, `<button class="btn" onclick="closeModal()">取消</button><button class="btn btn-dark" onclick="execAddStop()">新增</button>`);
 }
 
@@ -1213,7 +1438,9 @@ function execAddStop() {
   const transit = document.getElementById('nsTransit').value.trim() || '🚕 車程約 15 分鐘';
   itinerary[activeDayIdx].stops.push({
     id: 'st_' + Date.now(), time: document.getElementById('nsTime').value.trim() || '12:00',
-    tag: document.getElementById('nsTag').value.trim() || '行程', title, desc: document.getElementById('nsDesc').value.trim(),
+    tag: document.getElementById('nsTag').value.trim() || '行程', title,
+    station: document.getElementById('nsStation').value.trim(),
+    desc: document.getElementById('nsDesc').value.trim(),
     img: '', map: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(title + ' Bangkok')}`, book: '', note: '', transit, transitDetail: ''
   });
   itinerary[activeDayIdx].stops.sort((a, b) => a.time.localeCompare(b.time));
@@ -1225,7 +1452,7 @@ function renderBackupFoods() {
     <div class="backup-item">
       <div style="min-width:0;"><div style="font-size:13px;font-weight:500;color:var(--ink);">${escapeHTML(f.name)}</div>${f.note ? `<div style="font-size:11px;color:var(--ink-muted);margin-top:2px;">${escapeHTML(f.note)}</div>` : ''}</div>
       <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
-        <a class="link-btn" style="padding:4px 8px;" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f.name + ' Bangkok')}" target="_blank" rel="noopener">Maps</a>
+        <a class="emoji-map-btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f.name + ' Bangkok')}" target="_blank" rel="noopener" title="開啟 Google Maps">📍</a>
         <button class="icon-btn" onclick="copyText('${escapeHTML(f.name)}','已複製店名')">複製</button>
         <button class="icon-btn owner-only" onclick="openBackupModal('${escapeHTML(f.id)}')">✎</button>
       </div>
@@ -1252,15 +1479,16 @@ function saveBackupModal(id) {
 
 function deleteBackup(id) { backupFoods = backupFoods.filter(x => x.id !== id); saveBackup(); closeModal(); renderBackupFoods(); showToast('已刪除'); }
 
-function renderItinerary() {
+function renderItinerary(swipeDir) {
   document.getElementById('dayTabs').innerHTML = itinerary.map((d, idx) => `
-    <button class="day-pill ${idx === activeDayIdx ? 'active' : ''}" onclick="activeDayIdx=${idx}; renderItinerary();">
+    <button class="day-pill ${idx === activeDayIdx ? 'active' : ''}" onclick="goToDay(${idx})">
       <div class="d-date">${d.date}</div>
       <div class="d-num">${d.day}</div>
     </button>
   `).join('');
 
   const cur = itinerary[activeDayIdx];
+  const dayRouteUrl = buildDayRouteUrl(cur.stops);
   const nodesHtml = cur.stops.map((s, idx) => {
     const nextStop = cur.stops[idx + 1];
     const hasNote = !!(s.note && s.note.trim());
@@ -1290,13 +1518,14 @@ function renderItinerary() {
           <div class="stop-body">
             <div class="stop-top"><span class="stop-time tabular">${escapeHTML(s.time)}</span><span class="stop-tag">${escapeHTML(s.tag)}</span></div>
             <h3 class="stop-title">${escapeHTML(s.title)}</h3>
+            ${s.station ? `<div class="stop-meta-line">${escapeHTML(s.station)}</div>` : ''}
             ${s.desc ? `<p class="stop-desc">${escapeHTML(s.desc)}</p>` : ''}
             ${noteBlock}
             <div class="stop-actions">
               <div class="stop-links">
-                ${s.map ? `<a class="link-btn" href="${s.map}" target="_blank" rel="noopener">Maps</a>` : ''}
+                ${s.map ? `<a class="emoji-map-btn" href="${s.map}" target="_blank" rel="noopener" title="開啟 Google Maps">📍</a>` : ''}
                 <button class="link-btn" onclick="copyText('${escapeHTML(s.title)}','已複製店名（可貼落 Grab）')">複製</button>
-                ${s.book ? `<a class="link-btn primary" href="${s.book}" target="_blank" rel="noopener">預約</a>` : ''}
+                ${s.book ? `<a class="link-btn primary" href="${s.book}" target="_blank" rel="noopener">🔗 預約</a>` : ''}
                 ${!hasNote ? `<button class="note-add-btn owner-only" onclick="openNoteModal('${escapeHTML(s.id)}')">＋ Note</button>` : ''}
               </div>
               ${editMode ? `<button class="btn btn-soft owner-only" onclick="openEditStopModal('${escapeHTML(s.id)}')">✎ 編輯</button>` : ''}
@@ -1307,18 +1536,47 @@ function renderItinerary() {
       </div>`;
   }).join('');
 
-  document.getElementById('dayContent').innerHTML = `
-    <div class="day-heading"><div class="day-heading-en">${escapeHTML(cur.en)}</div><h2 class="day-heading-zh">${escapeHTML(cur.zh)}</h2></div>
+  const stayEndHtml = cur.stayEnd ? `
+    <div class="day-stay-bar">
+      <div style="min-width:0;flex:1;">
+        <div class="day-stay-title">🏨 今晚落腳：${escapeHTML(cur.stayEnd.name)}</div>
+        ${cur.stayEnd.sub ? `<div class="day-stay-sub">${escapeHTML(cur.stayEnd.sub)}</div>` : ''}
+      </div>
+      ${cur.stayEnd.map ? `<a class="emoji-map-btn" href="${cur.stayEnd.map}" target="_blank" rel="noopener" title="開啟地點地圖">📍</a>` : ''}
+    </div>
+  ` : '';
+
+  const contentEl = document.getElementById('dayContent');
+  contentEl.classList.remove('swipe-anim-left', 'swipe-anim-right');
+  void contentEl.offsetWidth;
+  if (swipeDir === 'left') contentEl.classList.add('swipe-anim-left');
+  else if (swipeDir === 'right') contentEl.classList.add('swipe-anim-right');
+
+  contentEl.innerHTML = `
+    <div class="day-heading">
+      <div>
+        <div class="day-heading-en">${escapeHTML(cur.en)}</div>
+        <h2 class="day-heading-zh">${escapeHTML(cur.zh)}</h2>
+      </div>
+      ${dayRouteUrl ? `<a class="day-route-btn" href="${dayRouteUrl}" target="_blank" rel="noopener">🗺️ 當日路線</a>` : ''}
+    </div>
     <div class="v-timeline">${nodesHtml}<div class="owner-only" style="padding-top:4px;"><button class="btn btn-soft" style="width:100%;" onclick="openAddStopModal()">＋ 新增呢日行程</button></div></div>
+    ${stayEndHtml}
+    <div class="day-pager">
+      <button class="pager-btn" ${activeDayIdx === 0 ? 'disabled' : ''} onclick="goToDay(${activeDayIdx - 1}, 'right')">‹ 上一日</button>
+      <span class="swipe-hint">← 左右撥動切換日子 →</span>
+      <button class="pager-btn" ${activeDayIdx === itinerary.length - 1 ? 'disabled' : ''} onclick="goToDay(${activeDayIdx + 1}, 'left')">下一日 ›</button>
+    </div>
   `;
 }
 
-// ================= 4. 計算機 + 記錢 + 一鍵複製結算 =================
+// ================= 4. 計算機 + 記錢（支援按日篩選） =================
 const EXP_CATS = ['飲食', '交通', '購物', '按摩', '住宿', '其他'];
 let calcStr = '';
 let thbFirst = true;
 let expType = 'spend';
 let expCat = '飲食';
+let expDayFilter = 'ALL';
 let members = JSON.parse(localStorage.getItem(MEM_KEY) || 'null') || ['我', 'Alex'];
 let expenses = JSON.parse(localStorage.getItem(EXP_KEY) || '[]');
 let selectedPayer = '公數';
@@ -1452,12 +1710,12 @@ function addExpense() {
   const category = expType === 'spend' ? expCat : (expType === 'topup' ? '公數入金' : '還款');
   if (!amount || amount <= 0) { showToast('請先喺上方計算機輸入金額'); return; }
   if (expType === 'spend' && !title) { showToast('請輸入項目名稱'); return; }
-  const now = new Date();
+  const dayTag = `D${activeDayIdx + 1}`;
   expenses.push({
-    id: 'e_' + Date.now(), date: `${now.getMonth()+1}/${now.getDate()}`, type: expType, title, category,
+    id: 'e_' + Date.now(), date: dayTag, type: expType, title, category,
     amount: Math.round(amount * 100) / 100, currency, payer: selectedPayer, split: expType === 'topup' ? [] : [...selectedSplit]
   });
-  saveExpenses(); document.getElementById('expTitle').value = ''; calcClear(); renderExpenses(); showToast('已記低');
+  saveExpenses(); document.getElementById('expTitle').value = ''; calcClear(); renderExpenses(); showToast(`已記低（${dayTag}）`);
 }
 
 function openEditExpenseModal(id) {
@@ -1465,6 +1723,7 @@ function openEditExpenseModal(id) {
   if (!it) return;
   const payerOpts = ['公數', ...members].map(p => `<option value="${escapeHTML(p)}" ${it.payer===p?'selected':''}>${p==='公數'?'公數錢包':escapeHTML(p)}</option>`).join('');
   const catOpts = [...EXP_CATS, '公數入金', '還款'].map(c => `<option value="${c}" ${it.category===c?'selected':''}>${c}</option>`).join('');
+  const dayOpts = ['D1', 'D2', 'D3'].map(d => `<option value="${d}" ${it.date===d?'selected':''}>${d}</option>`).join('');
   const splitChecks = members.map(m => {
     const chk = (it.split || members).includes(m) ? 'checked' : '';
     return `<label style="display:inline-flex;align-items:center;gap:4px;margin-right:10px;font-size:12.5px;color:var(--ink);"><input type="checkbox" class="ed-sp" value="${escapeHTML(m)}" ${chk}>${escapeHTML(m)}</label>`;
@@ -1476,6 +1735,7 @@ function openEditExpenseModal(id) {
       <div class="field"><label>貨幣</label><select id="eeCurr" class="select"><option value="THB" ${it.currency==='THB'?'selected':''}>THB</option><option value="HKD" ${it.currency==='HKD'?'selected':''}>HKD</option></select></div>
       <div class="field"><label>付款人</label><select id="eePayer" class="select">${payerOpts}</select></div>
       <div class="field"><label>分類</label><select id="eeCat" class="select">${catOpts}</select></div>
+      <div class="field"><label>所屬日子</label><select id="eeDay" class="select">${dayOpts}</select></div>
     </div>
     ${it.type !== 'topup' ? `<div class="field"><label>分攤對象</label><div>${splitChecks}</div></div>` : ''}
   `, `<button class="btn btn-danger" onclick="deleteExpense('${escapeHTML(id)}'); closeModal();">刪除</button><button class="btn" onclick="closeModal()">取消</button><button class="btn btn-dark" onclick="saveEditExpense('${escapeHTML(id)}')">儲存</button>`);
@@ -1491,6 +1751,7 @@ function saveEditExpense(id) {
   it.currency = document.getElementById('eeCurr').value;
   it.payer = document.getElementById('eePayer').value;
   it.category = document.getElementById('eeCat').value;
+  it.date = document.getElementById('eeDay').value;
   if (it.type !== 'topup') {
     const sp = Array.from(document.querySelectorAll('.ed-sp:checked')).map(c => c.value);
     if (sp.length) it.split = sp;
@@ -1573,10 +1834,15 @@ function renderExpenses() {
     lastSettlementText = lines.join('\n');
   }
 
-  const listEl = document.getElementById('expList');
-  if (!expenses.length) { listEl.innerHTML = `<div style="text-align:center;padding:20px 0;font-size:12.5px;color:var(--ink-muted);">暫未有紀錄</div>`; return; }
+  document.getElementById('expDayFilters').innerHTML = ['ALL', 'D1', 'D2', 'D3'].map(tag =>
+    `<button class="icon-btn" style="padding:2px 6px;border-radius:3px;${expDayFilter===tag?'background:var(--btn-main);color:#fff;':''}" onclick="expDayFilter='${tag}'; renderExpenses();">${tag==='ALL'?'全部':tag}</button>`
+  ).join('');
 
-  listEl.innerHTML = [...expenses].reverse().map(it => {
+  const filteredExp = expDayFilter === 'ALL' ? expenses : expenses.filter(e => e.date === expDayFilter);
+  const listEl = document.getElementById('expList');
+  if (!filteredExp.length) { listEl.innerHTML = `<div style="text-align:center;padding:20px 0;font-size:12.5px;color:var(--ink-muted);">暫未有紀錄</div>`; return; }
+
+  listEl.innerHTML = [...filteredExp].reverse().map(it => {
     const sym = it.currency === 'HKD' ? 'HK$' : '฿';
     const payerName = it.payer === '公數' ? '公數錢包' : it.payer;
     const splitText = it.type === 'topup' ? '存入公數' : `分攤：${(it.split || members).join('、')}`;
@@ -1706,9 +1972,10 @@ let bkkCatCollapsed = {};
 const DEFAULT_BOOKINGS = [
   { id: 'b1', title: 'HK Express 機票 UO704 / UO735', note: '01.01 去 / 01.04 00:35 返', url: '', status: 'confirmed' },
   { id: 'b2', title: 'Staybridge Suites Bangkok Sukhumvit', note: '01.01 — 01.03（連早餐）', url: '', status: 'confirmed' },
-  { id: 'b3', title: 'Nawa Thai Cuisine 晚餐', note: 'Day 2 19:30 · 米芝蓮一星', url: 'https://www.tablecheck.com/en/nawa-thai-cuisine/reserve/message', status: 'pending' },
-  { id: 'b4', title: 'Mahasan 炭烤牛排', note: '已 Full（改去 Jiew Joke）', url: 'https://www.facebook.com/mahasanbkk/', status: 'full' },
-  { id: 'b5', title: '泰國上網卡 / eSIM & 機場接送', note: '出發前準備好', url: '', status: 'pending' }
+  { id: 'b3', title: 'Nawa Thai Cuisine 生日晚餐', note: 'Day 2 20:30 · 已預訂（Happy Birthday Alex）', url: 'https://www.tablecheck.com/en/nawa-thai-cuisine/reserve/message', status: 'confirmed' },
+  { id: 'b4', title: 'Samatha Thai Massage（Day 1 16:00）', note: '華藍浦站 · 建議提前預約', url: '', status: 'pending' },
+  { id: 'b5', title: 'THYME House Massage Phayathai（Day 3 12:30）', note: 'Phaya Thai 站 · 建議提前預約', url: '', status: 'pending' },
+  { id: 'b6', title: 'Mahasan 炭烤牛排', note: '已 Full（改去 Jiew Joke）', url: 'https://www.facebook.com/mahasanbkk/', status: 'full' }
 ];
 
 const DEFAULT_SHOPPING = [
@@ -2037,7 +2304,7 @@ function renderListSub() {
       const rowCls = isConf ? 'done' : (isFull ? 'full-row' : '');
       const badgeCls = isConf ? 'ok' : (isFull ? 'full' : 'warn');
       const badgeTxt = isConf ? '已確認' : (isFull ? '已 Full' : '待處理');
-      return `<div class="check-row ${rowCls}" onclick="cycleBookingStatus('${escapeHTML(b.id)}')"><div class="check-left"><div class="check-box">${isConf ? '✓' : ''}</div><div style="min-width:0;"><div class="check-text" style="font-weight:500;">${escapeHTML(b.title)}</div>${b.note ? `<div style="font-size:11px;color:var(--ink-muted);margin-top:2px;">${escapeHTML(b.note)}</div>` : ''}</div></div><div style="display:flex;align-items:center;gap:5px;flex-shrink:0;"><span class="badge ${badgeCls}">${badgeTxt}</span>${b.url ? `<a class="link-btn" style="padding:4px 8px;" href="${b.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">前往</a>` : ''}<button class="icon-btn owner-only" onclick="event.stopPropagation(); openBookingModal('${escapeHTML(b.id)}')">✎</button></div></div>`;
+      return `<div class="check-row ${rowCls}" onclick="cycleBookingStatus('${escapeHTML(b.id)}')"><div class="check-left"><div class="check-box">${isConf ? '✓' : ''}</div><div style="min-width:0;"><div class="check-text" style="font-weight:500;">${escapeHTML(b.title)}</div>${b.note ? `<div style="font-size:11px;color:var(--ink-muted);margin-top:2px;">${escapeHTML(b.note)}</div>` : ''}</div></div><div style="display:flex;align-items:center;gap:5px;flex-shrink:0;"><span class="badge ${badgeCls}">${badgeTxt}</span>${b.url ? `<a class="link-btn" style="padding:4px 8px;" href="${b.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">🔗</a>` : ''}<button class="icon-btn owner-only" onclick="event.stopPropagation(); openBookingModal('${escapeHTML(b.id)}')">✎</button></div></div>`;
     }).join('');
     root.innerHTML = `<div class="owner-only" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><span style="font-size:11.5px;color:var(--ink-muted);">點擊切換狀態 · 撳 ✎ 編輯</span><button class="btn btn-dark" style="padding:5px 10px;" onclick="openBookingModal('')">＋ 新增</button></div>${rows}`;
     return;
