@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>日本東北 × 函館 8日7夜｜2027.09.24 – 10.01</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #FAF7F2;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F3EDE4;
+      --bg-pill: #EFE8DD;
+      --border: #E8E2D9;
+      --text-main: #2C2621;
+      --text-sub: #7A7067;
+      --accent: #B86B43;
+      --accent-soft: #F6EAE3;
+      --success: #4E7A5B;
+      --success-soft: #EBF3EE;
+      --warn: #A36A29;
+      --warn-soft: #F9F0E1;
+      --jr-blue: #2F6B55;
+      --jr-soft: #E8F2EE;
+      --shadow-sm: 0 2px 10px rgba(44, 38, 33, 0.04);
+      --shadow-md: 0 8px 24px rgba(44, 38, 33, 0.07);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      padding-bottom: 90px;
+    }
+
+    .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Guest Mode Banner */
+    .guest-banner {
+      display: none;
+      background: #2C2621;
+      color: #FAF7F2;
+      text-align: center;
+      font-size: 12px;
+      padding: 6px 12px;
+      letter-spacing: 0.04em;
+    }
+    body.is-guest .guest-banner {
+      display: block;
+    }
+    body.is-guest .edit-only {
+      display: none !important;
+    }
+
+    /* Container */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 28px 0 18px;
+    }
+    .hero-eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .hero-title {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0 0 6px;
+      letter-spacing: -0.01em;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 18px;
+    }
+    .badge-route {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    /* Overview Cards (Flights & Hotels) */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .info-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .info-box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .info-box-title {
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .flight-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      font-size: 13px;
+    }
+    .flight-row + .flight-row {
+      border-top: 1px solid var(--bg-subtle);
+    }
+    .flight-code {
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+
+    /* Hotel Summary List in Hero */
+    .hotel-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .hotel-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+    .hotel-item-main {
+      flex: 1;
+      min-width: 0;
+    }
+    .hotel-nights {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+    .hotel-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+    .hotel-sub {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 3px;
+      line-height: 1.45;
+    }
+    .hotel-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 15px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* Sticky Top Nav */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+    .toolbar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tool-btns {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tool-btns::-webkit-scrollbar { display: none; }
+    .tool-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: var(--radius-pill);
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .tool-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Day Tabs */
+    .day-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .day-tabs::-webkit-scrollbar { display: none; }
+    .day-tab {
+      flex: 0 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .day-tab .d-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px;
+      font-weight: 700;
+      display: block;
+      line-height: 1.1;
+    }
+    .day-tab .d-date {
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+    .day-tab.active {
+      background: var(--text-main);
+      border-color: var(--text-main);
+      color: #FAF7F2;
+    }
+    .day-tab.active .d-date {
+      color: #D8CFC4;
+    }
+
+    /* Day Header */
+    .day-header {
+      margin: 20px 0 14px;
+    }
+    .day-header-top {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .day-big-num {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .day-date-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+    .day-theme {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 4px 0 0;
+    }
+
+    /* Transit Capsule */
+    .transit-capsule {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 8px 0 8px 14px;
+      padding: 6px 12px;
+      background: var(--bg-pill);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      font-size: 12px;
+      color: var(--text-main);
+    }
+    .transit-capsule.jr {
+      background: var(--jr-soft);
+      border-left-color: var(--jr-blue);
+      color: #1F4A3A;
+    }
+
+    /* Stop Card */
+    .stop-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+      transition: opacity 0.2s ease;
+    }
+    .stop-card.done {
+      opacity: 0.62;
+      background: #FCFBF9;
+    }
+    .stop-card.done .stop-title {
+      text-decoration: line-through;
+      color: var(--text-sub);
+    }
+    .stop-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .stop-time-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .stop-time {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      color: var(--text-sub);
+    }
+    .tag.status-ok { background: var(--success-soft); color: var(--success); }
+    .tag.status-warn { background: var(--warn-soft); color: var(--warn); }
+    .tag.status-jr { background: var(--jr-soft); color: var(--jr-blue); }
+
+    .stop-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.35;
+    }
+    .stop-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Meta rows inside card */
+    .meta-block {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin: 10px 0;
+      padding: 10px 12px;
+      background: var(--bg-page);
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+    }
+    .meta-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      line-height: 1.45;
+    }
+    .meta-line strong {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .stop-desc {
+      font-size: 13.5px;
+      color: #463E37;
+      margin: 8px 0;
+      line-height: 1.6;
+    }
+
+    /* Choice Switcher inside Day 7 & Day 8 */
+    .choice-box {
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .choice-tabs {
+      display: flex;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+    }
+    .choice-tab {
+      flex: 1;
+      padding: 8px 6px;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      cursor: pointer;
+    }
+    .choice-tab.active {
+      background: var(--bg-card);
+      color: var(--accent);
+      box-shadow: inset 0 -2px 0 var(--accent);
+    }
+    .choice-panel {
+      display: none;
+      padding: 12px;
+      font-size: 13px;
+      background: var(--bg-card);
+    }
+    .choice-panel.active {
+      display: block;
+    }
+
+    /* Highlights / Must Eat */
+    .highlight-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: #463E37;
+    }
+    .highlight-list li {
+      margin-bottom: 4px;
+    }
+
+    /* Card Footer (Check & Notes) */
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--bg-subtle);
+      gap: 8px;
+    }
+    .check-btn, .note-add-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-radius: var(--radius-pill);
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .check-btn.checked {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    /* Notes List */
+    .notes-area {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .note-pill {
+      background: #FFFDF9;
+      border: 1px solid #E5D9C5;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .note-author {
+      font-weight: 700;
+      color: var(--accent);
+      margin-right: 4px;
+    }
+    .note-del {
+      background: none;
+      border: none;
+      color: var(--text-sub);
+      cursor: pointer;
+      font-size: 13px;
+      padding: 0 4px;
+    }
+
+    /* End-of-day Simple Stay Footer (Not a big card) */
+    .day-stay-footer {
+      margin-top: 14px;
+      padding: 11px 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .day-stay-footer.tbd {
+      border-style: dashed;
+      background: #FAF6F0;
+    }
+    .stay-footer-text {
+      line-height: 1.45;
+    }
+    .stay-footer-text strong {
+      color: var(--text-main);
+    }
+    .stay-footer-sub {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-sub);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(44, 38, 33, 0.48);
+      z-index: 100;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-sheet {
+      background: var(--bg-page);
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      border-radius: 22px 22px 0 0;
+      padding: 20px 18px 28px;
+      overflow-y: auto;
+      box-shadow: 0 -10px 30px rgba(0,0,0,0.15);
+    }
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 16px;
+      }
+      .modal-sheet {
+        border-radius: 20px;
+      }
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .close-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    /* Checklist inside Modal */
+    .cl-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 8px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      cursor: pointer;
+    }
+    .cl-item.checked {
+      opacity: 0.6;
+    }
+    .cl-item.checked .cl-title {
+      text-decoration: line-through;
+    }
+    .cl-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-size: 12px;
+      color: #fff;
+    }
+    .cl-item.checked .cl-box {
+      background: var(--accent);
+    }
+    .cl-date {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .cl-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin: 2px 0;
+    }
+    .cl-desc {
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.45;
+    }
+
+    /* Expense Form & List */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .form-grid .full {
+      grid-column: 1 / -1;
+    }
+    input, select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-card);
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text-main);
+    }
+    .btn-block {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .btn-outline {
+      width: 100%;
+      padding: 9px;
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      background: var(--bg-card);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .exp-summary {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .exp-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #2C2621;
+      color: #FAF7F2;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="guest-banner">👀 家人純瀏覽模式（唯讀檢視中）</div>
+
+  <div class="container">
+    <!-- HERO SECTION -->
+    <header class="hero">
+      <div class="hero-eyebrow serif">TOHOKU &amp; HAKODATE · AUTUMN 2027</div>
+      <h1 class="hero-title">日本東北 × 函館 8日7夜</h1>
+      <div class="hero-meta">
+        <span>📅 2027.09.24（五）– 10.01（五）</span>
+        <span class="badge-route">🚄 零自駕順路版（JR 東北 Pass 5日）</span>
+      </div>
+
+      <!-- Flights & Hotels Overview at Top -->
+      <div class="overview-grid">
+        <!-- Flights Box -->
+        <div class="info-box">
+          <div class="info-box-header">
+            <div class="info-box-title">✈️ 航班資訊（HK Express）</div>
+            <span class="tag">8日7夜</span>
+          </div>
+          <div class="flight-row">
+            <div>
+              <span class="flight-code">UO896</span>
+              <strong> 09.24（五）去程</strong>
+            </div>
+            <div>08:15 香港 HKG ➔ 13:35 仙台 SDJ</div>
+          </div>
+          <div class="flight-row">
+            <div>
+              <span class="flight-code">UO897</span>
+              <strong> 10.01（五）回程</strong>
+            </div>
+            <div>14:35 仙台 SDJ ➔ 18:45 香港 HKG</div>
+          </div>
+        </div>
+
+        <!-- Hotels Summary Box -->
+        <div class="info-box">
+          <div class="info-box-header">
+            <div class="info-box-title">🏨 全趟 7 晚住宿總覽</div>
+            <span class="tag">銀山1晚＋市區6晚</span>
+          </div>
+          <div class="hotel-list">
+            <!-- Hotel 1 -->
+            <div class="hotel-item">
+              <div class="hotel-item-main">
+                <div class="hotel-nights">Day 1–2（09.24–26 連住 2 晚）＋ Day 7（09.30 回程前 1 晚）</div>
+                <div class="hotel-name">HOTEL METROPOLITAN THE BASE SENDAI</div>
+                <div class="hotel-sub">🚇 JR 仙台站西口步行 2 分鐘｜2026年4月新開業・非吸煙高樓層・三分離衛浴（樂天編號 197693）</div>
+              </div>
+              <div class="hotel-actions">
+                <a class="icon-btn" href="https://www.google.com/maps/search/?api=1&query=HOTEL+METROPOLITAN+THE+BASE+SENDAI" target="_blank" rel="noopener" title="開啟 Google Maps">📍</a>
+                <a class="icon-btn" href="https://travel.rakuten.co.jp/HOTEL/197693/197693.html" target="_blank" rel="noopener" title="樂天訂房頁面">🔗</a>
+              </div>
+            </div>
+
+            <!-- Hotel 2 -->
+            <div class="hotel-item">
+              <div class="hotel-item-main">
+                <div class="hotel-nights">Day 3（09.26 星期日 · 1 晚一泊二食）</div>
+                <div class="hotel-name">銀山溫泉｜首選：能登屋旅館（本館川側和室）</div>
+                <div class="hotel-sub">🚌 JR 大石田站轉旅館免費接駁車（約 35 分鐘）｜保底備案：<strong>仙峽之宿 銀山莊</strong>（已排除古山閣及永澤平八）</div>
+              </div>
+              <div class="hotel-actions">
+                <a class="icon-btn" href="https://www.google.com/maps/search/?api=1&query=能登屋旅館+銀山温泉" target="_blank" rel="noopener" title="開啟 Google Maps">📍</a>
+                <a class="icon-btn" href="https://reserve.489ban.net/client/notoyaryokan/4/plan/stay" target="_blank" rel="noopener" title="能登屋訂房頁面">🔗</a>
+              </div>
+            </div>
+
+            <!-- Hotel 3 -->
+            <div class="hotel-item" style="border-style: dashed;">
+              <div class="hotel-item-main">
+                <div class="hotel-nights">Day 4–5（09.27–29 連住 2 晚 · 預留空位）</div>
+                <div class="hotel-name">【待定／未Plan】青森站周邊商務酒店</div>
+                <div class="hotel-sub">🚇 建議選 JR 青森站步行 5 分鐘內酒店（如 Daiwa Roynet / Richmond / 東橫INN），連住兩晚免搬行李</div>
+              </div>
+              <div class="hotel-actions">
+                <a class="icon-btn" href="https://www.google.com/maps/search/?api=1&query=JR青森駅+ホテル" target="_blank" rel="noopener" title="搜尋青森站周邊酒店地圖">📍</a>
+              </div>
+            </div>
+
+            <!-- Hotel 4 -->
+            <div class="hotel-item">
+              <div class="hotel-item-main">
+                <div class="hotel-nights">Day 6（09.29 星期三 · 1 晚）</div>
+                <div class="hotel-name">函館世紀濱海酒店（Century Marina Hakodate）</div>
+                <div class="hotel-sub">🚇 JR 函館站步行約 5 分鐘／函館朝市步行 2 分鐘｜14樓無邊際天空溫泉「SKY SPA」＋超豪華海鮮自助早餐</div>
+              </div>
+              <div class="hotel-actions">
+                <a class="icon-btn" href="https://www.google.com/maps/search/?api=1&query=Century+Marina+Hakodate" target="_blank" rel="noopener" title="開啟 Google Maps">📍</a>
+                <a class="icon-btn" href="https://tw.centurymarina.com/" target="_blank" rel="noopener" title="酒店官網">🔗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <!-- STICKY NAVIGATION -->
+  <nav class="sticky-nav">
+    <div class="container">
+      <div class="toolbar-row">
+        <button class="user-pill edit-only" id="userBtn" onclick="switchIdentity()">👤 <span id="userName">我</span></button>
+        <div class="tool-btns">
+          <button class="tool-btn" onclick="openModal('checklistModal')">📋 搶房/劃位清單</button>
+          <button class="tool-btn" onclick="openModal('expenseModal')">💴 分帳記賬</button>
+          <button class="tool-btn primary" onclick="copyGuestLink()">🔗 分享家人唯讀</button>
+        </div>
+      </div>
+      <div class="day-tabs" id="dayTabs"></div>
+    </div>
+  </nav>
+
+  <!-- MAIN ITINERARY CONTAINER -->
+  <main class="container" id="itineraryContainer"></main>
+
+  <!-- MODAL 1: BOOKING & RESERVATION CHECKLIST -->
+  <div class="modal-backdrop" id="checklistModal" onclick="closeModalOnBg(event, 'checklistModal')">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 class="modal-title">📋 搶房、搶票與劃位時間表</h3>
+        <button class="close-btn" onclick="closeModal('checklistModal')">✕</button>
+      </div>
+      <p style="font-size:12.5px; color:var(--text-sub); margin-top:0;">點擊項目可勾選完成狀態（自動儲存於本機瀏覽器）：</p>
+      <div id="checklistBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: EXPENSE TRACKER -->
+  <div class="modal-backdrop" id="expenseModal" onclick="closeModalOnBg(event, 'expenseModal')">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 class="modal-title">💴 旅程分帳記賬（JPY ➔ HKD）</h3>
+        <button class="close-btn" onclick="closeModal('expenseModal')">✕</button>
+      </div>
+
+      <div class="exp-summary">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span>匯率設定（100 JPY 兌 HKD）：</span>
+          <input type="number" id="rateInput" step="0.01" style="width:85px; padding:4px 8px;" onchange="updateRate()" />
+        </div>
+        <div id="expenseTotals" style="font-weight:700; color:var(--accent);"></div>
+      </div>
+
+      <div class="form-grid edit-only">
+        <input type="text" id="expTitle" class="full" placeholder="項目名稱（例如：善治郎牛舌、JR Pass）" />
+        <input type="number" id="expJpy" placeholder="金額 (JPY 日圓)" />
+        <select id="expPayer">
+          <option value="我">我 付款</option>
+          <option value="旅伴">旅伴 付款</option>
+        </select>
+        <select id="expSplit" class="full">
+          <option value="AA">二人平分（AA制）</option>
+          <option value="ALL_ME">全數算「我」</option>
+          <option value="ALL_PARTNER">全數算「旅伴」</option>
+        </select>
+        <button class="btn-block full" onclick="addExpense()">＋ 新增日圓支出</button>
+      </div>
+
+      <div id="expenseList"></div>
+      <button class="btn-outline" onclick="copyExpenseSummary()">📋 一鍵複製 WhatsApp 分帳明細</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // 預留 Google Apps Script 雲端同步接口
+    const GAS_WEB_APP_URL = "";
+
+    // 行程資料（Ver B 零自駕順路版）
+    const TRIP_DATA = [
+      {
+        day: 1,
+        date: "09.24（五）",
+        theme: "抵達仙台・兌換 JR Pass・牛舌通首餐",
+        stayFooter: {
+          name: "HOTEL METROPOLITAN THE BASE SENDAI（連住第 1 晚）",
+          detail: "🚇 JR 仙台站西口步行 2 分鐘｜大喼放酒店，無需搬運",
+          mapQuery: "HOTEL METROPOLITAN THE BASE SENDAI",
+          tbd: false
+        },
+        stops: [
+          {
+            id: "d1-1",
+            time: "08:15 – 13:35",
+            category: "✈️ 航班",
+            title: "HK Express UO896（香港 ➔ 仙台）",
+            status: "已規劃",
+            statusType: "ok",
+            station: "📍 抵達：仙台國際機場（SDJ）",
+            hours: "🕒 飛行時間：約 4 小時 20 分（日本時間快香港 1 小時）",
+            mapQuery: "Sendai Airport",
+            desc: "08:15 香港起飛，13:35 抵達仙台機場。機上可自備輕食，落機辦理入境及領取寄艙大喼。",
+            highlights: ["提前網上辦理登機手續，預留時間過關領行李"]
+          },
+          {
+            id: "d1-2",
+            time: "14:30 – 15:15",
+            category: "🚄 交通 / 辦票",
+            title: "仙台機場 Access 線 ➔ 兌換 JR Pass ＆ 酒店放行李",
+            status: "必辦事項",
+            statusType: "warn",
+            transit: "🚆 機場鐵路「仙台機場 Access 線」直達 JR 仙台站（車程約 25 分鐘 · 拍 IC 卡 ¥660）",
+            station: "🚇 JR 仙台站西口步行 2 分鐘即達酒店",
+            hours: "🕒 JR 東日本旅行服務中心（仙台站）：一般 08:30 – 19:00",
+            mapQuery: "JR Sendai Station",
+            desc: "先推大喼到西口步行 2 分鐘嘅 THE BASE SENDAI 辦理自助 Check-in 放低行李，再行返仙台站兌換「JR 東北 Pass 5日版（設定 9/26 Day 3 啟用）」並劃好 Day 3–7 新幹線座位。",
+            highlights: [
+              "務必劃「特大行李放置處附帶席」（適用於 Day 4 大石田➔新青森、Day 6 函館、Day 7 返仙台）"
+            ]
+          },
+          {
+            id: "d1-3",
+            time: "17:30 – 19:00",
+            category: "🍽️ 晚餐",
+            title: "仙台站 3 樓「牛舌通」炭烤厚切牛舌",
+            status: "必食推薦",
+            statusType: "ok",
+            transit: "🚶 酒店步行 2 分鐘返入 JR 仙台站 3 樓（新幹線中央改札口旁）",
+            station: "🚇 JR 仙台站 3 樓「牛たん通り（牛舌通）」",
+            hours: "🕒 炭燒牛舌 善治郎：10:00 – 22:30 ｜ ずんだ茶寮（毛豆茶寮）：09:00 – 21:00",
+            mapQuery: "たんや善治郎 仙台駅牛たん通り店",
+            desc: "仙台第一餐直衝車站 3 樓牛舌通，可選「炭燒牛舌 善治郎」、「利久」或「伊達牛舌」。繁忙時間建議 17:30 前去排隊。",
+            highlights: [
+              "必食：善治郎「真中牛舌定食（極厚切）」＋ 牛尾湯",
+              "飯後順手買 3 樓「ずんだ茶寮」招牌毛豆奶昔（Zunda Shake）"
+            ]
+          },
+          {
+            id: "d1-4",
+            time: "19:00 – 21:30",
+            category: "🛍️ 購物",
+            title: "一番町商店街 ／ 仙台站 S-PAL・PARCO",
+            status: "自由逛街",
+            statusType: "",
+            transit: "🚶 由仙台站西口天橋直連 PARCO / S-PAL，步行 3–5 分鐘即達一番町有蓋步行街",
+            station: "🚇 JR 仙台站西口步行 3–5 分鐘",
+            hours: "🕒 S-PAL / PARCO：10:00 – 21:00 ｜ 唐吉訶德仙台站西口本店：24 小時營業",
+            mapQuery: "仙台一番町商店街",
+            desc: "逛有蓋步行街藥妝店、唐吉訶德及車站直連百貨，買齊東北限定手信，買完行 2 分鐘即返酒店。",
+            highlights: ["必買：萩之月（菓匠三全）、毛豆麻糬、藥妝補給"]
+          }
+        ]
+      },
+      {
+        day: 2,
+        date: "09.25（六）",
+        theme: "宮城藏王狐狸村 ＋ 藏王御釜火山湖（一日遊）",
+        stayFooter: {
+          name: "HOTEL METROPOLITAN THE BASE SENDAI（連住第 2 晚）",
+          detail: "🚇 仙台站東口穿過車站步行 2 分鐘即回房｜免轉酒店、大喼留房兩日",
+          mapQuery: "HOTEL METROPOLITAN THE BASE SENDAI",
+          tbd: false
+        },
+        stops: [
+          {
+            id: "d2-1",
+            time: "08:30 – 11:30",
+            category: "🦊 景點",
+            title: "宮城藏王狐狸村（Local Tour 拼團巴士）",
+            status: "需提前報團",
+            statusType: "warn",
+            transit: "🚌 09:00 於「JR 仙台站東口」集合跟 Local Tour 巴士出發（車程約 50 分鐘）",
+            station: "🚇 集合點：JR 仙台站東口觀光巴士乘車處（由酒店穿過車站步行約 5 分鐘）",
+            hours: "🕒 狐狸村營業時間：09:00 – 16:30（逢週三休；9/25 週六正常營業）",
+            mapQuery: "宮城蔵王キツネ村",
+            desc: "大喼留喺仙台酒店房（連住第 2 晚），兩手空空跟全中文拼團巴士出發，近距離睇過百隻放養狐狸及體驗抱狐狸。",
+            highlights: [
+              "園區小賣部購買狐狸飼料（於指定餵食台投餵）",
+              "⚠️ 拼團巴士嚴禁帶大型行李箱上車，連住仙台正好解決行李問題"
+            ]
+          },
+          {
+            id: "d2-2",
+            time: "12:15 – 14:30",
+            category: "🌋 景點",
+            title: "藏王御釜（翡翠綠色火山口湖）",
+            status: "自然奇觀",
+            statusType: "ok",
+            transit: "🚌 隨團沿藏王 Echo Line 盤山上山至刈田嶺展望台（車程約 45 分鐘）",
+            station: "🏔️ 交通：跟隨 Local Tour 專車直達山頂展望台",
+            hours: "🕒 藏王 Echo Line 開放期間：4月下旬 – 11月上旬（白天自由參觀）",
+            mapQuery: "蔵王の御釜",
+            desc: "於刈田嶺展望台俯瞰随光線變換翡翠綠色的火山口湖「御釜」，山區 9 月底氣溫約 10–14°C，風勢較大。",
+            highlights: [
+              "山頂休息站食熱騰騰山形名物「玉蒟蒻」",
+              "⚠️ 必帶防風外套；能見度視乎當日山區雲霧天氣"
+            ]
+          },
+          {
+            id: "d2-3",
+            time: "15:30 – 18:00",
+            category: "🛍️ 返程 / 逛街",
+            title: "落山返回仙台站 ➔ S-PAL / PARCO 補貨",
+            status: "連住免搬喼",
+            statusType: "ok",
+            transit: "🚌 Local Tour 約 17:30 – 18:00 送返 JR 仙台站東口解散",
+            station: "🚇 JR 仙台站東口／西口直連商場",
+            hours: "🕒 仙台站 S-PAL / PARCO：10:00 – 21:00",
+            mapQuery: "S-PAL仙台",
+            desc: "落車後穿過車站行 2 分鐘即可返酒店放低戰利品稍作休息，再出動行車站百貨服飾與藥妝。",
+            highlights: ["完全唔使搬酒店，輕鬆整理今日買到嘅狐狸村周邊手信"]
+          },
+          {
+            id: "d2-4",
+            time: "18:30 – 20:30",
+            category: "🍽️ 晚餐",
+            title: "仙台市區美食（仙台芹菜鍋 ／ 炭烤牛舌 ／ 居酒屋）",
+            status: "週六建議預約",
+            statusType: "warn",
+            transit: "🚶 仙台站周邊或步行 8–10 分鐘至一番町 / 國分町食街",
+            station: "🚇 JR 仙台站西口步行 3–10 分鐘（或地下鐵南北線「廣瀨通站」步行 3 分鐘）",
+            hours: "🕒 一般居酒屋／鄉土料理：17:00 – 23:00",
+            mapQuery: "仙台 せり鍋 居酒屋",
+            desc: "星期六晚市人流較多，建議提前預約座位，品嚐秋冬季開始當造嘅仙台名物「芹菜鍋（せり鍋）」或炭烤牛舌。",
+            highlights: ["必試：仙台芹菜鍋（連根一齊食超清甜）、伊達政宗鄉土料理"]
+          }
+        ]
+      },
+      {
+        day: 3,
+        date: "09.26（日）",
+        theme: "寶珠山立石寺（山寺）＋ 入住銀山溫泉一泊二食",
+        stayFooter: {
+          name: "銀山溫泉｜首選：能登屋旅館（本館川側）｜保底：銀山莊",
+          detail: "🚌 JR 大石田站轉旅館免費接駁車（約 35 分鐘）｜已排除古山閣及永澤平八",
+          mapQuery: "能登屋旅館 銀山温泉",
+          tbd: false
+        },
+        stops: [
+          {
+            id: "d3-1",
+            time: "08:15 – 12:00",
+            category: "⛩️ 景點",
+            title: "寶珠山立石寺（山寺）登 1,015 級石階",
+            status: "JR Pass 第 1 日",
+            statusType: "jr",
+            transit: "🚆 08:15 仙台站退房，搭 JR 仙山線直達「山寺站」（車程約 55 分鐘）",
+            station: "🚇 JR 仙山線「山寺站」出站步行約 7 分鐘至登山口",
+            hours: "🕒 山寺參拜時間：08:00 – 17:00（入山費 ¥300）",
+            mapQuery: "宝珠山立石寺 山寺",
+            desc: "沿 1,015 級石階登上五大堂俯瞰整個山谷秋色，來回連拍照約 2 至 2.5 小時。",
+            highlights: [
+              "⚠️ 行李貼士：大喼擺「山寺站出口人工寄存（約 ¥500）」2.5 小時，兩手空空輕鬆上山",
+              "必食：山腳「力蒟蒻（力こんにゃく）」、山形手打蕎麥麵"
+            ]
+          },
+          {
+            id: "d3-2",
+            time: "12:00 – 15:30",
+            category: "🚄 接駁",
+            title: "山寺取喼 ➔ 山形站轉新幹線 ➔ 大石田站接駁車",
+            status: "JR Pass 覆蓋",
+            statusType: "jr",
+            transit: "🚆 12:00 山寺搭 JR 仙山線（20分）➔ 山形站轉 13:30 山形新幹線（30分）➔ 大石田站",
+            station: "🚇 JR 大石田站出口轉乘 14:30 / 15:30 旅館免費接駁車（車程約 35 分鐘）",
+            hours: "🕒 米澤牛 登起波（山形店）：11:00 – 21:00（JR 山形站步行 5 分鐘）",
+            mapQuery: "JR大石田駅",
+            desc: "JR 仙山線貫通「仙台–山寺–山形」一線順路零回頭！於山形站轉車空檔可買山形牛火車便當，抵達大石田站後大喼直接交旅館接駁車直送入房。",
+            highlights: ["記得提前向能登屋／銀山莊預約大石田站免費接駁車時段"]
+          },
+          {
+            id: "d3-3",
+            time: "15:30 – 21:30",
+            category: "♨️ 溫泉體驗",
+            title: "銀山溫泉街亮燈夜景 ＋ 包場洞窟湯 ＋ 懷石晚餐",
+            status: "重點住宿體驗",
+            statusType: "ok",
+            transit: "🚶 旅館步出即達銀山溫泉大正浪漫木造建築群",
+            station: "♨️ 交通：由 JR 大石田站乘旅館接駁車直達溫泉街入口",
+            hours: "🕒 溫泉街小店（はいからさん通り咖哩麵包、野川豆腐店）：約 09:00 – 17:00（售完即止）",
+            mapQuery: "銀山温泉",
+            desc: "16:30 換上浴衣趁黃昏藍調影煤氣燈亮燈夜景，預約免費包場「元湯洞窟風呂」私人浸浴，晚上享用精緻旅館懷石料理。",
+            highlights: [
+              "下午早少少行街食名物咖哩麵包、野川豆腐店湯豆腐（傍晚會關門）",
+              "2027/3月初準時搶能登屋「本館川側和室」；4/1 銀山莊作保底"
+            ]
+          }
+        ]
+      },
+      {
+        day: 4,
+        date: "09.27（一）",
+        theme: "銀山無人晨景 ➔ 新幹線北上青森・港灣蘋果市集",
+        stayFooter: {
+          name: "【待定／未Plan】青森站周邊商務酒店（連住第 1 晚）",
+          detail: "🚇 建議選 JR 青森站步行 5 分鐘內酒店｜大喼放房連住兩晚免搬行李",
+          mapQuery: "JR青森駅 ホテル",
+          tbd: true
+        },
+        stops: [
+          {
+            id: "d4-1",
+            time: "07:30 – 11:00",
+            category: "📸 晨景 / 退房",
+            title: "銀山溫泉無人晨景・朝湯・搭接駁車出大石田站",
+            status: "一泊二食早餐",
+            statusType: "ok",
+            transit: "🚌 享用旅館日式早餐後，10:00 搭旅館免費接駁車返回 JR 大石田站（大喼隨車載出）",
+            station: "🚇 JR 大石田站（約 10:35 抵達）",
+            hours: "🕒 清晨 06:30 – 08:30 為一日遊散客未到前最佳影相時段",
+            mapQuery: "銀山温泉 白銀橋",
+            desc: "趁一日遊散客未湧入前，獨享寧靜無人大正浪漫温泉街晨景，浸埋朝湯食完日式早餐先輕鬆退房。",
+            highlights: ["大喼隨旅館接駁車直送大石田站，全程唔使自己拖喼行石板路"]
+          },
+          {
+            id: "d4-2",
+            time: "11:00 – 15:30",
+            category: "🚄 新幹線",
+            title: "山形新幹線 ＋ 東北新幹線北上新青森",
+            status: "JR Pass 第 2 日",
+            statusType: "jr",
+            transit: "🚆 大石田站搭山形新幹線至福島／郡山站，轉乘東北新幹線「はやぶさ號」直達新青森站（總車程約 3.5 小時）",
+            station: "🚇 JR 新青森站轉乘奧羽本線（1 個站 · 6 分鐘）即達「JR 青森站」",
+            hours: "🕒 車程約 3.5 小時（はやぶさ號為全車指定席）",
+            mapQuery: "JR新青森駅",
+            desc: "長途北上移動日，建議於大石田／福島站買定山形牛肉便當或仙台牛舌便當上車享用。",
+            highlights: ["⚠️ はやぶさ號必須提前 1 個月劃位，並選擇「特大行李放置處附帶席」"]
+          },
+          {
+            id: "d4-3",
+            time: "16:00 – 20:30",
+            category: "🛍️ 購物 / 晚餐",
+            title: "青森港灣 A-FACTORY ＋ 車站 LOVINA 超市",
+            status: "青森連住第 1 晚",
+            statusType: "ok",
+            transit: "🚶 青森酒店 Check-in 放低大喼後，步行約 2–5 分鐘即達青森港灣",
+            station: "🚇 JR 青森站東口步行約 2 分鐘",
+            hours: "🕒 A-FACTORY：09:00 – 20:00 ｜ LOVINA 超市：10:00 – 20:00",
+            mapQuery: "A-FACTORY 青森",
+            desc: "傍晚慢逛海邊玻璃建築物 A-FACTORY 試飲現釀蘋果酒、買齊蘋果批與青森早生蘋果，晚餐品嚐青森帆立貝料理。",
+            highlights: [
+              "必食：現烤青森蘋果批、AOMORI CIDRE 蘋果氣泡酒、陸奧灣帆立貝定食"
+            ]
+          }
+        ]
+      },
+      {
+        day: 5,
+        date: "09.28（二）",
+        theme: "八甲田山纜車 ＋ 奧入瀨溪流 ＋ 十和田湖（JR 巴士日歸）",
+        stayFooter: {
+          name: "【待定／未Plan】青森站周邊商務酒店（連住第 2 晚）",
+          detail: "🚇 玩完十和田湖搭尾班 JR 巴士返抵青森站，直接返同一間酒店休息",
+          mapQuery: "JR青森駅 ホテル",
+          tbd: true
+        },
+        stops: [
+          {
+            id: "d5-1",
+            time: "08:15 – 11:00",
+            category: "🚡 景點",
+            title: "八甲田山纜車（山頂公園站睇初秋紅葉）",
+            status: "JR Pass 第 3 日",
+            statusType: "jr",
+            transit: "🚌 08:15 於 JR 青森站前乘 JR 巴士東北「湖號（みずうみ号）」（車程約 60 分鐘 · 憑 Pass 免費）",
+            station: "🚇 巴士站：JR 青森站東口 11 號巴士站牌 ➔「八甲田ロープウェー駅前」下車",
+            hours: "🕒 八甲田山纜車：09:00 – 16:20（每 20 分鐘一班）",
+            mapQuery: "八甲田ロープウェー",
+            desc: "大喼留喺青森酒店房輕裝出發！搭纜車直上標高 1,324 米山頂公園站，9 月底八甲田山頂已率先染上早秋紅葉色彩。",
+            highlights: [
+              "⚠️ JR 巴士「湖號」為全車指定席，務必於 2027/8/28 上網免費劃好每段座位（省 ¥13,600/2人）"
+            ]
+          },
+          {
+            id: "d5-2",
+            time: "11:30 – 14:30",
+            category: "🏞️ 景點",
+            title: "奧入瀨溪流精華段（石戶 ➔ 阿修羅之流 ➔ 雲井瀑布）",
+            status: "絕美溪谷步道",
+            statusType: "ok",
+            transit: "🚌 11:15 於八甲田纜車站續搭 JR 巴士「湖號」南下，約 12:00 於「石戶（Ishigedo）」落車",
+            station: "🥾 路線：石戶休憩所 ➔ 阿修羅之流 ➔ 雲井瀑布（平緩木棧道步行約 1.5 小時）",
+            hours: "🕒 石戶休憩所：09:00 – 16:00（戶外溪流步道全日開放）",
+            mapQuery: "奥入瀬渓流 石ヶ戸休憩所",
+            desc: "行奧入瀨溪流最精華一段，沿途欣賞清澈急流、青苔岩石與雲井瀑布，中途於石戶休憩所食蘋果雪糕輕食。",
+            highlights: ["步道平坦好行，著防滑波鞋即可；記住提前劃好雲井瀑布往十和田湖段巴士位"]
+          },
+          {
+            id: "d5-3",
+            time: "14:45 – 19:30",
+            category: "⛵ 景點 / 晚餐",
+            title: "十和田湖（休屋・乙女像）➔ 尾班 JR 巴士返青森",
+            status: "留意 16:00 尾班車",
+            statusType: "warn",
+            transit: "🚌 14:30 搭 JR 巴士至十和田湖（休屋）➔ 務必乘搭 16:00 尾班 JR 巴士返青森站（18:15 抵達）",
+            station: "🚇 終點落車：JR 青森站前巴士站（步行返酒店休息及食晚飯）",
+            hours: "🕒 十和田湖遊覽船：08:45 – 16:00 ｜ 青森市區食肆：17:00 – 22:30",
+            mapQuery: "十和田湖 休屋",
+            desc: "漫步十和田湖畔賞乙女像及十和田神社，準時乘 16:00 尾班 JR 巴士返回青森市區，晚餐嘆津輕鄉土料理或青森名物味噌咖哩牛奶拉麵。",
+            highlights: ["必試晚餐：青森名物「味噌咖哩牛奶拉麵（味の札幌 大西）」或津輕居酒屋"]
+          }
+        ]
+      },
+      {
+        day: 6,
+        date: "09.29（三）",
+        theme: "青森古川市場海鮮丼 ➔ 過海去函館百萬夜景",
+        stayFooter: {
+          name: "函館世紀濱海酒店（Century Marina Hakodate）",
+          detail: "🚇 JR 函館站步行約 5 分鐘／函館朝市步行 2 分鐘｜頂樓無邊際天空溫泉",
+          mapQuery: "Century Marina Hakodate",
+          tbd: false
+        },
+        stops: [
+          {
+            id: "d6-1",
+            time: "08:30 – 11:30",
+            category: "🍽️ 早餐 / 散步",
+            title: "青森魚菜中心（古川市場）自製海鮮丼 ＋ 海濱散步",
+            status: "必去早市",
+            statusType: "ok",
+            transit: "🚶 由青森站周邊酒店步行約 5 分鐘即達古川市場",
+            station: "🚇 JR 青森站東口步行約 5 分鐘",
+            hours: "🕒 青森魚菜中心：07:00 – 16:00（逢週二休；9/29 週三正常營業）",
+            mapQuery: "青森魚菜センター 古川市場",
+            desc: "買餐券自由挑選大間吞拿魚、陸奧灣帆立貝、海膽、甜蝦砌專屬「のっけ丼」海鮮丼！飯後行 A-FACTORY 海濱長廊飲蘋果汁（已刪走睡魔之家，節奏更鬆動）。",
+            highlights: ["行完返酒店攞大喼，搭奧羽本線（6 分鐘）去 JR 新青森站"]
+          },
+          {
+            id: "d6-2",
+            time: "13:00 – 14:30",
+            category: "🚄 跨海新幹線",
+            title: "北海道新幹線穿越青函隧道 ➔ 抵達函館",
+            status: "JR Pass 第 4 日",
+            statusType: "jr",
+            transit: "🚆 新青森站搭北海道新幹線「はやぶさ號」至新函館北斗站，轉「函館 Liner」至函館站（約 1 小時 20 分）",
+            station: "🚇 JR 函館站步行約 5 分鐘即達「函館世紀濱海酒店」放行李",
+            hours: "🕒 總車程約 1 小時 20 分（新幹線段需提前劃特大行李位）",
+            mapQuery: "JR函館駅",
+            desc: "乘坐新幹線穿越海底青函隧道登陸北海道函館！先到酒店 Check-in 放低大喼（大廳記得揀埋 Pillow Bar 自選枕頭）。",
+            highlights: ["辦理入住時可於大廳「枕頭吧（Pillow Bar）」自選喜愛軟硬度枕頭"]
+          },
+          {
+            id: "d6-3",
+            time: "16:30 – 21:00",
+            category: "🌃 夜景 / 晚餐",
+            title: "金森紅磚倉庫 ＋ 函館山百萬夜景 ＋ 幸運小丑漢堡",
+            status: "世界三大夜景",
+            statusType: "ok",
+            transit: "🚋 酒店步行至金森紅磚倉庫約 8 分鐘（或買函館市電 1 日券搭至「十字街站」步行 5 分鐘）",
+            station: "🚠 函館山纜車山麓站：由市電「十字街站」步行約 10 分鐘上坡",
+            hours: "🕒 金森紅磚倉庫：09:30 – 19:00 ｜ 函館山纜車：10:00 – 22:00（尾班落山）｜ 幸運小丑漢堡灣區本店：10:00 – 23:00",
+            mapQuery: "函館山ロープウェイ 山麓駅",
+            desc: "黃昏逛金森倉庫買 SNAFFLE'S 芝士蛋糕，約 18:00 搭纜車上函館山欣賞日落藍調與百萬夜景，落山食函館限定幸運小丑漢堡！",
+            highlights: [
+              "必食：幸運小丑漢堡（中華炸雞漢堡 No.1）、長谷川商店烤雞肉串便當、SNAFFLE'S 輕乳酪蛋糕",
+              "⚠️ 函館山頂夜晚風極大，務必帶防風外套"
+            ]
+          }
+        ]
+      },
+      {
+        day: 7,
+        date: "09.30（四）",
+        theme: "函館朝市釣烏賊・五稜郭 ➔ 提早返仙台大血拼",
+        stayFooter: {
+          name: "HOTEL METROPOLITAN THE BASE SENDAI（回程前一晚）",
+          detail: "🚇 JR 仙台站西口步行 2 分鐘｜翌朝退房大喼鎖大堂住客專用行李櫃",
+          mapQuery: "HOTEL METROPOLITAN THE BASE SENDAI",
+          tbd: false
+        },
+        stops: [
+          {
+            id: "d7-1",
+            time: "07:30 – 11:30",
+            category: "🍽️ 早市 / 景點",
+            title: "函館朝市釣活烏賊 ＋ 五稜郭公園・五稜郭塔",
+            status: "退房先寄行李",
+            statusType: "ok",
+            transit: "🚶 酒店步行 2 分鐘即達函館朝市；之後於函館站前搭函館市電至「五稜郭公園前站」（車程約 16 分鐘 · 步行 10 分鐘）",
+            station: "🚇 JR 函館站步行 1 分鐘（朝市）／ 函館市電「五稜郭公園前站」步行 10 分鐘",
+            hours: "🕒 函館朝市：06:00 – 14:00 ｜ 五稜郭塔：09:00 – 18:00",
+            mapQuery: "函館朝市 駅二市場",
+            desc: "退房先寄存大喼於世紀濱海酒店！朝早去駅二市場親手釣透明活烏賊即切刺身、食村上海膽丼，再搭市電登五稜郭塔俯瞰星形要塞。",
+            highlights: [
+              "必食：駅二市場現釣活烏賊、村上海膽（うに むらかみ）無添加生海膽丼、夕張哈密瓜"
+            ]
+          },
+          {
+            id: "d7-2",
+            time: "12:45 – 15:45",
+            category: "🚄 長途新幹線",
+            title: "函館返仙台（北海道 ／ 東北新幹線長途南下）",
+            status: "JR Pass 第 5 日",
+            statusType: "jr",
+            transit: "🚆 返酒店取大喼，搭函館 Liner 至新函館北斗站轉新幹線直返仙台站（車程約 2 小時 50 分）",
+            station: "🚇 15:45 返抵 JR 仙台站西口，步行 2 分鐘 Check-in THE BASE SENDAI",
+            hours: "🕒 單程正價約 ¥17,800（憑 Pass 免費，光呢程已回本！）",
+            mapQuery: "HOTEL METROPOLITAN THE BASE SENDAI",
+            desc: "於函館站買定「海膽三文魚籽火車便當（駅弁）」上車享用，下午 15:45 返抵仙台放低大喼即刻輕鬆出發。",
+            highlights: ["返到熟悉嘅 THE BASE SENDAI 放低大喼，留足成個黃昏同夜晚掃貨"]
+          },
+          {
+            id: "d7-3",
+            time: "16:15 – 21:30",
+            category: "🛍️ 二選一",
+            title: "【現場二選一】仙台站東口大血拼 OR 仙台市區景點",
+            status: "回港前最後衝刺",
+            statusType: "warn",
+            transit: "🚶 仙台站東口直連 Yodobashi Camera（步行 1 分鐘），掃完戰利品推返西口酒店入喼超近",
+            station: "🚇 JR 仙台站東口直連 ／ 西口步行 3–5 分鐘（一番町）",
+            hours: "🕒 Yodobashi Camera 仙台：09:30 – 22:00 ｜ S-PAL / PARCO：10:00 – 21:00",
+            mapQuery: "ヨドバシカメラ マルチメディア仙台",
+            desc: "回港前一晚主力最後掃貨，買完直接推返上房執入大喼（點擊下方切換兩個方案）：",
+            choices: [
+              {
+                label: "選項 1：東口 Yodobashi 血拼（推薦）",
+                content: "直衝仙台站東口直連【Yodobashi Camera 仙台】＋【PARCO / S-PAL】，一棟集齊電器、大型藥妝、Uniqlo、GU、Loft、ABC-MART（一層過辦退稅），晚餐食仙台壽司或牛舌。"
+              },
+              {
+                label: "選項 2：市區夜景景點＋一番町",
+                content: "傍晚搭盧葡兒仙台觀光巴士遊【瑞鳳殿】或【仙台城跡】睇市景，落山返【一番町商店街】同唐吉訶德補買藥妝零食。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        day: 8,
+        date: "10.01（五）",
+        theme: "早市 / Outlet / 松島三選一 ➔ 仙台機場返港",
+        stayFooter: {
+          name: "🏠 溫暖的家（香港 HKG · 18:45 返抵）",
+          detail: "✈️ 14:35 UO897 仙台起飛 ➔ 18:45 抵達香港國際機場",
+          mapQuery: "Hong Kong International Airport",
+          tbd: false
+        },
+        stops: [
+          {
+            id: "d8-1",
+            time: "08:00 – 11:30",
+            category: "🛍️ 三選一",
+            title: "【早晨三選一】A 仙台朝市 ｜ B 三井 Outlet ｜ C 松島",
+            status: "退房鎖行李櫃",
+            statusType: "warn",
+            transit: "🧳 退房後大喼先鎖於 THE BASE SENDAI 大堂住客專用行李櫃（數量有限，建議提早放）",
+            station: "🚇 JR 仙台站步行 5 分鐘（仙台朝市）／ JR 仙石線「中野榮站」（Outlet）／「松島海岸站」（松島）",
+            hours: "🕒 仙台朝市：08:00 – 17:00 ｜ 三井 Outlet 仙台港：10:00 – 20:00",
+            mapQuery: "仙台朝市",
+            desc: "視乎昨晚血拼進度與體力，朝早自由揀一個輕鬆節目（點擊下方切換三個選項）：",
+            choices: [
+              {
+                label: "A：仙台朝市＋瑞鳳殿",
+                content: "08:30 步行 5 分鐘到【仙台朝市】食海鮮丼、炸可樂餅、咖啡，時間許可搭巴士去【瑞鳳殿】散步。"
+              },
+              {
+                label: "B：三井 Outlet Park 仙台港",
+                content: "09:30 搭 JR 仙石線至「中野榮站」步行 8 分鐘，衝 10:00 開門【三井 Outlet Park 仙台港】掃日系服飾與運動品牌（11:15 搭車返仙台站取行李）。"
+              },
+              {
+                label: "C：日本三景・松島海岸",
+                content: "07:30 搭 JR 仙石線（約 40 分鐘）去【松島海岸】搭遊船賞海島風景、食現烤松島生蠔與魚板。"
+              }
+            ]
+          },
+          {
+            id: "d8-2",
+            time: "11:45 – 18:45",
+            category: "✈️ 返港",
+            title: "酒店取行李 ➔ 仙台機場 ➔ UO897 返抵香港",
+            status: "最遲 12:30 到機場",
+            statusType: "warn",
+            transit: "🚆 於酒店大堂住客專用行李鎖取回大喼 ➔ 步行 2 分鐘到仙台站搭 12:00 機場 Access 線（25 分鐘）",
+            station: "✈️ 仙台國際機場（SDJ）國際線櫃位（最遲 12:30 前到達辦理登機）",
+            hours: "🕒 UO897 航班時間：14:35 仙台起飛 ➔ 18:45 返抵香港 HKG",
+            mapQuery: "Sendai Airport",
+            desc: "過關後可於仙台機場免稅店最後補買白色戀人、ROYCE 朱古力及毛豆手信，滿載而歸返香港！",
+            highlights: ["預留充足時間寄艙及過安檢，回程建議加購 25–30kg 寄艙行李額"]
+          }
+        ]
+      }
+    ];
+
+    // 搶房與劃位 Checklist 資料
+    const CHECKLIST_ITEMS = [
+      {
+        id: "cl-1",
+        date: "現階段可先做（2026年11–12月）",
+        title: "預訂 HK Express UO896 / UO897 來回機票",
+        desc: "去程 2027/09/24（五）08:15、回程 2027/10/01（五）14:35；建議加購回程 25–30kg 寄艙行李額。"
+      },
+      {
+        id: "cl-2",
+        date: "2026年12月 – 2027年1月",
+        title: "預訂仙台《THE BASE SENDAI》、函館《世紀濱海》及青森酒店",
+        desc: "• 仙台鎖定 HOTEL METROPOLITAN THE BASE SENDAI（D1–2 連住＋D7，樂天編號 197693）。• 函館（D6 9/29）鎖定函館世紀濱海酒店（非吸煙・高樓層）。• 青森連住 2 晚（D4–5）選定車站旁商務酒店後預訂。"
+      },
+      {
+        id: "cl-3",
+        date: "🔥 2027年3月初（入住前 6 個月）",
+        title: "【第一志願】搶訂銀山溫泉《能登屋旅館》本館川側和室",
+        desc: "唯一望溫泉街之選（別館全為山側勿選）！3月初準時上日文官網搶房；成功後預約大石田站免費接駁車，入住時劃「元湯洞窟風呂」免費包場時段。"
+      },
+      {
+        id: "cl-4",
+        date: "🔥 2027年4月1日（最關鍵保底日）",
+        title: "【保底備案】預訂銀山溫泉《仙峽之宿 銀山莊》",
+        desc: "如 3 月初未能搶到能登屋本館川側，於 2027/4/1 銀山莊官網開放 9 月全月訂房時先訂可免費取消房作保底（已排除古山閣及永澤平八）。"
+      },
+      {
+        id: "cl-5",
+        date: "2027年6月 – 8月",
+        title: "預訂 Day 2 仙台出發「藏王御釜＋狐狸村」Local Tour",
+        desc: "於 Klook / KKday 預訂 9/25（六）仙台站東口出發拼團一日遊（含中文隨車人員；注意不可帶大喼上車）。"
+      },
+      {
+        id: "cl-6",
+        date: "2027年7月 – 8月",
+        title: "購買「JR 東日本鐵路周遊券（東北地區）5日版」",
+        desc: "大人 ¥30,000 / 人，可於 Ekinet 官網或旅行社購買，抵埗後於仙台站兌換並設定 9/26（Day 3）啟用。"
+      },
+      {
+        id: "cl-7",
+        date: "⚡ 2027年8月26日 – 30日（乘車日前 1 個月 10:00 JST）",
+        title: "上 Ekinet 劃新幹線特大行李席 ＋ 免費劃 Day 5 JR 巴士指定席",
+        desc: "• 8/26–30 劃好 Day 3, 4, 6, 7 新幹線「特大行李放置處附帶席」。• 務必於 8/28 同步上網免費劃好 Day 5（9/28）JR 巴士「湖號」各段指定席！"
+      }
+    ];
+
+    // State Management
+    const STORAGE_KEY = "tohoku_2027_verB_v1";
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    if (!state.user) state.user = "我";
+    if (!state.activeDay) state.activeDay = 1;
+    if (!state.checkedStops) state.checkedStops = {};
+    if (!state.notes) state.notes = {};
+    if (!state.checklist) state.checklist = {};
+    if (!state.rate) state.rate = 5.2;
+    if (!state.expenses) state.expenses = [];
+    if (!state.choices) state.choices = {};
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      syncData();
+    }
+
+    function syncData() {
+      if (!GAS_WEB_APP_URL) return;
+      // 預留雲端同步擴充位
+    }
+
+    // Check Guest Mode
+    const isGuest = new URLSearchParams(window.location.search).get("guest") === "1";
+    if (isGuest) {
+      document.body.classList.add("is-guest");
+    }
+
+    // Toast helper
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    // Identity
+    document.getElementById("userName").textContent = state.user;
+    function switchIdentity() {
+      const next = prompt("請輸入你的稱呼（用於筆記與記賬顯示）：", state.user);
+      if (next && next.trim()) {
+        state.user = next.trim();
+        document.getElementById("userName").textContent = state.user;
+        saveState();
+        showToast(`已切換身份為「${state.user}」`);
+      }
+    }
+
+    // Copy Guest Link
+    function copyGuestLink() {
+      const url = new URL(window.location.href);
+      url.searchParams.set("guest", "1");
+      navigator.clipboard.writeText(url.toString()).then(() => {
+        showToast("已複製家人純瀏覽連結（?guest=1）");
+      }).catch(() => {
+        prompt("請複製以下家人唯讀連結：", url.toString());
+      });
+    }
+
+    // Render Day Tabs
+    function renderTabs() {
+      const wrap = document.getElementById("dayTabs");
+      wrap.innerHTML = TRIP_DATA.map(d => `
+        <button class="day-tab ${state.activeDay === d.day ? 'active' : ''}" onclick="selectDay(${d.day})">
+          <span class="d-num">DAY ${String(d.day).padStart(2, '0')}</span>
+          <span class="d-date">${d.date.split('（')[0]}</span>
+        </button>
+      `).join("");
+    }
+
+    function selectDay(dayNum) {
+      state.activeDay = dayNum;
+      saveState();
+      renderTabs();
+      renderDayContent();
+      window.scrollTo({ top: document.querySelector('.sticky-nav').offsetTop - 4, behavior: 'smooth' });
+    }
+
+    // Choice Switcher for Day 7 & Day 8
+    function selectChoice(stopId, idx) {
+      state.choices[stopId] = idx;
+      saveState();
+      renderDayContent();
+    }
+
+    // Render Active Day Content
+    function renderDayContent() {
+      const dayObj = TRIP_DATA.find(d => d.day === state.activeDay) || TRIP_DATA[0];
+      const container = document.getElementById("itineraryContainer");
+
+      let html = `
+        <div class="day-header">
+          <div class="day-header-top">
+            <span class="day-big-num serif">DAY 0${dayObj.day}</span>
+            <span class="day-date-label">2027.${dayObj.date}</span>
+          </div>
+          <h2 class="day-theme">${dayObj.theme}</h2>
+        </div>
+      `;
+
+      dayObj.stops.forEach(stop => {
+        const isDone = !!state.checkedStops[stop.id];
+        const stopNotes = state.notes[stop.id] || [];
+        const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(stop.mapQuery)}`;
+        const activeChoice = state.choices[stop.id] || 0;
+
+        if (stop.transit) {
+          const isJr = stop.transit.includes("JR") || stop.transit.includes("新幹線") || stop.transit.includes("機場鐵路");
+          html += `<div class="transit-capsule ${isJr ? 'jr' : ''}">${stop.transit}</div>`;
+        }
+
+        html += `
+          <article class="stop-card ${isDone ? 'done' : ''}" id="card-${stop.id}">
+            <div class="stop-top">
+              <div>
+                <div class="stop-time-row">
+                  <span class="stop-time">${stop.time}</span>
+                  <span class="tag">${stop.category}</span>
+                  ${stop.status ? `<span class="tag status-${stop.statusType}">${stop.status}</span>` : ''}
+                </div>
+                <h3 class="stop-title">${stop.title}</h3>
+              </div>
+              <div class="stop-actions">
+                <a class="icon-btn" href="${mapUrl}" target="_blank" rel="noopener" title="開啟 Google Maps">📍</a>
+              </div>
+            </div>
+
+            <div class="meta-block">
+              <div class="meta-line"><span>${stop.station}</span></div>
+              <div class="meta-line"><span>${stop.hours}</span></div>
+            </div>
+
+            <p class="stop-desc">${stop.desc}</p>
+
+            ${stop.choices ? `
+              <div class="choice-box">
+                <div class="choice-tabs">
+                  ${stop.choices.map((c, i) => `
+                    <button class="choice-tab ${activeChoice === i ? 'active' : ''}" onclick="selectChoice('${stop.id}', ${i})">${c.label}</button>
+                  `).join("")}
+                </div>
+                ${stop.choices.map((c, i) => `
+                  <div class="choice-panel ${activeChoice === i ? 'active' : ''}">${c.content}</div>
+                `).join("")}
+              </div>
+            ` : ''}
+
+            ${stop.highlights ? `
+              <ul class="highlight-list">
+                ${stop.highlights.map(h => `<li>${h}</li>`).join("")}
+              </ul>
+            ` : ''}
+
+            ${stopNotes.length > 0 ? `
+              <div class="notes-area">
+                ${stopNotes.map((n, idx) => `
+                  <div class="note-pill">
+                    <div><span class="note-author">${n.author}：</span>${escapeHtml(n.text)}</div>
+                    <button class="note-del edit-only" onclick="deleteNote('${stop.id}', ${idx})">✕</button>
+                  </div>
+                `).join("")}
+              </div>
+            ` : ''}
+
+            <div class="card-footer edit-only">
+              <button class="check-btn ${isDone ? 'checked' : ''}" onclick="toggleCheck('${stop.id}')">
+                ${isDone ? '✓ 已完成' : '○ 標記完成'}
+              </button>
+              <button class="note-add-btn" onclick="addNote('${stop.id}')">＋ Note</button>
+            </div>
+          </article>
+        `;
+      });
+
+      // End-of-day simple stay line (Not a big card)
+      const stayMapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(dayObj.stayFooter.mapQuery)}`;
+      html += `
+        <div class="day-stay-footer ${dayObj.stayFooter.tbd ? 'tbd' : ''}">
+          <div class="stay-footer-text">
+            <strong>🏨 今晚落腳：${dayObj.stayFooter.name}</strong>
+            <span class="stay-footer-sub">${dayObj.stayFooter.detail}</span>
+          </div>
+          <a class="icon-btn" href="${stayMapUrl}" target="_blank" rel="noopener" title="開啟住宿地點地圖">📍</a>
+        </div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function toggleCheck(id) {
+      state.checkedStops[id] = !state.checkedStops[id];
+      saveState();
+      renderDayContent();
+    }
+
+    function addNote(id) {
+      const text = prompt(`以「${state.user}」身份新增備註：`);
+      if (text && text.trim()) {
+        if (!state.notes[id]) state.notes[id] = [];
+        state.notes[id].push({ author: state.user, text: text.trim() });
+        saveState();
+        renderDayContent();
+        showToast("已新增筆記");
+      }
+    }
+
+    function deleteNote(id, idx) {
+      state.notes[id].splice(idx, 1);
+      saveState();
+      renderDayContent();
+    }
+
+    // Modals
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+      if (id === "checklistModal") renderChecklist();
+      if (id === "expenseModal") renderExpenses();
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+    function closeModalOnBg(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    // Checklist Modal
+    function renderChecklist() {
+      const body = document.getElementById("checklistBody");
+      body.innerHTML = CHECKLIST_ITEMS.map(item => {
+        const checked = !!state.checklist[item.id];
+        return `
+          <div class="cl-item ${checked ? 'checked' : ''}" onclick="toggleChecklist('${item.id}')">
+            <div class="cl-box">${checked ? '✓' : ''}</div>
+            <div>
+              <div class="cl-date">${item.date}</div>
+              <div class="cl-title">${item.title}</div>
+              <div class="cl-desc">${item.desc}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleChecklist(id) {
+      if (isGuest) return;
+      state.checklist[id] = !state.checklist[id];
+      saveState();
+      renderChecklist();
+    }
+
+    // Expenses Modal
+    function updateRate() {
+      const val = parseFloat(document.getElementById("rateInput").value);
+      if (val > 0) {
+        state.rate = val;
+        saveState();
+        renderExpenses();
+      }
+    }
+
+    function addExpense() {
+      const title = document.getElementById("expTitle").value.trim();
+      const jpy = parseFloat(document.getElementById("expJpy").value);
+      const payer = document.getElementById("expPayer").value;
+      const split = document.getElementById("expSplit").value;
+
+      if (!title || isNaN(jpy) || jpy <= 0) {
+        showToast("請輸入項目名稱及正確日圓金額");
+        return;
+      }
+      state.expenses.unshift({ title, jpy, payer, split });
+      document.getElementById("expTitle").value = "";
+      document.getElementById("expJpy").value = "";
+      saveState();
+      renderExpenses();
+      showToast("已記錄支出");
+    }
+
+    function deleteExpense(idx) {
+      state.expenses.splice(idx, 1);
+      saveState();
+      renderExpenses();
+    }
+
+    function renderExpenses() {
+      document.getElementById("rateInput").value = state.rate;
+      let totalJpy = 0;
+      let mePaid = 0, partnerPaid = 0;
+      let meShare = 0, partnerShare = 0;
+
+      state.expenses.forEach(e => {
+        totalJpy += e.jpy;
+        if (e.payer === "我") mePaid += e.jpy;
+        else partnerPaid += e.jpy;
+
+        if (e.split === "AA") {
+          meShare += e.jpy / 2;
+          partnerShare += e.jpy / 2;
+        } else if (e.split === "ALL_ME") {
+          meShare += e.jpy;
+        } else {
+          partnerShare += e.jpy;
+        }
+      });
+
+      const totalHkd = (totalJpy / 100) * state.rate;
+      const diffJpy = mePaid - meShare;
+      const diffHkd = Math.abs((diffJpy / 100) * state.rate);
+      let settleText = "目前收支平衡";
+      if (diffJpy > 1) settleText = `旅伴 應付 我：¥${Math.round(diffJpy).toLocaleString()}（約 HK$${diffHkd.toFixed(1)}）`;
+      else if (diffJpy < -1) settleText = `我 應付 旅伴：¥${Math.round(Math.abs(diffJpy)).toLocaleString()}（約 HK$${diffHkd.toFixed(1)}）`;
+
+      document.getElementById("expenseTotals").innerHTML = `
+        總支出：¥${Math.round(totalJpy).toLocaleString()}（約 HK$${totalHkd.toFixed(1)}）<br>
+        <span style="font-size:12px; color:var(--text-main);">結算：${settleText}</span>
+      `;
+
+      const listEl = document.getElementById("expenseList");
+      if (state.expenses.length === 0) {
+        listEl.innerHTML = `<p style="text-align:center; font-size:12.5px; color:var(--text-sub); padding:14px 0;">暫未有支出紀錄</p>`;
+        return;
+      }
+
+      listEl.innerHTML = state.expenses.map((e, i) => {
+        const hkd = ((e.jpy / 100) * state.rate).toFixed(1);
+        const splitLabel = e.split === "AA" ? "AA平分" : (e.split === "ALL_ME" ? "全歸我" : "全歸旅伴");
+        return `
+          <div class="exp-row">
+            <div>
+              <strong>${escapeHtml(e.title)}</strong>
+              <div style="font-size:11.5px; color:var(--text-sub);">${e.payer}先付 · ${splitLabel}</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div style="text-align:right;">
+                <strong>¥${e.jpy.toLocaleString()}</strong>
+                <div style="font-size:11px; color:var(--text-sub);">HK$${hkd}</div>
+              </div>
+              <button class="note-del edit-only" onclick="deleteExpense(${i})">✕</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function copyExpenseSummary() {
+      let totalJpy = 0, mePaid = 0, meShare = 0;
+      const lines = ["【日本東北 × 函館 2027 分帳明細】"];
+      state.expenses.forEach(e => {
+        totalJpy += e.jpy;
+        if (e.payer === "我") mePaid += e.jpy;
+        if (e.split === "AA") meShare += e.jpy / 2;
+        else if (e.split === "ALL_ME") meShare += e.jpy;
+        lines.push(`• ${e.title}：¥${e.jpy.toLocaleString()}（${e.payer}付）`);
+      });
+      const totalHkd = ((totalJpy / 100) * state.rate).toFixed(1);
+      const diffJpy = mePaid - meShare;
+      const diffHkd = Math.abs((diffJpy / 100) * state.rate).toFixed(1);
+      lines.push("--------------------");
+      lines.push(`總支出：¥${Math.round(totalJpy).toLocaleString()}（約 HK$${totalHkd}｜匯率 ${state.rate}）`);
+      if (diffJpy > 1) lines.push(`結算：旅伴 應付 我 ¥${Math.round(diffJpy).toLocaleString()}（約 HK$${diffHkd}）`);
+      else if (diffJpy < -1) lines.push(`結算：我 應付 旅伴 ¥${Math.round(Math.abs(diffJpy)).toLocaleString()}（約 HK$${diffHkd}）`);
+      else lines.push("結算：雙方已平手");
+
+      navigator.clipboard.writeText(lines.join("\n")).then(() => {
+        showToast("已複製分帳明細，可直接貼入 WhatsApp");
+      });
+    }
+
+    // Init
+    renderTabs();
+    renderDayContent();
+  </script>
+</body>
+</html>
