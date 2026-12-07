@@ -513,18 +513,18 @@ const DEFAULT_TRIPS = [
     date: '2027.01.01 — 01.04',
     file: 'bangkok-2027.html',
     cover: 'https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=700&q=80',
-    keywords: '曼谷 泰國 Bangkok Sarnies Song Wat 嵩越路 Jiew Joke 榮泰 Nawa 考山路 Kuay Jab Mr Joe Big C'
+    keywords: '曼谷 泰國 Bangkok Sarnies Song Wat 嵩越路 Samatha Jiew Joke 榮泰 Phed Mark Nawa 考山路 Kuay Jab Mr Joe THYME Big C'
   },
   {
     id: 'tohoku-2027',
     year: 2027,
     country: 'JAPAN',
-    cityEn: 'Tohoku',
-    titleZh: '日本東北秋日溫泉紀行',
+    cityEn: 'Tohoku & Hakodate',
+    titleZh: '日本東北 × 函館秋日溫泉紀行',
     date: '2027.09.24 — 10.01',
     file: 'tohoku-2027.html',
     cover: 'https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=700&q=80',
-    keywords: '日本 東北 仙台 銀山溫泉 青森 十和田湖 函館 狐狸村 藏王御釜'
+    keywords: '日本 東北 仙台 山寺 銀山溫泉 能登屋 青森 奧入瀨溪流 十和田湖 函館 世紀濱海 狐狸村 藏王御釜'
   },
   {
     id: 'seoul-2026',
@@ -550,7 +550,17 @@ const DEFAULT_TRIPS = [
   }
 ];
 
-let trips = JSON.parse(localStorage.getItem('TJ_ARCHIVE_TRIPS') || 'null') || JSON.parse(JSON.stringify(DEFAULT_TRIPS));
+let storedTrips = JSON.parse(localStorage.getItem('TJ_ARCHIVE_TRIPS') || 'null');
+let trips;
+if (!storedTrips) {
+  trips = JSON.parse(JSON.stringify(DEFAULT_TRIPS));
+} else {
+  trips = storedTrips;
+  DEFAULT_TRIPS.forEach(def => {
+    if (!trips.some(t => t.id === def.id)) trips.push(def);
+  });
+}
+
 let selectedCountry = 'ALL';
 
 function saveTrips() { localStorage.setItem('TJ_ARCHIVE_TRIPS', JSON.stringify(trips)); }
