@@ -25,7 +25,7 @@
   --danger: #A84444;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
 html, body {
   background: var(--bg);
@@ -141,7 +141,7 @@ html, body {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* ================= Collapsible Cards ================= */
+/* ================= Collapsible Info Card (Flight vs Hotel Visual Separation) ================= */
 .collapse-card {
   background: var(--paper);
   border: 1px solid var(--line);
@@ -169,12 +169,28 @@ html, body {
 
 .collapse-body.open { display: block; padding-top: 11px; }
 
+.sec-mini-label {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin: 2px 0 7px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Flight Card: Crisp White Boarding-Pass Style */
 .flight-leg {
-  background: var(--bg);
-  border: 1px solid var(--line);
+  background: #FFFFFF;
+  border: 1px solid #DFD5C7;
+  border-left: 3px solid var(--btn-main);
   border-radius: 4px;
   padding: 9px 12px;
   margin-bottom: 8px;
+  box-shadow: 0 1px 4px rgba(74, 55, 40, 0.04);
 }
 
 .flight-leg-top {
@@ -230,15 +246,28 @@ html, body {
   color: var(--accent);
 }
 
-.info-box {
-  background: var(--bg);
-  border: 1px solid var(--line);
+.section-divider {
+  border-top: 1px dashed var(--line);
+  margin: 12px 0 10px;
+}
+
+/* Hotel Card: Warm Linen Oatmeal Style */
+.hotel-box {
+  background: var(--linen);
+  border: 1px solid #DDD0BE;
+  border-left: 3px solid var(--sage);
   border-radius: 4px;
-  padding: 8px 11px;
+  padding: 9px 11px;
   margin-bottom: 8px;
 }
 
-.info-box-row {
+.hotel-box.tbd {
+  background: #FAF6F0;
+  border-style: dashed;
+  border-left: 3px dashed var(--warn);
+}
+
+.hotel-box-row {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -246,8 +275,8 @@ html, body {
 }
 
 .info-box-lbl { font-size: 10px; letter-spacing: 0.08em; color: var(--ink-muted); margin-bottom: 3px; }
-.info-box-val { font-size: 12.5px; color: var(--ink); font-weight: 500; line-height: 1.5; }
-.info-box-sub { font-size: 11.5px; color: var(--ink-sub); margin-top: 2px; line-height: 1.45; }
+.info-box-val { font-size: 12.5px; color: var(--ink); font-weight: 600; line-height: 1.45; }
+.info-box-sub { font-size: 11.5px; color: var(--ink-sub); margin-top: 3px; line-height: 1.45; }
 
 .emoji-map-btn {
   display: inline-flex;
@@ -304,9 +333,49 @@ html, body {
 .day-pill.active .d-date { color: #FDFBF7; }
 .day-pill.active .d-num { color: #F2E8DE; }
 
-.day-heading { margin-bottom: 16px; padding-bottom: 9px; border-bottom: 1px solid var(--line); }
+/* Swipe Content Wrapper */
+.swipe-stage {
+  touch-action: pan-y;
+  min-height: 280px;
+}
+.swipe-anim-left { animation: slideInLeft 0.22s ease; }
+.swipe-anim-right { animation: slideInRight 0.22s ease; }
+@keyframes slideInLeft {
+  from { opacity: 0.35; transform: translateX(18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInRight {
+  from { opacity: 0.35; transform: translateX(-18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.day-heading {
+  margin-bottom: 16px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10px;
+}
 .day-heading-en { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 13px; letter-spacing: 0.14em; color: var(--ink-muted); }
 .day-heading-zh { font-family: 'Noto Serif TC', serif; font-size: 17.5px; font-weight: 600; color: var(--ink); margin-top: 2px; }
+
+.day-route-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-sub);
+  background: var(--linen);
+  border: 1px solid #DFD3C3;
+  border-radius: 3px;
+  text-decoration: none;
+  white-space: nowrap;
+}
 
 /* ================= Brown Vertical Timeline & Smart Transit Pill ================= */
 .v-timeline { position: relative; padding-left: 22px; margin-bottom: 16px; }
@@ -453,13 +522,13 @@ html, body {
   cursor: pointer;
 }
 
-/* End-of-day simple stay footer */
+/* End-of-day simple stay footer + Day Pager */
 .day-stay-bar {
   background: var(--linen);
   border: 1px solid #DFD3C3;
   border-radius: 4px;
   padding: 10px 12px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -471,16 +540,34 @@ html, body {
   border-style: dashed;
 }
 
-.day-stay-title {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--ink);
+.day-stay-title { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+.day-stay-sub { font-size: 11px; color: var(--ink-sub); margin-top: 2px; }
+
+.day-pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
 }
 
-.day-stay-sub {
-  font-size: 11px;
+.pager-btn {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 6px 12px;
+  font-size: 11.5px;
   color: var(--ink-sub);
-  margin-top: 2px;
+  cursor: pointer;
+}
+.pager-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.swipe-hint {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  letter-spacing: 0.06em;
 }
 
 .backup-item {
@@ -743,20 +830,25 @@ body.guest-mode .bottom-nav { grid-template-columns: repeat(2, 1fr); }
     <section id="panelItinerary" class="view-panel active">
       <div class="collapse-card">
         <div class="collapse-head" onclick="toggleCollapse('tripInfoBody','tripInfoArrow')">
-          <span>✈ UO896 / UO897 · 7晚住宿（仙台 / 銀山 / 青森 / 函館）</span>
+          <span>✈ UO896 / UO897 · 🏨 7晚住宿（仙台 / 銀山 / 青森 / 函館）</span>
           <span id="tripInfoArrow">▾ 展開</span>
         </div>
         <div id="tripInfoBody" class="collapse-body">
+          <div class="sec-mini-label">✈️ FLIGHT ITINERARY · 航班資訊</div>
           <div id="flightLegsBox"></div>
+          <div class="section-divider"></div>
+          <div class="sec-mini-label">🏨 ACCOMMODATION · 全趟 7 晚住宿總覽</div>
           <div id="hotelsOverviewBox"></div>
-          <button class="btn btn-soft owner-only" style="width:100%;" onclick="openTripMetaModal()">✎ 編輯航班與住宿總覽</button>
+          <button class="btn btn-soft owner-only" style="width:100%;" onclick="openTripMetaModal()">✎ 編輯航班、住宿與全覽地圖</button>
         </div>
       </div>
 
       <div id="dayTabs" class="day-tabs"></div>
-      <div id="dayContent"></div>
+      <div id="swipeStage" class="swipe-stage">
+        <div id="dayContent"></div>
+      </div>
 
-      <div class="collapse-card" style="margin-top:12px;">
+      <div class="collapse-card" style="margin-top:8px;">
         <div class="collapse-head" onclick="toggleCollapse('backupBody','backupArrow')">
           <span>🍽 備選美食與購物清單（Plan B）</span>
           <span id="backupArrow">▾ 展開</span>
@@ -886,7 +978,10 @@ body.guest-mode .bottom-nav { grid-template-columns: repeat(2, 1fr); }
       </div>
 
       <div class="card">
-        <div class="card-kicker"><span>RECORDS</span></div>
+        <div class="card-kicker">
+          <span>RECORDS</span>
+          <div id="expDayFilters" style="display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end;"></div>
+        </div>
         <div id="expList"></div>
       </div>
     </section>
@@ -937,21 +1032,29 @@ const IS_GUEST = new URLSearchParams(window.location.search).get('guest') === '1
 if (IS_GUEST) document.body.classList.add('guest-mode');
 
 const TRIP_ID = 'tohoku-2027';
-const ITIN_KEY = `TRAVEL_ITIN_${TRIP_ID}-v1`;
-const META_KEY = `TRAVEL_META_${TRIP_ID}-v1`;
-const BACKUP_KEY = `TRAVEL_BACKUP_${TRIP_ID}-v1`;
-const EXP_KEY = `TRAVEL_EXP_${TRIP_ID}-v1`;
-const MEM_KEY = `TRAVEL_MEMBERS_${TRIP_ID}-v1`;
-const RATE_KEY = `TRAVEL_RATE_${TRIP_ID}-v1`;
+const ITIN_KEY = `TRAVEL_ITIN_${TRIP_ID}-v2`;
+const META_KEY = `TRAVEL_META_${TRIP_ID}-v2`;
+const BACKUP_KEY = `TRAVEL_BACKUP_${TRIP_ID}-v2`;
+const EXP_KEY = `TRAVEL_EXP_${TRIP_ID}-v2`;
+const MEM_KEY = `TRAVEL_MEMBERS_${TRIP_ID}-v2`;
+const RATE_KEY = `TRAVEL_RATE_${TRIP_ID}-v2`;
 const TRIP_PACK_STATE_KEY = `TRAVEL_PACKING_STATE_${TRIP_ID}`;
-const BOOK_KEY = `TRAVEL_BOOKINGS_${TRIP_ID}-v1`;
-const SHOP_KEY = `TRAVEL_SHOP_${TRIP_ID}-v1`;
+const BOOK_KEY = `TRAVEL_BOOKINGS_${TRIP_ID}-v2`;
+const SHOP_KEY = `TRAVEL_SHOP_${TRIP_ID}-v2`;
 
 // 1 JPY = 0.052 HKD (100 JPY = 5.20 HKD)
 let jpyToHkd = parseFloat(localStorage.getItem(RATE_KEY) || '0.052');
 let manualRate = !!localStorage.getItem(RATE_KEY);
 let editMode = false;
 let activeDayIdx = 0;
+
+// Smart Date Auto-Focus (2027.09.24 – 10.01)
+(function detectInitialDay() {
+  const now = new Date();
+  const y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
+  if (y === 2027 && m === 9 && d >= 24 && d <= 30) activeDayIdx = d - 24;
+  else if (y === 2027 && m === 10 && d === 1) activeDayIdx = 7;
+})();
 
 function escapeHTML(str) {
   return String(str || '').replace(/[&<>'"]/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;' }[m]));
@@ -1066,7 +1169,7 @@ function openWeatherModal() {
   `, `<button class="btn" onclick="cycleWeatherCity(); closeModal(); setTimeout(openWeatherModal, 450);">切換城市</button><button class="btn btn-dark" onclick="closeModal()">關閉</button>`);
 }
 
-// ================= 2. 航班與 7 晚住宿總覽（放喺頭位） =================
+// ================= 2. 航班與 7 晚住宿總覽（視覺區分＋📍地圖按鈕＋My Maps全覽位） =================
 const DEFAULT_META = {
   outCode: 'UO896', outDate: '09.24 (五)', outFrom: '香港 HKG', outDep: '08:15', outTo: '仙台 SDJ', outArr: '13:35', outDur: '4h 20m',
   inCode: 'UO897', inDate: '10.01 (五)', inFrom: '仙台 SDJ', inDep: '14:35', inTo: '香港 HKG', inArr: '18:45', inDur: '5h 10m',
@@ -1076,31 +1179,36 @@ const DEFAULT_META = {
       name: 'HOTEL METROPOLITAN THE BASE SENDAI',
       sub: '🚇 JR 仙台站西口步行 2 分鐘｜2026年4月新開業・非吸煙高樓層・三分離衛浴（樂天編號 197693）',
       map: 'https://www.google.com/maps/search/?api=1&query=HOTEL+METROPOLITAN+THE+BASE+SENDAI',
-      url: 'https://travel.rakuten.co.jp/HOTEL/197693/197693.html'
+      url: 'https://travel.rakuten.co.jp/HOTEL/197693/197693.html',
+      tbd: false
     },
     {
       nights: 'Day 3（09.26 星期日 · 1晚一泊二食）',
       name: '銀山溫泉｜首選：能登屋旅館（本館川側和室）',
       sub: '🚌 JR 大石田站轉旅館免費接駁車（約 35 分鐘）｜保底備案：仙峽之宿 銀山莊（已排除古山閣及永澤平八）',
       map: 'https://www.google.com/maps/search/?api=1&query=能登屋旅館+銀山温泉',
-      url: 'https://reserve.489ban.net/client/notoyaryokan/4/plan/stay'
+      url: 'https://reserve.489ban.net/client/notoyaryokan/4/plan/stay',
+      tbd: false
     },
     {
       nights: 'Day 4–5（09.27–29 連住2晚 · 預留空位）',
       name: '【待定／未Plan】青森站周邊商務酒店',
       sub: '🚇 建議選 JR 青森站步行 5 分鐘內酒店（Daiwa Roynet / Richmond / 東橫INN），連住兩晚免搬行李',
       map: 'https://www.google.com/maps/search/?api=1&query=JR青森駅+ホテル',
-      url: ''
+      url: '',
+      tbd: true
     },
     {
       nights: 'Day 6（09.29 星期三 · 1晚）',
       name: '函館世紀濱海酒店（Century Marina Hakodate）',
       sub: '🚇 JR 函館站步行約 5 分鐘／函館朝市步行 2 分鐘｜14樓無邊際天空溫泉「SKY SPA」＋魚卵海鮮丼早餐',
       map: 'https://www.google.com/maps/search/?api=1&query=Century+Marina+Hakodate',
-      url: 'https://tw.centurymarina.com/'
+      url: 'https://tw.centurymarina.com/',
+      tbd: false
     }
   ],
-  extraNote: '交通票券：JR 東北 Pass 5日版（¥30,000/人 · Day 3–7 連續使用，覆蓋全段新幹線及 Day 5 JR 巴士「湖號」）'
+  extraNote: '交通票券：JR 東北 Pass 5日版（¥30,000/人 · Day 3–7 連續使用，覆蓋全段新幹線及 Day 5 JR 巴士「湖號」）',
+  myMapsUrl: ''
 };
 
 let tripMeta = JSON.parse(localStorage.getItem(META_KEY) || 'null') || JSON.parse(JSON.stringify(DEFAULT_META));
@@ -1126,8 +1234,8 @@ function renderTripMeta() {
   `;
 
   const hotelsHtml = (tripMeta.hotels || []).map(h => `
-    <div class="info-box">
-      <div class="info-box-row">
+    <div class="hotel-box ${h.tbd ? 'tbd' : ''}">
+      <div class="hotel-box-row">
         <div style="min-width:0;flex:1;">
           <div class="info-box-lbl">${escapeHTML(h.nights)}</div>
           <div class="info-box-val">${escapeHTML(h.name)}</div>
@@ -1143,13 +1251,14 @@ function renderTripMeta() {
 
   document.getElementById('hotelsOverviewBox').innerHTML = `
     ${hotelsHtml}
-    ${tripMeta.extraNote ? `<div class="info-box" style="background:#FAF6F0;border-style:dashed;"><div class="info-box-sub" style="margin:0;color:var(--ink);">${escapeHTML(tripMeta.extraNote)}</div></div>` : ''}
+    ${tripMeta.extraNote ? `<div class="hotel-box" style="background:#FAF6F0;border-left-color:var(--accent);"><div class="info-box-sub" style="margin:0;color:var(--ink);">${escapeHTML(tripMeta.extraNote)}</div></div>` : ''}
+    ${tripMeta.myMapsUrl ? `<a class="btn btn-soft" style="width:100%;margin-bottom:8px;text-decoration:none;" href="${escapeHTML(tripMeta.myMapsUrl)}" target="_blank" rel="noopener">🗺️ 開啟全程 Google My Maps 總覽地圖</a>` : ''}
   `;
 }
 
 function openTripMetaModal() {
   const h = tripMeta.hotels || [];
-  openModal('編輯航班與住宿資料', `
+  openModal('編輯航班、住宿與全覽地圖', `
     <div class="form-grid">
       <div class="field"><label>去程班次</label><input id="mOutCode" class="input" value="${escapeHTML(tripMeta.outCode)}"></div>
       <div class="field"><label>去程日期</label><input id="mOutDate" class="input" value="${escapeHTML(tripMeta.outDate)}"></div>
@@ -1163,6 +1272,7 @@ function openTripMetaModal() {
     <div class="field"><label>青森酒店名稱（Day 4–5 落實後可於此更新）</label><input id="mAomoriName" class="input" value="${escapeHTML((h[2] && h[2].name) || '')}"></div>
     <div class="field"><label>青森酒店位置備註</label><input id="mAomoriSub" class="input" value="${escapeHTML((h[2] && h[2].sub) || '')}"></div>
     <div class="field"><label>票券備註</label><textarea id="mExtra" class="input" rows="2">${escapeHTML(tripMeta.extraNote || '')}</textarea></div>
+    <div class="field"><label>全程 Google My Maps 總覽連結（選填，有貼即顯示按鈕）</label><input id="mMyMaps" class="input" value="${escapeHTML(tripMeta.myMapsUrl || '')}" placeholder="https://www.google.com/maps/d/..."></div>
   `, `<button class="btn" onclick="closeModal()">取消</button><button class="btn btn-dark" onclick="saveTripMeta()">儲存</button>`);
 }
 
@@ -1180,10 +1290,12 @@ function saveTripMeta() {
     tripMeta.hotels[2].name = newName || tripMeta.hotels[2].name;
     tripMeta.hotels[2].sub = document.getElementById('mAomoriSub').value.trim();
     if (newName && !newName.includes('待定')) {
+      tripMeta.hotels[2].tbd = false;
       tripMeta.hotels[2].map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(newName + ' 青森')}`;
     }
   }
   tripMeta.extraNote = document.getElementById('mExtra').value.trim();
+  tripMeta.myMapsUrl = document.getElementById('mMyMaps').value.trim();
   localStorage.setItem(META_KEY, JSON.stringify(tripMeta));
   renderTripMeta(); closeModal(); showToast('已更新航班與住宿資料');
 }
@@ -1282,6 +1394,44 @@ function toggleEditMode() {
   btn.textContent = editMode ? '✎ 編輯：開' : '✎ 編輯：關';
   btn.classList.toggle('editing', editMode);
   renderItinerary();
+}
+
+function goToDay(idx, swipeDir) {
+  if (idx < 0 || idx >= itinerary.length || idx === activeDayIdx) return;
+  activeDayIdx = idx;
+  renderItinerary(swipeDir);
+  const pill = document.querySelectorAll('#dayTabs .day-pill')[idx];
+  if (pill) pill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+}
+
+// Swipe Gesture on Itinerary Stage
+(function bindSwipeGesture() {
+  const stage = document.getElementById('swipeStage');
+  let startX = 0, startY = 0;
+  stage.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1) return;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+  }, { passive: true });
+
+  stage.addEventListener('touchend', e => {
+    if (!startX || e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
+    startX = 0; startY = 0;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+      if (dx < 0 && activeDayIdx < itinerary.length - 1) goToDay(activeDayIdx + 1, 'left');
+      else if (dx > 0 && activeDayIdx > 0) goToDay(activeDayIdx - 1, 'right');
+    }
+  }, { passive: true });
+})();
+
+function buildDayRouteUrl(stops) {
+  if (!stops || stops.length < 2) return '';
+  const origin = encodeURIComponent(stops[0].title);
+  const dest = encodeURIComponent(stops[stops.length - 1].title);
+  const mids = stops.slice(1, -1).slice(0, 8).map(s => encodeURIComponent(s.title)).join('|');
+  return `https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${dest}${mids ? `&waypoints=${mids}` : ''}`;
 }
 
 function openTransitModal(stopId) {
@@ -1425,15 +1575,16 @@ function saveBackupModal(id) {
 
 function deleteBackup(id) { backupFoods = backupFoods.filter(x => x.id !== id); saveBackup(); closeModal(); renderBackupFoods(); showToast('已刪除'); }
 
-function renderItinerary() {
+function renderItinerary(swipeDir) {
   document.getElementById('dayTabs').innerHTML = itinerary.map((d, idx) => `
-    <button class="day-pill ${idx === activeDayIdx ? 'active' : ''}" onclick="activeDayIdx=${idx}; renderItinerary();">
+    <button class="day-pill ${idx === activeDayIdx ? 'active' : ''}" onclick="goToDay(${idx})">
       <div class="d-date">${d.date}</div>
       <div class="d-num">${d.day}</div>
     </button>
   `).join('');
 
   const cur = itinerary[activeDayIdx];
+  const dayRouteUrl = buildDayRouteUrl(cur.stops);
   const nodesHtml = cur.stops.map((s, idx) => {
     const nextStop = cur.stops[idx + 1];
     const hasNote = !!(s.note && s.note.trim());
@@ -1491,19 +1642,37 @@ function renderItinerary() {
     </div>
   ` : '';
 
-  document.getElementById('dayContent').innerHTML = `
-    <div class="day-heading"><div class="day-heading-en">${escapeHTML(cur.en)}</div><h2 class="day-heading-zh">${escapeHTML(cur.zh)}</h2></div>
+  const contentEl = document.getElementById('dayContent');
+  contentEl.classList.remove('swipe-anim-left', 'swipe-anim-right');
+  void contentEl.offsetWidth;
+  if (swipeDir === 'left') contentEl.classList.add('swipe-anim-left');
+  else if (swipeDir === 'right') contentEl.classList.add('swipe-anim-right');
+
+  contentEl.innerHTML = `
+    <div class="day-heading">
+      <div>
+        <div class="day-heading-en">${escapeHTML(cur.en)}</div>
+        <h2 class="day-heading-zh">${escapeHTML(cur.zh)}</h2>
+      </div>
+      ${dayRouteUrl ? `<a class="day-route-btn" href="${dayRouteUrl}" target="_blank" rel="noopener">🗺️ 當日路線</a>` : ''}
+    </div>
     <div class="v-timeline">${nodesHtml}<div class="owner-only" style="padding-top:4px;"><button class="btn btn-soft" style="width:100%;" onclick="openAddStopModal()">＋ 新增呢日行程</button></div></div>
     ${stayEndHtml}
+    <div class="day-pager">
+      <button class="pager-btn" ${activeDayIdx === 0 ? 'disabled' : ''} onclick="goToDay(${activeDayIdx - 1}, 'right')">‹ 上一日</button>
+      <span class="swipe-hint">← 左右撥動切換日子 →</span>
+      <button class="pager-btn" ${activeDayIdx === itinerary.length - 1 ? 'disabled' : ''} onclick="goToDay(${activeDayIdx + 1}, 'left')">下一日 ›</button>
+    </div>
   `;
 }
 
-// ================= 4. 計算機 + 記錢（JPY ➔ HKD）+ 一鍵複製結算 =================
+// ================= 4. 計算機 + 記錢（JPY ➔ HKD · 支援按日篩選） =================
 const EXP_CATS = ['飲食', '交通', '購物', '溫泉/門票', '住宿', '其他'];
 let calcStr = '';
 let jpyFirst = true;
 let expType = 'spend';
 let expCat = '飲食';
+let expDayFilter = 'ALL';
 let members = JSON.parse(localStorage.getItem(MEM_KEY) || 'null') || ['我', 'Alex'];
 let expenses = JSON.parse(localStorage.getItem(EXP_KEY) || '[]');
 let selectedPayer = '公數';
@@ -1637,12 +1806,12 @@ function addExpense() {
   const category = expType === 'spend' ? expCat : (expType === 'topup' ? '公數入金' : '還款');
   if (!amount || amount <= 0) { showToast('請先喺上方計算機輸入金額'); return; }
   if (expType === 'spend' && !title) { showToast('請輸入項目名稱'); return; }
-  const now = new Date();
+  const dayTag = `D${activeDayIdx + 1}`;
   expenses.push({
-    id: 'e_' + Date.now(), date: `${now.getMonth()+1}/${now.getDate()}`, type: expType, title, category,
+    id: 'e_' + Date.now(), date: dayTag, type: expType, title, category,
     amount: Math.round(amount * 100) / 100, currency, payer: selectedPayer, split: expType === 'topup' ? [] : [...selectedSplit]
   });
-  saveExpenses(); document.getElementById('expTitle').value = ''; calcClear(); renderExpenses(); showToast('已記低');
+  saveExpenses(); document.getElementById('expTitle').value = ''; calcClear(); renderExpenses(); showToast(`已記低（${dayTag}）`);
 }
 
 function openEditExpenseModal(id) {
@@ -1650,6 +1819,7 @@ function openEditExpenseModal(id) {
   if (!it) return;
   const payerOpts = ['公數', ...members].map(p => `<option value="${escapeHTML(p)}" ${it.payer===p?'selected':''}>${p==='公數'?'公數錢包':escapeHTML(p)}</option>`).join('');
   const catOpts = [...EXP_CATS, '公數入金', '還款'].map(c => `<option value="${c}" ${it.category===c?'selected':''}>${c}</option>`).join('');
+  const dayOpts = ['D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8'].map(d => `<option value="${d}" ${it.date===d?'selected':''}>${d}</option>`).join('');
   const splitChecks = members.map(m => {
     const chk = (it.split || members).includes(m) ? 'checked' : '';
     return `<label style="display:inline-flex;align-items:center;gap:4px;margin-right:10px;font-size:12.5px;color:var(--ink);"><input type="checkbox" class="ed-sp" value="${escapeHTML(m)}" ${chk}>${escapeHTML(m)}</label>`;
@@ -1661,6 +1831,7 @@ function openEditExpenseModal(id) {
       <div class="field"><label>貨幣</label><select id="eeCurr" class="select"><option value="JPY" ${it.currency==='JPY'?'selected':''}>JPY</option><option value="HKD" ${it.currency==='HKD'?'selected':''}>HKD</option></select></div>
       <div class="field"><label>付款人</label><select id="eePayer" class="select">${payerOpts}</select></div>
       <div class="field"><label>分類</label><select id="eeCat" class="select">${catOpts}</select></div>
+      <div class="field"><label>所屬日子</label><select id="eeDay" class="select">${dayOpts}</select></div>
     </div>
     ${it.type !== 'topup' ? `<div class="field"><label>分攤對象</label><div>${splitChecks}</div></div>` : ''}
   `, `<button class="btn btn-danger" onclick="deleteExpense('${escapeHTML(id)}'); closeModal();">刪除</button><button class="btn" onclick="closeModal()">取消</button><button class="btn btn-dark" onclick="saveEditExpense('${escapeHTML(id)}')">儲存</button>`);
@@ -1676,6 +1847,7 @@ function saveEditExpense(id) {
   it.currency = document.getElementById('eeCurr').value;
   it.payer = document.getElementById('eePayer').value;
   it.category = document.getElementById('eeCat').value;
+  it.date = document.getElementById('eeDay').value;
   if (it.type !== 'topup') {
     const sp = Array.from(document.querySelectorAll('.ed-sp:checked')).map(c => c.value);
     if (sp.length) it.split = sp;
@@ -1758,10 +1930,15 @@ function renderExpenses() {
     lastSettlementText = lines.join('\n');
   }
 
-  const listEl = document.getElementById('expList');
-  if (!expenses.length) { listEl.innerHTML = `<div style="text-align:center;padding:20px 0;font-size:12.5px;color:var(--ink-muted);">暫未有紀錄</div>`; return; }
+  document.getElementById('expDayFilters').innerHTML = ['ALL', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8'].map(tag =>
+    `<button class="icon-btn" style="padding:2px 5px;font-size:10.5px;border-radius:3px;${expDayFilter===tag?'background:var(--btn-main);color:#fff;':''}" onclick="expDayFilter='${tag}'; renderExpenses();">${tag==='ALL'?'全部':tag}</button>`
+  ).join('');
 
-  listEl.innerHTML = [...expenses].reverse().map(it => {
+  const filteredExp = expDayFilter === 'ALL' ? expenses : expenses.filter(e => e.date === expDayFilter);
+  const listEl = document.getElementById('expList');
+  if (!filteredExp.length) { listEl.innerHTML = `<div style="text-align:center;padding:20px 0;font-size:12.5px;color:var(--ink-muted);">暫未有紀錄</div>`; return; }
+
+  listEl.innerHTML = [...filteredExp].reverse().map(it => {
     const sym = it.currency === 'HKD' ? 'HK$' : '¥';
     const payerName = it.payer === '公數' ? '公數錢包' : it.payer;
     const splitText = it.type === 'topup' ? '存入公數' : `分攤：${(it.split || members).join('、')}`;
