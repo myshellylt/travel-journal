@@ -25,7 +25,7 @@
   --danger: #A84444;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
 html, body {
   background: var(--bg);
@@ -1150,7 +1150,7 @@ function openWeatherModal() {
   `, `<button class="btn" onclick="loadWeather(true); closeModal();">刷新</button><button class="btn btn-dark" onclick="closeModal()">關閉</button>`);
 }
 
-// ================= 2. 航班與酒店資料（視覺區分＋📍地圖按鈕＋My Maps全覽位） =================
+// ================= 2. 航班與酒店資料 =================
 const DEFAULT_META = {
   outCode: 'UO704', outDate: '01.01 (五)', outFrom: '香港 HKG', outDep: '07:50', outTo: '曼谷 BKK', outArr: '09:55', outDur: '3h 05m',
   inCode: 'UO735', inDate: '01.04 (一)', inFrom: '曼谷 BKK', inDep: '00:35', inTo: '香港 HKG', inArr: '04:30', inDur: '2h 55m',
@@ -1240,7 +1240,7 @@ function saveTripMeta() {
   renderTripMeta(); closeModal(); showToast('已更新航班與酒店資料');
 }
 
-// ================= 3. 曼谷 3 日最新定案行程（含 BTS 站距離、營業時間、Samatha、Phed Mark、Thyme House） =================
+// ================= 3. 曼谷 3 日最新定案行程 =================
 const DEFAULT_ITINERARY = [
   {
     day: 'DAY 01', date: '01.01 Fri', en: 'OLD TOWN, MASSAGE & KHAO SAN', zh: '抵達曼谷・老城漫步・泰式按摩與考山路',
